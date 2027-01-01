@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 22: Giới thiệu về hợp chất hữu cơ — Bài giảng tương tác KHTN 9</title>
+  <style>
+    :root {
+      --bg-dark: #0f2e2b;
+      --bg-dark-2: #143d39;
+      --bg-page: #f0f6f4;
+      --card: #ffffff;
+      --text: #0f2a27;
+      --muted: #4b6562;
+      --teal: #0e7c7b;
+      --teal-dark: #0a5d5c;
+      --green: #0d8a52;
+      --green-light: #e6f6ef;
+      --mint: #a7f3d0;
+      --mint-soft: #d1fae5;
+      --amber: #d97706;
+      --amber-bg: #fff7ed;
+      --amber-border: #fdba74;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --border: #cde0dc;
+      --shadow: 0 10px 28px rgba(15, 46, 43, 0.08);
+      --shadow-sm: 0 4px 12px rgba(15, 46, 43, 0.06);
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    sub { font-size: 0.72em; vertical-align: -0.22em; }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 46, 43, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 3px solid var(--green);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.16);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.01em;
+    }
+    .brand-badge {
+      background: var(--green);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-btn {
+      background: rgba(255,255,255,0.08);
+      color: #dff5ee;
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+    .nav-btn.active {
+      background: var(--mint);
+      color: var(--bg-dark);
+      border-color: var(--mint);
+      font-weight: 800;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-pill {
+      background: rgba(217, 119, 6, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .icon-btn {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.15s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.22); }
+    .progress-track {
+      height: 4px;
+      background: rgba(255,255,255,0.12);
+      width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--mint));
+      transition: width 0.35s ease;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    .lesson-section {
+      display: none;
+      animation: fadeUp 0.28s ease;
+    }
+    .lesson-section.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    h2.section-title {
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      font-weight: 900;
+      color: var(--bg-dark);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .tag-mint { background: var(--mint-soft); color: var(--bg-dark); border: 1px solid #86efac; }
+    .tag-amber { background: var(--amber); color: #fff; box-shadow: 0 4px 12px rgba(217,119,6,0.28); }
+    .tag-dark { background: var(--bg-dark); color: var(--mint); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-dark) 0%, #154540 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 18px 40px rgba(15, 46, 43, 0.22);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 7px;
+      background: linear-gradient(90deg, var(--green) 0 33%, var(--teal) 33% 66%, var(--mint) 66% 100%);
+    }
+    .hero-kicker {
+      color: var(--mint);
+      font-weight: 800;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .hero p.lead {
+      color: #d6ece6;
+      font-size: 1.04rem;
+      margin-bottom: 18px;
+    }
+    .hero-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(167,243,208,0.28);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: #e6f8f2;
+      margin-bottom: 22px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(13,138,82,0.32);
+    }
+    .btn-primary:hover { background: #0a7344; }
+    .btn-mint { background: var(--mint); color: var(--bg-dark); }
+    .btn-mint:hover { background: #86efac; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--bg-dark);
+      border: 2px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--teal); background: #f4fbf9; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+
+    /* Molecule interactive panel */
+    .mol-panel {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(167,243,208,0.22);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+    }
+    .mol-panel svg { width: 100%; max-width: 310px; height: auto; display: block; margin: 0 auto; }
+    .atom-node { cursor: pointer; transition: transform 0.16s ease; transform-box: fill-box; transform-origin: center; }
+    .atom-node:hover { transform: scale(1.12); }
+    .mol-legend {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: middle; }
+    .mol-info {
+      margin-top: 10px;
+      min-height: 24px;
+      font-size: 0.85rem;
+      color: var(--mint);
+      font-weight: 600;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-dark {
+      background: var(--bg-dark);
+      color: #fff;
+      border: 2px solid #1e4d48;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .split-theory { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 20px; align-items: start; }
+
+    /* Warmup object cards */
+    .obj-card {
+      background: #f8fcfb;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+    .obj-card:hover { transform: translateY(-2px); border-color: var(--teal); box-shadow: var(--shadow-sm); }
+    .obj-card.selected {
+      background: var(--green-light);
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(13,138,82,0.18);
+    }
+    .obj-card.correct { background: #dcfce7; border-color: var(--green); }
+    .obj-card.wrong { background: var(--red-bg); border-color: var(--red); }
+    .obj-emoji { font-size: 2.3rem; line-height: 1.1; margin-bottom: 8px; }
+    .obj-name { font-weight: 800; font-size: 0.96rem; color: var(--bg-dark); }
+    .obj-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; min-height: 18px; }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(167,243,208,0.35);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--mint);
+    }
+    .timer-box.urgent { color: #fca5a5; border-color: #f87171; background: rgba(220,38,38,0.2); }
+
+    /* Sub-tabs inside Theory */
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .subtab {
+      background: #fff;
+      color: var(--bg-dark);
+      border: 2px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .subtab:hover { border-color: var(--teal); }
+    .subtab.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+      box-shadow: 0 6px 14px rgba(14,124,123,0.25);
+    }
+    .theory-pane { display: none; animation: fadeUp 0.22s ease; }
+    .theory-pane.active { display: block; }
+
+    .bullet-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .bullet-item:last-child { border-bottom: none; }
+    .num-circle {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+    .num-circle.green { background: var(--green); }
+    .num-circle.amber { background: var(--amber); }
+
+    .trap-box {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(167,243,208,0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .trap-list li { margin: 7px 0; margin-left: 18px; color: #e7f6f2; }
+    .formula-chip {
+      display: inline-block;
+      background: rgba(167,243,208,0.18);
+      color: #fff;
+      border: 1px solid rgba(167,243,208,0.35);
+      padding: 2px 9px;
+      border-radius: 8px;
+      font-weight: 800;
+      margin: 2px;
+    }
+
+    /* Interactive formula toggle */
+    .ctct-switch-card {
+      background: #f6fbf9;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .chem-mono {
+      font-family: "Segoe UI", "Roboto", monospace;
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: 0.02em;
+      color: var(--bg-dark);
+    }
+    .chem-big {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    /* Chain viewer */
+    .chain-card {
+      background: #f8fcfb;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+    .chain-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+    .chain-card.active { border-color: var(--green); background: var(--green-light); }
+    .chain-formula {
+      display: inline-block;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    /* Drag and drop */
+    .pool-box {
+      background: #f5faf8;
+      border: 2px dashed var(--teal);
+      border-radius: 16px;
+      padding: 14px;
+      min-height: 92px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .drag-zones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .drop-zone {
+      border-radius: 16px;
+      padding: 14px;
+      min-height: 170px;
+      border: 2.5px dashed #94b8b2;
+      background: #ffffff;
+      transition: 0.16s ease;
+    }
+    .drop-zone.zone-a { border-color: var(--teal); background: #f3fbfa; }
+    .drop-zone.zone-b { border-color: var(--green); background: #f2fbf6; }
+    .drop-zone.dragover {
+      transform: scale(1.015);
+      box-shadow: 0 0 0 4px rgba(13,138,82,0.2);
+      background: #e3f9ee;
+    }
+    .drop-zone h4 {
+      font-size: 1rem;
+      font-weight: 900;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .zone-a h4 { background: var(--teal); }
+    .zone-b h4 { background: var(--green); }
+    .zone-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      min-height: 90px;
+    }
+    .chem-chip {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 4px 10px rgba(15,46,43,0.18);
+      border: 2px solid transparent;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .chem-chip:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15,46,43,0.25); }
+    .chem-chip:active { cursor: grabbing; }
+    .chem-chip.selected-chip {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251,191,36,0.45);
+      transform: scale(1.05);
+    }
+    .chem-chip.ok { background: var(--green); border-color: #86efac; }
+    .chem-chip.bad { background: var(--red); border-color: #fca5a5; }
+
+    .feedback-bar {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-top: 12px;
+      display: none;
+    }
+    .feedback-bar.show { display: block; animation: fadeUp 0.2s ease; }
+    .feedback-bar.ok { background: #dcfce7; color: #065f46; border: 1.5px solid #34d399; }
+    .feedback-bar.warn { background: var(--amber-bg); color: #92400e; border: 1.5px solid var(--amber-border); }
+    .feedback-bar.err { background: var(--red-bg); color: #991b1b; border: 1.5px solid #fca5a5; }
+
+    /* True / False */
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      margin-bottom: 10px;
+      transition: border-color 0.15s;
+    }
+    .tf-row.correct { border-color: var(--green); background: #f2fbf6; }
+    .tf-row.wrong { border-color: var(--red); background: var(--red-bg); }
+    .tf-text { flex: 1 1 320px; font-weight: 600; }
+    .tf-exp {
+      width: 100%;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: none;
+    }
+    .tf-row.answered .tf-exp { display: block; }
+    .tf-btns { display: flex; gap: 8px; }
+    .tf-btn {
+      padding: 7px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #f8fcfb;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.14s;
+    }
+    .tf-btn:hover { border-color: var(--teal); }
+    .tf-btn.chosen-true { background: var(--green); color: #fff; border-color: var(--green); }
+    .tf-btn.chosen-false { background: var(--red); color: #fff; border-color: var(--red); }
+
+    /* Quiz MCQ */
+    .mcq-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fff;
+      margin-bottom: 14px;
+    }
+    .mcq-q { font-weight: 800; font-size: 1.02rem; margin-bottom: 12px; color: var(--bg-dark); }
+    .mcq-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mcq-opt {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #f8fcfb;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.14s;
+      font-size: 0.94rem;
+    }
+    .mcq-opt:hover:not(:disabled) { border-color: var(--teal); background: #eff9f7; }
+    .mcq-opt.ok { background: #dcfce7; border-color: var(--green); color: #065f46; font-weight: 800; }
+    .mcq-opt.bad { background: var(--red-bg); border-color: var(--red); color: #991b1b; }
+    .mcq-exp {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f0f9f7;
+      border-left: 4px solid var(--teal);
+      font-size: 0.89rem;
+      color: var(--bg-dark);
+      display: none;
+    }
+    .mcq-exp.show { display: block; }
+
+    /* Matching CTPT - CTCT */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .match-card {
+      background: #f8fcfb;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .match-card select {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--bg-dark);
+      background: #fff;
+      cursor: pointer;
+    }
+    .match-card.ok { border-color: var(--green); background: #f0fbf5; }
+    .match-card.bad { border-color: var(--red); background: var(--red-bg); }
+
+    /* Reveal exit ticket */
+    .ticket-item {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(167,243,208,0.25);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .ticket-ans {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(167,243,208,0.16);
+      color: #d1fae5;
+      font-weight: 600;
+      display: none;
+    }
+    .ticket-ans.show { display: block; animation: fadeUp 0.2s ease; }
+
+    /* Bottom nav */
+    .section-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border);
+      gap: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 24px; }
+      .split-theory, .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .mcq-opts { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-6 { grid-template-columns: repeat(2, 1fr); }
+      .drag-zones { grid-template-columns: 1fr; }
+      .nav-btn { font-size: 0.78rem; padding: 5px 9px; }
+      .container { padding: 16px 12px 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP STICKY BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">KHTN 9</span>
+        <span>Bài 22: Hợp chất hữu cơ</span>
+      </div>
+      <nav class="nav-tabs" aria-label="Điều hướng bài giảng">
+        <button class="nav-btn active" data-go="sec-warmup">1. Khởi động</button>
+        <button class="nav-btn" data-go="sec-theory">2. Lý thuyết</button>
+        <button class="nav-btn" data-go="sec-drag">3. Kéo thả</button>
+        <button class="nav-btn" data-go="sec-quiz">4. Đúng/Sai &amp; TN</button>
+        <button class="nav-btn" data-go="sec-ctct">5. Thực hành CTCT</button>
+        <button class="nav-btn" data-go="sec-summary">6. Tổng kết</button>
+      </nav>
+      <div class="topbar-actions">
+        <span class="score-pill" id="scorePill">⭐ 0 điểm</span>
+        <button class="icon-btn" id="soundBtn" title="Bật/tắt âm thanh">🔊</button>
+        <button class="icon-btn" id="fullBtn" title="Toàn màn hình">⛶</button>
+        <button class="icon-btn" id="resetBtn" title="Làm lại toàn bộ">↺</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== SECTION 1: HERO & KHỞI ĐỘNG ==================== -->
+    <section id="sec-warmup" class="lesson-section active">
+      <div class="hero">
+        <div>
+          <div class="hero-kicker">KHTN 9 • Hoá học hữu cơ • Kết nối tri thức với cuộc sống</div>
+          <h1>BÀI 22: GIỚI THIỆU VỀ HỢP CHẤT HỮU CƠ</h1>
+          <p class="lead">Chương VII: Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu. Học nhanh lý thuyết trọng tâm và luyện tập tương tác trực tiếp ngay trên trình duyệt.</p>
+          <div class="hero-note">💡 Mẹo học: Gặp thẻ <strong style="color:#fdba74;">✎ GHI VÀO VỞ</strong> là phần cốt lõi cần nhớ để làm bài thi.</div>
+          <div class="hero-cta-row">
+            <button class="btn btn-mint" onclick="document.getElementById('warmupBox').scrollIntoView({behavior:'smooth'})">🚀 Chơi khởi động 30 giây</button>
+            <button class="btn btn-primary" onclick="goSection('sec-theory')">📘 Xem lý thuyết cô đọng</button>
+          </div>
+        </div>
+        <div class="mol-panel">
+          <div style="color:#a7f3d0; font-weight:800; margin-bottom:6px;">Từ lá cây đến phân tử C<sub>2</sub>H<sub>5</sub>OH</div>
+          <svg viewBox="0 0 320 220" role="img" aria-label="Mô hình phân tử ethylic alcohol C2H5OH">
+            <!-- Bonds -->
+            <line x1="88" y1="138" x2="160" y2="96" stroke="#a7f3d0" stroke-width="6" stroke-linecap="round"/>
+            <line x1="160" y1="96" x2="236" y2="138" stroke="#a7f3d0" stroke-width="6" stroke-linecap="round"/>
+            <line x1="88" y1="138" x2="54" y2="86" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round"/>
+            <line x1="88" y1="138" x2="48" y2="178" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round"/>
+            <line x1="88" y1="138" x2="118" y2="188" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round"/>
+            <line x1="160" y1="96" x2="128" y2="42" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round"/>
+            <line x1="160" y1="96" x2="194" y2="42" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round"/>
+            <line x1="236" y1="138" x2="270" y2="86" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round"/>
+            <!-- C atoms -->
+            <g class="atom-node" onclick="showAtomInfo('Carbon (C): luôn có hoá trị IV → đủ đúng 4 gạch nối xung quanh!')">
+              <circle cx="88" cy="138" r="24" fill="#0e7c7b" stroke="#86efac" stroke-width="2.5"/>
+              <text x="88" y="144" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">C</text>
+            </g>
+            <g class="atom-node" onclick="showAtomInfo('Carbon (C): luôn có hoá trị IV → đủ đúng 4 gạch nối xung quanh!')">
+              <circle cx="160" cy="96" r="24" fill="#0e7c7b" stroke="#86efac" stroke-width="2.5"/>
+              <text x="160" y="102" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">C</text>
+            </g>
+            <!-- O atom -->
+            <g class="atom-node" onclick="showAtomInfo('Oxygen (O): hoá trị II → có đúng 2 gạch nối (nối với C và H).')">
+              <circle cx="236" cy="138" r="22" fill="#ef4444" stroke="#fecaca" stroke-width="2.5"/>
+              <text x="236" y="144" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">O</text>
+            </g>
+            <!-- H atoms -->
+            <g class="atom-node" onclick="showAtomInfo('Hydrogen (H): hoá trị I → chỉ có đúng 1 gạch nối.')">
+              <circle cx="54" cy="86" r="15" fill="#fff"/><text x="54" y="91" text-anchor="middle" fill="#0f2e2b" font-size="13" font-weight="900">H</text>
+            </g>
+            <g class="atom-node" onclick="showAtomInfo('Hydrogen (H): hoá trị I → chỉ có đúng 1 gạch nối.')">
+              <circle cx="48" cy="178" r="15" fill="#fff"/><text x="48" y="183" text-anchor="middle" fill="#0f2e2b" font-size="13" font-weight="900">H</text>
+            </g>
+            <g class="atom-node" onclick="showAtomInfo('Hydrogen (H): hoá trị I → chỉ có đúng 1 gạch nối.')">
+              <circle cx="118" cy="188" r="15" fill="#fff"/><text x="118" y="193" text-anchor="middle" fill="#0f2e2b" font-size="13" font-weight="900">H</text>
+            </g>
+            <g class="atom-node" onclick="showAtomInfo('Hydrogen (H): hoá trị I → chỉ có đúng 1 gạch nối.')">
+              <circle cx="128" cy="42" r="15" fill="#fff"/><text x="128" y="47" text-anchor="middle" fill="#0f2e2b" font-size="13" font-weight="900">H</text>
+            </g>
+            <g class="atom-node" onclick="showAtomInfo('Hydrogen (H): hoá trị I → chỉ có đúng 1 gạch nối.')">
+              <circle cx="194" cy="42" r="15" fill="#fff"/><text x="194" y="47" text-anchor="middle" fill="#0f2e2b" font-size="13" font-weight="900">H</text>
+            </g>
+            <g class="atom-node" onclick="showAtomInfo('Hydrogen (H): hoá trị I → chỉ có đúng 1 gạch nối.')">
+              <circle cx="270" cy="86" r="15" fill="#fff"/><text x="270" y="91" text-anchor="middle" fill="#0f2e2b" font-size="13" font-weight="900">H</text>
+            </g>
+          </svg>
+          <div class="mol-legend">
+            <span><i class="dot" style="background:#0e7c7b"></i>C</span>
+            <span><i class="dot" style="background:#fff"></i>H</span>
+            <span><i class="dot" style="background:#ef4444"></i>O</span>
+          </div>
+          <div class="mol-info" id="molInfo">Nhấn vào từng nguyên tử để xem quy tắc hoá trị!</div>
+        </div>
+      </div>
+
+      <!-- Khởi động 30 giây -->
+      <div id="warmupBox" class="card">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <div class="eyebrow">Khởi động • Trò chơi nhanh</div>
+            <h2 class="section-title">Thử thách 30 giây: Quanh ta có gì hữu cơ?</h2>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="timer-box" style="background:var(--bg-dark);" id="warmupTimer">⏱ 30s</span>
+            <button class="btn btn-teal" id="startWarmupBtn" onclick="startWarmupTimer()">Bắt đầu đếm giờ</button>
+          </div>
+        </div>
+        <p style="margin-bottom:14px; color:var(--muted); font-weight:600;">Chọn tất cả các vật <strong>chứa hợp chất hữu cơ</strong> trong 6 vật quen thuộc dưới đây:</p>
+        <div class="grid-6" id="warmupGrid"></div>
+        <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button class="btn btn-primary" onclick="checkWarmup()">✔ Kiểm tra đáp án</button>
+          <button class="btn btn-outline" onclick="resetWarmup()">Chọn lại</button>
+        </div>
+        <div class="feedback-bar" id="warmupFeedback"></div>
+      </div>
+
+      <div class="section-footer">
+        <span style="color:var(--muted); font-size:0.9rem;">Gợi ý: Có thể bấm chuyển mục ở thanh trên cùng bất cứ lúc nào.</span>
+        <button class="btn btn-primary" onclick="goSection('sec-theory')">Tiếp theo: Lý thuyết cô đọng →</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: LÝ THUYẾT CÔ ĐỌNG ==================== -->
+    <section id="sec-theory" class="lesson-section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Trọng tâm cần nhớ</div>
+          <h2 class="section-title">Lý thuyết cô đọng Bài 22</h2>
+        </div>
+        <span class="tag tag-amber">✎ GHI VÀO VỞ</span>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab active" data-theory="t1">I. Khái niệm &amp; Ngoại lệ</button>
+        <button class="subtab" data-theory="t2">II. CTPT &amp; CTCT</button>
+        <button class="subtab" data-theory="t3">III. Đặc điểm cấu tạo</button>
+        <button class="subtab" data-theory="t4">IV. Phân loại HCHC</button>
+      </div>
+
+      <!-- TAB I -->
+      <div id="t1" class="theory-pane active">
+        <div class="split-theory">
+          <div class="card">
+            <h3 style="font-size:1.25rem; margin-bottom:10px; color:var(--bg-dark);">I. Khái niệm hợp chất hữu cơ &amp; hoá học hữu cơ</h3>
+            <div class="bullet-item">
+              <div class="num-circle">1</div>
+              <div>
+                <strong>Hợp chất hữu cơ (HCHC):</strong> Là hợp chất của <strong>carbon (C)</strong>, <u>trừ</u> carbon monoxide (CO), carbon dioxide (CO<sub>2</sub>), các muối carbonate,…
+              </div>
+            </div>
+            <div class="bullet-item">
+              <div class="num-circle green">2</div>
+              <div>
+                <strong>Hoá học hữu cơ:</strong> Là chuyên ngành của Hoá học chuyên nghiên cứu về các <strong>hợp chất hữu cơ</strong>.
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <div style="font-size:0.84rem; font-weight:800; color:var(--teal); margin-bottom:8px;">4 HỢP CHẤT HỮU CƠ PHỔ BIẾN (HÌNH 22.1 SGK):</div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px;">
+                <div style="background:var(--teal); color:#fff; padding:12px; border-radius:12px; text-align:center;">
+                  <div style="font-size:0.78rem; opacity:0.9;">Butane (khí gas)</div>
+                  <div style="font-weight:900; font-size:1.15rem;">C<sub>4</sub>H<sub>10</sub></div>
+                </div>
+                <div style="background:var(--green); color:#fff; padding:12px; border-radius:12px; text-align:center;">
+                  <div style="font-size:0.78rem; opacity:0.9;">Ethylic alcohol</div>
+                  <div style="font-weight:900; font-size:1.15rem;">C<sub>2</sub>H<sub>5</sub>OH</div>
+                </div>
+                <div style="background:var(--teal); color:#fff; padding:12px; border-radius:12px; text-align:center;">
+                  <div style="font-size:0.78rem; opacity:0.9;">Acetic acid (giấm)</div>
+                  <div style="font-weight:900; font-size:1.15rem;">CH<sub>3</sub>COOH</div>
+                </div>
+                <div style="background:var(--green); color:#fff; padding:12px; border-radius:12px; text-align:center;">
+                  <div style="font-size:0.78rem; opacity:0.9;">Urea (phân đạm)</div>
+                  <div style="font-weight:900; font-size:1.15rem;">CO(NH<sub>2</sub>)<sub>2</sub></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-dark">
+            <span class="tag tag-amber" style="margin-bottom:10px;">⚠ BẪY HAY GẶP KHI THI</span>
+            <h3 style="color:var(--mint); margin-bottom:8px;">Có chữ C nhưng là HỢP CHẤT VÔ CƠ</h3>
+            <ul class="trap-list">
+              <li><strong>Oxide của C:</strong> <span class="formula-chip">CO</span> <span class="formula-chip">CO<sub>2</sub></span></li>
+              <li><strong>Acid:</strong> <span class="formula-chip">H<sub>2</sub>CO<sub>3</sub></span></li>
+              <li><strong>Muối carbonate:</strong> <span class="formula-chip">CaCO<sub>3</sub></span> <span class="formula-chip">Na<sub>2</sub>CO<sub>3</sub></span> <span class="formula-chip">NaHCO<sub>3</sub></span>…</li>
+            </ul>
+            <div class="trap-box">
+              <strong style="color:var(--mint);">Mẹo kiểm tra 2 bước:</strong><br/>
+              Thấy có chữ <strong>C</strong> → kiểm tra ngay có thuộc nhóm ngoại lệ vô cơ trên không!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB II -->
+      <div id="t2" class="theory-pane">
+        <div class="split-theory">
+          <div class="card">
+            <h3 style="font-size:1.25rem; margin-bottom:10px; color:var(--bg-dark);">II. Công thức phân tử &amp; Công thức cấu tạo</h3>
+            <div class="bullet-item">
+              <div class="num-circle">1</div>
+              <div><strong>CTPT (công thức phân tử):</strong> cho biết <em>thành phần nguyên tố</em> và <em>số lượng nguyên tử</em> của mỗi nguyên tố trong phân tử.</div>
+            </div>
+            <div class="bullet-item">
+              <div class="num-circle green">2</div>
+              <div><strong>CTCT (công thức cấu tạo):</strong> cho biết <em>trật tự liên kết</em> và <em>cách thức liên kết</em> giữa các nguyên tử.</div>
+            </div>
+            <div class="bullet-item">
+              <div class="num-circle">3</div>
+              <div><strong>Ký hiệu liên kết cộng hoá trị:</strong> Liên kết đơn (<strong style="font-size:1.1rem;">—</strong>): 1 cặp electron dùng chung · Liên kết đôi (<strong style="font-size:1.1rem;">=</strong>): 2 cặp electron dùng chung.</div>
+            </div>
+            <div class="bullet-item">
+              <div class="num-circle amber">4</div>
+              <div><strong>CTCT thu gọn:</strong> viết gộp nguyên tử H vào nguyên tử liên kết với nó thành từng nhóm.</div>
+            </div>
+          </div>
+          <div class="card-dark">
+            <span class="tag tag-amber" style="margin-bottom:10px;">VÍ DỤ TƯƠNG TÁC</span>
+            <p style="color:#d6ece6; font-size:0.9rem; margin-bottom:10px;">Nhấn nút để chuyển đổi giữa CTCT đầy đủ và CTCT thu gọn:</p>
+            <div class="ctct-switch-card" style="background:rgba(255,255,255,0.08); border-color:rgba(167,243,208,0.28); color:#fff;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-weight:900; color:var(--mint);">C<sub>2</sub>H<sub>6</sub> (chỉ liên kết đơn)</span>
+                <button class="btn btn-mint" style="padding:5px 10px; font-size:0.8rem;" onclick="toggleCTCT('c2h6')">Đổi dạng</button>
+              </div>
+              <div id="view-c2h6" style="text-align:center; font-family:monospace; font-size:1.05rem; font-weight:800; line-height:1.25; padding:8px; background:rgba(0,0,0,0.22); border-radius:10px;">
+                CH<sub>3</sub> — CH<sub>3</sub>
+              </div>
+            </div>
+            <div class="ctct-switch-card" style="background:rgba(255,255,255,0.08); border-color:rgba(167,243,208,0.28); color:#fff;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-weight:900; color:var(--mint);">C<sub>2</sub>H<sub>4</sub> (có liên kết đôi C=C)</span>
+                <button class="btn btn-mint" style="padding:5px 10px; font-size:0.8rem;" onclick="toggleCTCT('c2h4')">Đổi dạng</button>
+              </div>
+              <div id="view-c2h4" style="text-align:center; font-family:monospace; font-size:1.05rem; font-weight:800; line-height:1.25; padding:8px; background:rgba(0,0,0,0.22); border-radius:10px;">
+                CH<sub>2</sub> = CH<sub>2</sub>
+              </div>
+            </div>
+            <div class="trap-box" style="font-size:0.88rem;">
+              <strong style="color:#fdba74;">Lưu ý thi:</strong> Không bỏ qua dấu gạch đôi (<strong>=</strong>) khi viết công thức thu gọn!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB III -->
+      <div id="t3" class="theory-pane">
+        <div class="split-theory" style="margin-bottom:18px;">
+          <div class="card">
+            <h3 style="font-size:1.25rem; margin-bottom:10px; color:var(--bg-dark);">III. Đặc điểm cấu tạo hợp chất hữu cơ</h3>
+            <div class="bullet-item">
+              <div class="num-circle">1</div>
+              <div><strong>Thành phần:</strong> nhất thiết chứa <strong>carbon (C)</strong>, thường có H, O, N, Cl, S,…</div>
+            </div>
+            <div class="bullet-item">
+              <div class="num-circle green">2</div>
+              <div><strong>Liên kết hoá học:</strong> chủ yếu là <strong>liên kết cộng hoá trị</strong>.</div>
+            </div>
+            <div class="bullet-item">
+              <div class="num-circle">3</div>
+              <div><strong>Hoá trị &amp; mạch carbon:</strong> carbon luôn có <strong>hoá trị IV</strong> (đủ 4 gạch nối). Các nguyên tử C nối trực tiếp tạo <strong>3 dạng mạch</strong>: không phân nhánh, phân nhánh và mạch vòng.</div>
+            </div>
+            <div class="bullet-item">
+              <div class="num-circle amber">4</div>
+              <div><strong>Hệ quả:</strong> Nhiều chất hữu cơ khác nhau có thể <em>cùng công thức phân tử</em>; tính chất phụ thuộc đồng thời vào <strong>thành phần phân tử</strong> và <strong>cấu tạo hoá học</strong>.</div>
+            </div>
+          </div>
+          <div class="card-dark">
+            <span class="tag tag-amber" style="margin-bottom:10px;">MẸO KIỂM LỖI KHI THI</span>
+            <h3 style="color:var(--mint); margin-bottom:8px;">Quy tắc 4 cánh tay</h3>
+            <ul class="trap-list">
+              <li>Quanh mỗi <strong>C</strong> phải đủ đúng <strong>4 gạch</strong>.</li>
+              <li>Quanh mỗi <strong>H</strong> có <strong>1 gạch</strong>, mỗi <strong>O</strong> có <strong>2 gạch</strong>.</li>
+              <li>Vẽ mạch nhánh &amp; mạch vòng nhớ đủ gạch nối dọc.</li>
+            </ul>
+            <div class="trap-box" style="font-size:0.88rem; color:#fde68a;">
+              Sai hoá trị của C là lỗi mất điểm tự luận phổ biến nhất ở lớp 9!
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <h4 style="margin-bottom:12px; color:var(--bg-dark);">3 dạng mạch carbon (nhấn vào từng thẻ để xem mô tả)</h4>
+          <div class="grid-3">
+            <div class="chain-card active" onclick="selectChain(this, 'Mạch hở không phân nhánh: các nguyên tử C nối nối tiếp nhau thành 1 đường thẳng/gấp khúc.')">
+              <div style="font-weight:900; margin-bottom:8px;">Mạch hở không phân nhánh</div>
+              <svg viewBox="0 0 200 70" style="width:100%; max-width:190px;">
+                <line x1="25" y1="45" x2="72" y2="25" stroke="#475569" stroke-width="4"/>
+                <line x1="72" y1="25" x2="122" y2="45" stroke="#475569" stroke-width="4"/>
+                <line x1="122" y1="45" x2="172" y2="25" stroke="#475569" stroke-width="4"/>
+                <circle cx="25" cy="45" r="14" fill="#0e7c7b"/><text x="25" y="50" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">C</text>
+                <circle cx="72" cy="25" r="14" fill="#0e7c7b"/><text x="72" y="30" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">C</text>
+                <circle cx="122" cy="45" r="14" fill="#0e7c7b"/><text x="122" y="50" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">C</text>
+                <circle cx="172" cy="25" r="14" fill="#0e7c7b"/><text x="172" y="30" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">C</text>
+              </svg>
+              <div class="chem-mono" style="font-size:0.9rem;">CH<sub>3</sub>—CH<sub>2</sub>—CH<sub>2</sub>—CH<sub>3</sub></div>
+              <span class="chain-formula">C<sub>4</sub>H<sub>10</sub></span>
+            </div>
+            <div class="chain-card" onclick="selectChain(this, 'Mạch hở phân nhánh: có ít nhất 1 nguyên tử C liên kết với 3 hoặc 4 nguyên tử C khác.')">
+              <div style="font-weight:900; margin-bottom:8px;">Mạch hở phân nhánh</div>
+              <svg viewBox="0 0 200 76" style="width:100%; max-width:190px;">
+                <line x1="100" y1="18" x2="100" y2="42" stroke="#d97706" stroke-width="4"/>
+                <line x1="40" y1="60" x2="100" y2="42" stroke="#475569" stroke-width="4"/>
+                <line x1="100" y1="42" x2="160" y2="60" stroke="#475569" stroke-width="4"/>
+                <circle cx="100" cy="18" r="13" fill="#0e7c7b"/><text x="100" y="23" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">C</text>
+                <circle cx="100" cy="42" r="13" fill="#0e7c7b"/><text x="100" y="47" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">C</text>
+                <circle cx="40" cy="60" r="13" fill="#0e7c7b"/><text x="40" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">C</text>
+                <circle cx="160" cy="60" r="13" fill="#0e7c7b"/><text x="160" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">C</text>
+              </svg>
+              <div class="chem-mono" style="font-size:0.9rem;">CH<sub>3</sub>—CH(CH<sub>3</sub>)—CH<sub>3</sub></div>
+              <span class="chain-formula">C<sub>4</sub>H<sub>10</sub></span>
+            </div>
+            <div class="chain-card" onclick="selectChain(this, 'Mạch vòng: các nguyên tử C liên kết khép kín thành hình vòng (tam giác, tứ giác,…).')">
+              <div style="font-weight:900; margin-bottom:8px;">Mạch vòng</div>
+              <svg viewBox="0 0 200 76" style="width:100%; max-width:190px;">
+                <line x1="70" y1="16" x2="130" y2="16" stroke="#475569" stroke-width="4"/>
+                <line x1="70" y1="60" x2="130" y2="60" stroke="#475569" stroke-width="4"/>
+                <line x1="70" y1="16" x2="70" y2="60" stroke="#d97706" stroke-width="4"/>
+                <line x1="130" y1="16" x2="130" y2="60" stroke="#d97706" stroke-width="4"/>
+                <circle cx="70" cy="16" r="13" fill="#0d8a52"/><text x="70" y="21" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">C</text>
+                <circle cx="130" cy="16" r="13" fill="#0d8a52"/><text x="130" y="21" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">C</text>
+                <circle cx="70" cy="60" r="13" fill="#0d8a52"/><text x="70" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">C</text>
+                <circle cx="130" cy="60" r="13" fill="#0d8a52"/><text x="130" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">C</text>
+              </svg>
+              <div class="chem-mono" style="font-size:0.9rem;">Vòng 4 cạnh (CH<sub>2</sub>)<sub>4</sub></div>
+              <span class="chain-formula" style="background:var(--green);">C<sub>4</sub>H<sub>8</sub></span>
+            </div>
+          </div>
+          <div id="chainDesc" style="margin-top:12px; padding:10px 14px; background:#eff9f6; border-left:4px solid var(--teal); border-radius:8px; font-weight:600; font-size:0.93rem;">
+            Mạch hở không phân nhánh: các nguyên tử C nối nối tiếp nhau thành 1 đường thẳng/gấp khúc.
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+            <h4 style="color:var(--bg-dark);">Bảng 22.1 SGK: Cùng CTPT, tính chất khác nhau</h4>
+            <span class="tag tag-amber">Cùng CTPT C<sub>2</sub>H<sub>6</sub>O</span>
+          </div>
+          <div class="grid-3">
+            <div style="border:2px solid var(--border); border-radius:14px; padding:14px;">
+              <div style="font-weight:900; font-size:1.05rem;">Methyl chloride</div>
+              <div style="color:var(--teal); font-weight:900; margin:4px 0;">CH<sub>3</sub>Cl · CH<sub>3</sub>—Cl</div>
+              <div style="font-size:0.88rem; color:var(--muted);">Chất khí, tan rất ít trong nước.<br/><strong>Không</strong> tác dụng với Na.</div>
+            </div>
+            <div style="border:2px solid var(--teal); background:#f2fbfa; border-radius:14px; padding:14px;">
+              <div style="font-weight:900; font-size:1.05rem; color:var(--teal);">Ethylic alcohol</div>
+              <div style="color:var(--bg-dark); font-weight:900; margin:4px 0;">C<sub>2</sub>H<sub>6</sub>O · CH<sub>3</sub>—CH<sub>2</sub>—OH</div>
+              <div style="font-size:0.88rem;">Chất lỏng, tan vô hạn trong nước.<br/><strong style="color:var(--green);">Có tác dụng với Na.</strong></div>
+            </div>
+            <div style="border:2px solid var(--green); background:#f2fbf6; border-radius:14px; padding:14px;">
+              <div style="font-weight:900; font-size:1.05rem; color:var(--green);">Dimethyl ether</div>
+              <div style="color:var(--bg-dark); font-weight:900; margin:4px 0;">C<sub>2</sub>H<sub>6</sub>O · CH<sub>3</sub>—O—CH<sub>3</sub></div>
+              <div style="font-size:0.88rem;">Chất khí, tan ít trong nước.<br/><strong>Không</strong> tác dụng với Na.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB IV -->
+      <div id="t4" class="theory-pane">
+        <div class="card" style="text-align:center;">
+          <div style="display:inline-block; background:var(--bg-dark); color:#fff; padding:12px 28px; border-radius:14px; font-weight:900; font-size:1.2rem; margin-bottom:18px;">
+            IV. Phân loại hợp chất hữu cơ
+          </div>
+          <div class="grid-2" style="text-align:left;">
+            <div style="border:2px solid var(--teal); border-radius:16px; overflow:hidden;">
+              <div style="background:var(--teal); color:#fff; padding:12px 18px; font-weight:900; font-size:1.1rem;">1. Hydrocarbon</div>
+              <div style="padding:16px;">
+                <p style="margin-bottom:12px;">Thành phần phân tử <strong>chỉ chứa</strong> hai nguyên tố là <strong>carbon (C)</strong> và <strong>hydrogen (H)</strong>.</p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  <span class="tag" style="background:var(--teal); color:#fff;">CH<sub>4</sub></span>
+                  <span class="tag" style="background:var(--teal); color:#fff;">C<sub>2</sub>H<sub>4</sub></span>
+                  <span class="tag" style="background:var(--teal); color:#fff;">C<sub>4</sub>H<sub>10</sub></span>
+                </div>
+              </div>
+            </div>
+            <div style="border:2px solid var(--green); border-radius:16px; overflow:hidden;">
+              <div style="background:var(--green); color:#fff; padding:12px 18px; font-weight:900; font-size:1.1rem;">2. Dẫn xuất của hydrocarbon</div>
+              <div style="padding:16px;">
+                <p style="margin-bottom:12px;">Ngoài nguyên tố <strong>C</strong> còn có nguyên tố khác như <strong>O, N, Cl,…</strong> và thường có H.</p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  <span class="tag" style="background:var(--green); color:#fff;">C<sub>2</sub>H<sub>5</sub>OH</span>
+                  <span class="tag" style="background:var(--green); color:#fff;">CH<sub>3</sub>COOH</span>
+                  <span class="tag" style="background:var(--green); color:#fff;">CH<sub>3</sub>Cl</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:18px; background:var(--bg-dark); color:#fff; padding:14px 18px; border-radius:14px; font-weight:700;">
+            ⚡ <span style="color:var(--mint);">Mẹo phân loại 2 giây:</span> Chỉ thấy chữ <strong>C, H</strong> → <strong>Hydrocarbon</strong> &nbsp;|&nbsp; Thấy thêm nguyên tố lạ (<strong>O, N, Cl…</strong>) → <strong>Dẫn xuất của hydrocarbon</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-outline" onclick="goSection('sec-warmup')">← Quay lại Khởi động</button>
+        <button class="btn btn-primary" onclick="goSection('sec-drag')">Tiếp theo: Luyện tập kéo thả →</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: KÉO THẢ ==================== -->
+    <section id="sec-drag" class="lesson-section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Luyện tập tương tác • Kéo thả (hoặc chạm để xếp)</div>
+          <h2 class="section-title">Phân loại hợp chất bằng kéo thả</h2>
+        </div>
+        <span class="tag tag-mint">Hỗ trợ cả chuột &amp; màn hình cảm ứng</span>
+      </div>
+
+      <!-- DRAG 1: HCHC vs Vô cơ (11 chất) -->
+      <div class="card" style="margin-bottom:22px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <h3 style="color:var(--bg-dark);">Bài 1 (Slide 5): Hữu cơ hay Vô cơ? — 11 chất SGK</h3>
+          <span class="tag tag-dark" id="d1Count">Còn 11 chất chưa xếp</span>
+        </div>
+        <p style="color:var(--muted); font-size:0.92rem; margin-bottom:12px;">Kéo từng chất vào đúng nhóm (hoặc <strong>nhấn chọn 1 thẻ</strong> rồi nhấn vào ô nhóm). Cẩn thận bẫy <code>H₂CO₃</code> và <code>CaCO₃</code>!</p>
+        <div class="pool-box" id="d1-pool" data-zone="pool"></div>
+        <div class="drag-zones">
+          <div class="drop-zone zone-a" id="d1-hc" data-zone="hc">
+            <h4>Nhóm 1: Hợp chất hữu cơ</h4>
+            <div class="zone-items"></div>
+          </div>
+          <div class="drop-zone zone-b" id="d1-vc" data-zone="vc">
+            <h4>Nhóm 2: Hợp chất vô cơ</h4>
+            <div class="zone-items"></div>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-primary" onclick="checkDrag1()">✔ Chấm bài 1</button>
+          <button class="btn btn-outline" onclick="initDrag1()">↺ Làm lại bài 1</button>
+        </div>
+        <div class="feedback-bar" id="d1Feedback"></div>
+      </div>
+
+      <!-- DRAG 2: Hydrocarbon vs Dẫn xuất (9 chất) -->
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <h3 style="color:var(--bg-dark);">Bài 2 (Slide 14): Mini-game phân loại siêu tốc — 9 chất SGK</h3>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="tag tag-dark" id="d2Timer">⏱ 0s</span>
+            <button class="btn btn-amber" style="padding:6px 12px; font-size:0.82rem;" onclick="toggleD2Timer()" id="d2TimerBtn">Bấm giờ</button>
+          </div>
+        </div>
+        <p style="color:var(--muted); font-size:0.92rem; margin-bottom:12px;">Áp dụng mẹo 2 giây: chỉ có C &amp; H là <strong>Hydrocarbon</strong>; có thêm O, N, Cl… là <strong>Dẫn xuất của hydrocarbon</strong>.</p>
+        <div class="pool-box" id="d2-pool" data-zone="pool"></div>
+        <div class="drag-zones">
+          <div class="drop-zone zone-a" id="d2-hydro" data-zone="hydro">
+            <h4>Hydrocarbon (chỉ C, H)</h4>
+            <div class="zone-items"></div>
+          </div>
+          <div class="drop-zone zone-b" id="d2-dx" data-zone="dx">
+            <h4>Dẫn xuất của hydrocarbon</h4>
+            <div class="zone-items"></div>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-primary" onclick="checkDrag2()">✔ Chấm bài 2</button>
+          <button class="btn btn-outline" onclick="initDrag2()">↺ Làm lại bài 2</button>
+        </div>
+        <div class="feedback-bar" id="d2Feedback"></div>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-outline" onclick="goSection('sec-theory')">← Quay lại Lý thuyết</button>
+        <button class="btn btn-primary" onclick="goSection('sec-quiz')">Tiếp theo: Đúng/Sai &amp; Trắc nghiệm →</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: ĐÚNG / SAI & TRẮC NGHIỆM ==================== -->
+    <section id="sec-quiz" class="lesson-section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Kiểm tra hiểu sâu</div>
+          <h2 class="section-title">Bài tập Đúng/Sai &amp; Trắc nghiệm nhanh</h2>
+        </div>
+        <span class="tag tag-mint" id="quizStatusTag">Chưa hoàn thành</span>
+      </div>
+
+      <!-- True / False -->
+      <div class="card" style="margin-bottom:22px;">
+        <h3 style="margin-bottom:6px; color:var(--bg-dark);">Phần A: Nhận định Đúng hay Sai? (6 câu)</h3>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Chọn <strong>Đúng</strong> hoặc <strong>Sai</strong> cho mỗi phát biểu để xem giải thích ngay lập tức.</p>
+        <div id="tfList"></div>
+      </div>
+
+      <!-- MCQ -->
+      <div class="card">
+        <h3 style="margin-bottom:6px; color:var(--bg-dark);">Phần B: Trắc nghiệm ôn tập (8 câu)</h3>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Chọn đáp án chính xác nhất cho từng câu hỏi trắc nghiệm.</p>
+        <div id="mcqList"></div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-outline" onclick="initQuiz()">↺ Làm lại toàn bộ Đúng/Sai &amp; Trắc nghiệm</button>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-outline" onclick="goSection('sec-drag')">← Quay lại Kéo thả</button>
+        <button class="btn btn-primary" onclick="goSection('sec-ctct')">Tiếp theo: Thực hành CTCT →</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: THỰC HÀNH CTCT ==================== -->
+    <section id="sec-ctct" class="lesson-section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Hoạt động trang 3 &amp; 4 SGK</div>
+          <h2 class="section-title">Thực hành CTPT, CTCT &amp; Quy tắc 4 cánh tay</h2>
+        </div>
+        <span class="tag tag-dark">3 bước không bị sót đồng phân</span>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <h3 style="color:var(--bg-dark); margin-bottom:8px;">Ghép nối CTPT với CTCT thu gọn tương ứng</h3>
+        <p style="color:var(--muted); font-size:0.92rem; margin-bottom:14px;">Chọn dạng công thức cấu tạo thu gọn phù hợp với mỗi công thức phân tử:</p>
+        <div class="match-grid" id="matchGrid"></div>
+        <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-primary" onclick="checkMatch()">✔ Kiểm tra ghép nối</button>
+          <button class="btn btn-outline" onclick="initMatch()">↺ Chọn lại</button>
+        </div>
+        <div class="feedback-bar" id="matchFeedback"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="color:var(--bg-dark); margin-bottom:8px;">Thử thách nhóm đôi (Slide 12): Các đồng phân của C<sub>4</sub>H<sub>10</sub> &amp; C<sub>3</sub>H<sub>6</sub></h3>
+        <p style="color:var(--muted); font-size:0.92rem; margin-bottom:14px;">Thực hiện theo 3 bước: <strong>(1) Vẽ khung mạch C</strong> → <strong>(2) Điền đủ liên kết để mỗi C đủ hoá trị IV</strong> → <strong>(3) Kiểm tra tổng số C, H &amp; viết gọn</strong>. Nhấn để mở đáp án gợi ý:</p>
+        <div class="grid-2">
+          <div class="card-dark">
+            <span class="tag tag-mint" style="margin-bottom:8px;">Thử thách A</span>
+            <h4 style="font-size:1.35rem; margin-bottom:6px;">C<sub>4</sub>H<sub>10</sub></h4>
+            <p style="color:#d6ece6; font-size:0.9rem; margin-bottom:12px;">Gợi ý: thử mạch không phân nhánh và mạch nhánh.</p>
+            <button class="btn btn-mint" onclick="toggleReveal('isoA')">👁 Xem / ẩn 2 CTCT đúng</button>
+            <div class="ticket-ans" id="isoA" style="font-family:monospace; line-height:1.8;">
+              1) Mạch thẳng: <strong>CH<sub>3</sub>—CH<sub>2</sub>—CH<sub>2</sub>—CH<sub>3</sub></strong><br/>
+              2) Mạch nhánh: <strong>CH<sub>3</sub>—CH(CH<sub>3</sub>)—CH<sub>3</sub></strong>
+            </div>
+          </div>
+          <div class="card-dark">
+            <span class="tag tag-mint" style="margin-bottom:8px;">Thử thách B</span>
+            <h4 style="font-size:1.35rem; margin-bottom:6px;">C<sub>3</sub>H<sub>6</sub></h4>
+            <p style="color:#d6ece6; font-size:0.9rem; margin-bottom:12px;">Gợi ý: thử mạch hở có nối đôi và mạch vòng.</p>
+            <button class="btn btn-mint" onclick="toggleReveal('isoB')">👁 Xem / ẩn 2 CTCT đúng</button>
+            <div class="ticket-ans" id="isoB" style="font-family:monospace; line-height:1.8;">
+              1) Mạch hở có nối đôi: <strong>CH<sub>2</sub>=CH—CH<sub>3</sub></strong><br/>
+              2) Mạch vòng 3 cạnh: <strong>vòng tam giác gồm 3 nhóm CH<sub>2</sub></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-outline" onclick="goSection('sec-quiz')">← Quay lại Đúng/Sai &amp; TN</button>
+        <button class="btn btn-primary" onclick="goSection('sec-summary')">Tiếp theo: Bí kíp &amp; Phiếu chốt →</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: TỔNG KẾT ==================== -->
+    <section id="sec-summary" class="lesson-section">
+      <div class="card-dark" style="margin-bottom:20px;">
+        <div class="section-header" style="margin-bottom:16px;">
+          <div>
+            <div class="eyebrow" style="color:var(--mint);">Tổng kết &amp; Phiếu chốt 3 phút</div>
+            <h2 class="section-title" style="color:#fff;">Bí kíp ôn thi Bài 22 (1 trang nhớ lâu)</h2>
+          </div>
+          <span class="tag tag-amber">PHIẾU CHỐT 3 PHÚT</span>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card" style="color:var(--text);">
+              <div class="bullet-item" style="padding:0; border:none;">
+                <div class="num-circle">1</div>
+                <div><strong>Mẹo nhận diện HCHC &amp; ngoại lệ:</strong> Có carbon, trừ <strong>CO, CO<sub>2</sub>, H<sub>2</sub>CO<sub>3</sub></strong> và muối carbonate (<strong>CaCO<sub>3</sub>, NaHCO<sub>3</sub>…</strong>).</div>
+              </div>
+            </div>
+            <div class="card" style="color:var(--text);">
+              <div class="bullet-item" style="padding:0; border:none;">
+                <div class="num-circle green">2</div>
+                <div><strong>Mẹo viết CTCT không sai hoá trị:</strong> Mỗi chữ <strong>C</strong> luôn đủ <strong>4 gạch</strong>; nhớ đủ gạch nối dọc ở mạch nhánh và mạch vòng.</div>
+              </div>
+            </div>
+            <div class="card" style="color:var(--text);">
+              <div class="bullet-item" style="padding:0; border:none;">
+                <div class="num-circle amber">3</div>
+                <div><strong>Mẹo phân loại trong 2 giây:</strong> Chỉ gồm <strong>C và H</strong> → Hydrocarbon; có thêm nguyên tố khác (<strong>O, N, Cl…</strong>) → Dẫn xuất.</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="ticket-item">
+              <strong>Câu 1:</strong> Trong H<sub>2</sub>CO<sub>3</sub>, CH<sub>3</sub>Cl, CaCO<sub>3</sub>, chất nào là hợp chất hữu cơ?
+              <br/><button class="btn btn-mint" style="margin-top:8px; padding:5px 12px; font-size:0.82rem;" onclick="toggleReveal('tk1')">Hiện đáp án</button>
+              <div class="ticket-ans" id="tk1">✔ <strong>CH<sub>3</sub>Cl</strong> (vì H<sub>2</sub>CO<sub>3</sub> và CaCO<sub>3</sub> là hợp chất vô cơ ngoại lệ).</div>
+            </div>
+            <div class="ticket-item">
+              <strong>Câu 2:</strong> Viết CTCT thu gọn của C<sub>2</sub>H<sub>4</sub> và 1 CTCT của C<sub>4</sub>H<sub>10</sub>.
+              <br/><button class="btn btn-mint" style="margin-top:8px; padding:5px 12px; font-size:0.82rem;" onclick="toggleReveal('tk2')">Hiện đáp án</button>
+              <div class="ticket-ans" id="tk2">✔ C<sub>2</sub>H<sub>4</sub>: <strong>CH<sub>2</sub>=CH<sub>2</sub></strong> &nbsp;|&nbsp; C<sub>4</sub>H<sub>10</sub>: <strong>CH<sub>3</sub>—CH<sub>2</sub>—CH<sub>2</sub>—CH<sub>3</sub></strong> (hoặc CH<sub>3</sub>—CH(CH<sub>3</sub>)—CH<sub>3</sub>).</div>
+            </div>
+            <div class="ticket-item">
+              <strong>Câu 3:</strong> CH<sub>3</sub>COOH là hydrocarbon hay dẫn xuất của hydrocarbon?
+              <br/><button class="btn btn-mint" style="margin-top:8px; padding:5px 12px; font-size:0.82rem;" onclick="toggleReveal('tk3')">Hiện đáp án</button>
+              <div class="ticket-ans" id="tk3">✔ <strong>Dẫn xuất của hydrocarbon</strong> (vì ngoài C, H còn có nguyên tố O).</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px; background:var(--mint); color:var(--bg-dark); padding:14px 18px; border-radius:14px; font-weight:800; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <span>📌 Dặn dò: Đổi chéo chấm phiếu chốt 30 giây · Làm bài tập SGK · Chuẩn bị Bài 23: Alkane.</span>
+          <span id="finalScoreSummary">Tổng điểm hiện tại: 0 điểm</span>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-outline" onclick="goSection('sec-ctct')">← Quay lại Thực hành CTCT</button>
+        <button class="btn btn-primary" onclick="goSection('sec-warmup')">🏠 Về đầu bài giảng</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ---------- SOUND (Web Audio API) ----------
+    let soundOn = true;
+    const audioCtx = (window.AudioContext || window.webkitAudioContext) ? new (window.AudioContext || window.webkitAudioContext)() : null;
+    function beep(ok = true) {
+      if (!soundOn || !audioCtx) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = ok ? 'triangle' : 'sawtooth';
+        o.frequency.value = ok ? 660 : 220;
+        g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + 0.19);
+      } catch(e) {}
+    }
+    document.getElementById('soundBtn').onclick = () => {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+    };
+    document.getElementById('fullBtn').onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+
+    // ---------- SCORE & NAV ----------
+    const scores = { warmup: 0, drag1: 0, drag2: 0, tf: 0, mcq: 0, match: 0 };
+    const MAX_SCORE = 6 + 11 + 9 + 6 + 8 + 4; // 44 điểm tối đa
+    function updateScoreUI() {
+      const total = Object.values(scores).reduce((a,b) => a + b, 0);
+      document.getElementById('scorePill').textContent = `⭐ ${total}/${MAX_SCORE} điểm`;
+      document.getElementById('progressFill').style.width = `${Math.min(100, Math.round((total / MAX_SCORE) * 100))}%`;
+      const finalEl = document.getElementById('finalScoreSummary');
+      if (finalEl) finalEl.textContent = `Tổng điểm hiện tại: ${total}/${MAX_SCORE} điểm (${Math.round((total / MAX_SCORE)*100)}%)`;
+    }
+
+    function goSection(id) {
+      document.querySelectorAll('.lesson-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.go === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => goSection(b.dataset.go));
+
+    // Theory tabs
+    document.querySelectorAll('.subtab').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.subtab').forEach(x => x.classList.remove('active'));
+        document.querySelectorAll('.theory-pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.theory).classList.add('active');
+      };
+    });
+
+    function showAtomInfo(msg) {
+      document.getElementById('molInfo').textContent = msg;
+      beep(true);
+    }
+
+    // CTCT toggle
+    const ctctState = { c2h6: false, c2h4: false };
+    function toggleCTCT(id) {
+      ctctState[id] = !ctctState[id];
+      const el = document.getElementById('view-' + id);
+      if (id === 'c2h6') {
+        el.innerHTML = ctctState[id]
+          ? '  H   H<br/>  |   |<br/>H—C—C—H<br/>  |   |<br/>  H   H'
+          : 'CH<sub>3</sub> — CH<sub>3</sub>';
+      } else {
+        el.innerHTML = ctctState[id]
+          ? 'H       H<br/> \\     / <br/>  C = C  <br/> /     \\ <br/>H       H'
+          : 'CH<sub>2</sub> = CH<sub>2</sub>';
+      }
+    }
+
+    function selectChain(el, text) {
+      document.querySelectorAll('.chain-card').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('chainDesc').textContent = text;
+    }
+
+    function toggleReveal(id) {
+      document.getElementById(id).classList.toggle('show');
+    }
+
+    // ---------- WARMUP 30s ----------
+    const warmupItems = [
+      { id: 'tea', emoji: '🧋', name: 'Ly trà đường', organic: true, note: 'Đường (glucose/sucrose) là HCHC' },
+      { id: 'bottle', emoji: '🧴', name: 'Chai nhựa', organic: true, note: 'Nhựa (polymer) là HCHC' },
+      { id: 'gas', emoji: '🔥', name: 'Ngọn lửa gas', organic: true, note: 'Khí gas (butane, propane) là HCHC' },
+      { id: 'vinegar', emoji: '🍾', name: 'Chai giấm ăn', organic: true, note: 'Acetic acid (CH₃COOH) là HCHC' },
+      { id: 'salt', emoji: '🧂', name: 'Bát muối ăn', organic: false, note: 'NaCl — không chứa C (vô cơ)' },
+      { id: 'copper', emoji: '🧵', name: 'Cuộn dây đồng', organic: false, note: 'Kim loại Cu (vô cơ)' }
+    ];
+    let warmupSel = new Set();
+    let warmupInterval = null;
+    let warmupSec = 30;
+
+    function renderWarmup() {
+      const grid = document.getElementById('warmupGrid');
+      grid.innerHTML = '';
+      warmupItems.forEach(it => {
+        const d = document.createElement('div');
+        d.className = 'obj-card' + (warmupSel.has(it.id) ? ' selected' : '');
+        d.innerHTML = `<div class="obj-emoji">${it.emoji}</div><div class="obj-name">${it.name}</div><div class="obj-sub" id="wsub-${it.id}"></div>`;
+        d.onclick = () => {
+          if (warmupSel.has(it.id)) warmupSel.delete(it.id);
+          else warmupSel.add(it.id);
+          d.classList.toggle('selected');
+        };
+        d.id = 'wcard-' + it.id;
+        grid.appendChild(d);
+      });
+    }
+    function startWarmupTimer() {
+      clearInterval(warmupInterval);
+      warmupSec = 30;
+      const box = document.getElementById('warmupTimer');
+      box.classList.remove('urgent');
+      box.textContent = `⏱ ${warmupSec}s`;
+      warmupInterval = setInterval(() => {
+        warmupSec--;
+        box.textContent = `⏱ ${warmupSec}s`;
+        if (warmupSec <= 5) box.classList.add('urgent');
+        if (warmupSec <= 0) {
+          clearInterval(warmupInterval);
+          box.textContent = '⏰ Hết giờ!';
+          checkWarmup();
+        }
+      }, 1000);
+    }
+    function checkWarmup() {
+      clearInterval(warmupInterval);
+      let okCount = 0;
+      warmupItems.forEach(it => {
+        const card = document.getElementById('wcard-' + it.id);
+        const picked = warmupSel.has(it.id);
+        const isRight = (picked === it.organic);
+        card.classList.remove('selected', 'correct', 'wrong');
+        card.classList.add(isRight ? 'correct' : 'wrong');
+        document.getElementById('wsub-' + it.id).textContent = it.note;
+        if (isRight) okCount++;
+      });
+      scores.warmup = okCount;
+      updateScoreUI();
+      const fb = document.getElementById('warmupFeedback');
+      fb.className = 'feedback-bar show ' + (okCount === 6 ? 'ok' : 'warn');
+      fb.textContent = okCount === 6
+        ? '🎉 Xuất sắc! Bạn nhận diện đúng cả 6/6 vật (4 vật chứa HCHC đều chứa nguyên tố carbon).'
+        : `Bạn đúng ${okCount}/6 vật. 4 vật chứa hợp chất hữu cơ là: Ly trà đường, Chai nhựa, Ngọn lửa gas và Chai giấm ăn.`;
+      beep(okCount === 6);
+    }
+    function resetWarmup() {
+      clearInterval(warmupInterval);
+      warmupSel.clear();
+      document.getElementById('warmupTimer').textContent = '⏱ 30s';
+      document.getElementById('warmupTimer').classList.remove('urgent');
+      document.getElementById('warmupFeedback').className = 'feedback-bar';
+      scores.warmup = 0;
+      updateScoreUI();
+      renderWarmup();
+    }
+
+    // ---------- DRAG & DROP HELPER (Mouse + Tap) ----------
+    let activeChip = null;
+
+    function setupDragSystem(prefix, data, onDropCallback) {
+      const pool = document.getElementById(prefix + '-pool');
+      const zones = document.querySelectorAll(`[id^="${prefix}-"]`);
+      pool.innerHTML = '';
+      zones.forEach(z => {
+        if (z.id !== prefix + '-pool') z.querySelector('.zone-items').innerHTML = '';
+      });
+
+      // Shuffle copy
+      const items = [...data].sort(() => Math.random() - 0.5);
+      items.forEach(it => {
+        const chip = document.createElement('div');
+        chip.className = 'chem-chip';
+        chip.draggable = true;
+        chip.id = `${prefix}-chip-${it.id}`;
+        chip.dataset.group = prefix;
+        chip.dataset.ans = it.ans;
+        chip.innerHTML = it.label;
+
+        chip.addEventListener('dragstart', e => {
+          activeChip = chip;
+          e.dataTransfer.setData('text/plain', chip.id);
+        });
+        chip.addEventListener('click', e => {
+          e.stopPropagation();
+          if (activeChip === chip) {
+            chip.classList.remove('selected-chip');
+            activeChip = null;
+          } else {
+            document.querySelectorAll('.chem-chip').forEach(c => c.classList.remove('selected-chip'));
+            activeChip = chip;
+            chip.classList.add('selected-chip');
+          }
+        });
+        pool.appendChild(chip);
+      });
+
+      zones.forEach(zone => {
+        zone.ondragover = e => { e.preventDefault(); zone.classList.add('dragover'); };
+        zone.ondragleave = () => zone.classList.remove('dragover');
+        zone.ondrop = e => {
+          e.preventDefault();
+          zone.classList.remove('dragover');
+          const id = e.dataTransfer.getData('text/plain');
+          const chip = document.getElementById(id) || activeChip;
+          if (chip && chip.dataset.group === prefix) {
+            const target = zone.id === prefix + '-pool' ? zone : zone.querySelector('.zone-items');
+            target.appendChild(chip);
+            chip.classList.remove('selected-chip', 'ok', 'bad');
+            activeChip = null;
+            onDropCallback?.();
+          }
+        };
+        zone.onclick = () => {
+          if (activeChip && activeChip.dataset.group === prefix) {
+            const target = zone.id === prefix + '-pool' ? zone : zone.querySelector('.zone-items');
+            target.appendChild(activeChip);
+            activeChip.classList.remove('selected-chip', 'ok', 'bad');
+            activeChip = null;
+            onDropCallback?.();
+          }
+        };
+      });
+    }
+
+    // DRAG 1 DATA (Slide 5 - 11 chất)
+    const drag1Data = [
+      { id: 1, label: 'C<sub>6</sub>H<sub>6</sub>', ans: 'hc' },
+      { id: 2, label: 'H<sub>2</sub>SO<sub>4</sub>', ans: 'vc' },
+      { id: 3, label: 'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>', ans: 'hc' },
+      { id: 4, label: 'H<sub>2</sub>CO<sub>3</sub>', ans: 'vc' },
+      { id: 5, label: 'CaCO<sub>3</sub>', ans: 'vc' },
+      { id: 6, label: 'KNO<sub>3</sub>', ans: 'vc' },
+      { id: 7, label: 'C<sub>2</sub>H<sub>4</sub>', ans: 'hc' },
+      { id: 8, label: 'NaOH', ans: 'vc' },
+      { id: 9, label: 'Al<sub>2</sub>O<sub>3</sub>', ans: 'vc' },
+      { id: 10, label: 'CH<sub>3</sub>Cl', ans: 'hc' },
+      { id: 11, label: 'CH<sub>3</sub>OH', ans: 'hc' }
+    ];
+    function updateD1Count() {
+      const left = document.getElementById('d1-pool').children.length;
+      document.getElementById('d1Count').textContent = left > 0 ? `Còn ${left} chất chưa xếp` : 'Đã xếp đủ 11 chất!';
+    }
+    function initDrag1() {
+      scores.drag1 = 0; updateScoreUI();
+      document.getElementById('d1Feedback').className = 'feedback-bar';
+      setupDragSystem('d1', drag1Data, updateD1Count);
+      updateD1Count();
+    }
+    function checkDrag1() {
+      let ok = 0;
+      let placed = 0;
+      ['hc', 'vc'].forEach(zoneKey => {
+        const container = document.querySelector(`#d1-${zoneKey} .zone-items`);
+        [...container.children].forEach(chip => {
+          placed++;
+          chip.classList.remove('ok', 'bad');
+          if (chip.dataset.ans === zoneKey) { chip.classList.add('ok'); ok++; }
+          else chip.classList.add('bad');
+        });
+      });
+      scores.drag1 = ok;
+      updateScoreUI();
+      const fb = document.getElementById('d1Feedback');
+      if (placed < 11) {
+        fb.className = 'feedback-bar show warn';
+        fb.textContent = `Bạn mới xếp ${placed}/11 chất (đúng ${ok}). Hãy kéo nốt các chất còn lại vào 2 nhóm nhé!`;
+      } else if (ok === 11) {
+        fb.className = 'feedback-bar show ok';
+        fb.textContent = '🎉 Tuyệt vời! 11/11 chất chính xác! (5 HCHC: C₆H₆, C₆H₁₂O₆, C₂H₄, CH₃Cl, CH₃OH — 6 vô cơ gồm cả bẫy H₂CO₃, CaCO₃).';
+      } else {
+        fb.className = 'feedback-bar show err';
+        fb.textContent = `Đúng ${ok}/11 chất. Thẻ màu đỏ bị xếp sai nhóm — lưu ý H₂CO₃ và CaCO₃ là hợp chất vô cơ!`;
+      }
+      beep(ok === 11);
+    }
+
+    // DRAG 2 DATA (Slide 14 - 9 chất)
+    const drag2Data = [
+      { id: 1, label: 'CH<sub>4</sub>', ans: 'hydro' },
+      { id: 2, label: 'CH<sub>3</sub>Cl', ans: 'dx' },
+      { id: 3, label: 'CH<sub>2</sub>=CH<sub>2</sub>', ans: 'hydro' },
+      { id: 4, label: 'CH<sub>3</sub>CH<sub>2</sub>OH', ans: 'dx' },
+      { id: 5, label: 'CH<sub>3</sub>COOH', ans: 'dx' },
+      { id: 6, label: 'CH<sub>3</sub>NH<sub>2</sub>', ans: 'dx' },
+      { id: 7, label: 'CH<sub>3</sub>CH<sub>2</sub>CH<sub>3</sub>', ans: 'hydro' },
+      { id: 8, label: 'CH<sub>3</sub>CH=CH<sub>2</sub>', ans: 'hydro' },
+      { id: 9, label: 'CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>3</sub>', ans: 'dx' }
+    ];
+    let d2TimerInt = null, d2Sec = 0, d2Running = false;
+    function toggleD2Timer() {
+      if (d2Running) {
+        clearInterval(d2TimerInt); d2Running = false;
+        document.getElementById('d2TimerBtn').textContent = 'Tiếp tục';
+      } else {
+        d2Running = true;
+        document.getElementById('d2TimerBtn').textContent = 'Dừng';
+        d2TimerInt = setInterval(() => {
+          d2Sec++;
+          document.getElementById('d2Timer').textContent = `⏱ ${d2Sec}s`;
+        }, 1000);
+      }
+    }
+    function initDrag2() {
+      clearInterval(d2TimerInt); d2Running = false; d2Sec = 0;
+      document.getElementById('d2Timer').textContent = '⏱ 0s';
+      document.getElementById('d2TimerBtn').textContent = 'Bấm giờ';
+      scores.drag2 = 0; updateScoreUI();
+      document.getElementById('d2Feedback').className = 'feedback-bar';
+      setupDragSystem('d2', drag2Data);
+    }
+    function checkDrag2() {
+      clearInterval(d2TimerInt); d2Running = false;
+      document.getElementById('d2TimerBtn').textContent = 'Bấm giờ';
+      let ok = 0, placed = 0;
+      ['hydro', 'dx'].forEach(zoneKey => {
+        const container = document.querySelector(`#d2-${zoneKey} .zone-items`);
+        [...container.children].forEach(chip => {
+          placed++;
+          chip.classList.remove('ok', 'bad');
+          if (chip.dataset.ans === zoneKey) { chip.classList.add('ok'); ok++; }
+          else chip.classList.add('bad');
+        });
+      });
+      scores.drag2 = ok;
+      updateScoreUI();
+      const fb = document.getElementById('d2Feedback');
+      if (placed < 9) {
+        fb.className = 'feedback-bar show warn';
+        fb.textContent = `Bạn mới xếp ${placed}/9 chất (đúng ${ok}). Hãy xếp đủ 9 chất nhé!`;
+      } else if (ok === 9) {
+        fb.className = 'feedback-bar show ok';
+        fb.textContent = `🏆 Quá nhanh quá chuẩn! 9/9 chất đúng${d2Sec > 0 ? ' trong ' + d2Sec + ' giây' : ''}!`;
+      } else {
+        fb.className = 'feedback-bar show err';
+        fb.textContent = `Đúng ${ok}/9 chất. Thẻ đỏ đang nằm nhầm nhóm — kiểm tra xem có nguyên tố khác ngoài C, H không nhé!`;
+      }
+      beep(ok === 9);
+    }
+
+    // ---------- TRUE / FALSE & MCQ ----------
+    const tfData = [
+      { q: 'Tất cả các hợp chất có chứa nguyên tố carbon đều là hợp chất hữu cơ.', ans: false, exp: 'Sai! Trừ CO, CO₂, H₂CO₃ và các muối carbonate (CaCO₃, Na₂CO₃, NaHCO₃…).' },
+      { q: 'Liên kết hoá học chủ yếu trong phân tử hợp chất hữu cơ là liên kết cộng hoá trị.', ans: true, exp: 'Đúng! Đây là đặc điểm cấu tạo quan trọng của HCHC.' },
+      { q: 'Trong phân tử hợp chất hữu cơ, carbon luôn có hoá trị IV.', ans: true, exp: 'Đúng! Quy tắc 4 cánh tay: mỗi nguyên tử C luôn có đủ 4 gạch nối.' },
+      { q: 'Hai chất hữu cơ có cùng công thức phân tử thì luôn có tính chất hoá học giống hệt nhau.', ans: false, exp: 'Sai! Ví dụ C₂H₅OH và CH₃—O—CH₃ cùng CTPT C₂H₆O nhưng tính chất rất khác nhau.' },
+      { q: 'Ethylic alcohol (CH₃—CH₂—OH) là dẫn xuất của hydrocarbon.', ans: true, exp: 'Đúng! Vì ngoài C, H còn chứa nguyên tố O.' },
+      { q: 'Khi viết CTCT thu gọn của C₂H₄, có thể bỏ dấu gạch đôi (=) để viết thành CH₂CH₂.', ans: false, exp: 'Sai! Không được bỏ qua dấu gạch đôi (=) khi viết công thức thu gọn → CH₂=CH₂.' }
+    ];
+
+    const mcqData = [
+      {
+        q: 'Câu 1. Dãy chất nào sau đây gồm toàn các hợp chất hữu cơ?',
+        opts: ['CH₄, CO₂, C₂H₅OH', 'C₆H₆, C₂H₄, CH₃Cl', 'CaCO₃, CH₃OH, C₂H₆', 'H₂CO₃, CH₃COOH, C₄H₁₀'],
+        ans: 1,
+        exp: 'C₆H₆, C₂H₄, CH₃Cl đều là HCHC. Các dãy còn lại chứa CO₂, CaCO₃, H₂CO₃ (vô cơ).'
+      },
+      {
+        q: 'Câu 2. Chất nào sau đây có chữ C nhưng là hợp chất VÔ CƠ?',
+        opts: ['CO(NH₂)₂ (urea)', 'CH₃Cl (methyl chloride)', 'NaHCO₃ (muối carbonate)', 'CH₃COOH (acetic acid)'],
+        ans: 2,
+        exp: 'NaHCO₃ là muối carbonate nên thuộc loại hợp chất vô cơ.'
+      },
+      {
+        q: 'Câu 3. Công thức phân tử (CTPT) cho biết thông tin nào?',
+        opts: ['Trật tự liên kết các nguyên tử', 'Thành phần nguyên tố và số lượng nguyên tử mỗi nguyên tố', 'Số lượng cặp electron dùng chung', 'Tính tan trong nước của chất'],
+        ans: 1,
+        exp: 'CTPT cho biết thành phần nguyên tố và số lượng nguyên tử mỗi nguyên tố trong phân tử.'
+      },
+      {
+        q: 'Câu 4. Trong phân tử C₂H₄ (CH₂=CH₂), liên kết giữa hai nguyên tử carbon là:',
+        opts: ['Liên kết đơn (1 cặp e chung)', 'Liên kết đôi (2 cặp e chung)', 'Liên kết ion', 'Liên kết ba (3 cặp e chung)'],
+        ans: 1,
+        exp: 'Dấu "=" biểu thị liên kết đôi, tương ứng 2 cặp electron dùng chung.'
+      },
+      {
+        q: 'Câu 5. Chất nào sau đây là HYDROCARBON?',
+        opts: ['CH₃CH₂OH', 'CH₃NH₂', 'CH₃CH=CH₂', 'CH₃COOH'],
+        ans: 2,
+        exp: 'CH₃CH=CH₂ chỉ chứa 2 nguyên tố C và H nên là hydrocarbon.'
+      },
+      {
+        q: 'Câu 6. Trong các chất dưới đây, chất nào tác dụng được với natri (Na)?',
+        opts: ['CH₃—Cl', 'CH₃—O—CH₃', 'CH₃—CH₂—OH', 'C₄H₁₀'],
+        ans: 2,
+        exp: 'Theo Bảng 22.1 SGK, ethylic alcohol (CH₃—CH₂—OH) tác dụng được với Na, còn dimethyl ether (CH₃—O—CH₃) thì không.'
+      },
+      {
+        q: 'Câu 7. Đặc điểm nào KHÔNG đúng khi nói về mạch carbon của C₄H₁₀?',
+        opts: ['Có thể tạo mạch hở không phân nhánh', 'Có thể tạo mạch hở phân nhánh', 'Có tối thiểu 2 CTCT khác nhau', 'Chỉ tồn tại duy nhất 1 CTCT dạng mạch vòng'],
+        ans: 3,
+        exp: 'C₄H₁₀ có 2 CTCT mạch hở (thẳng và nhánh), không tạo được mạch vòng 4 C (mạch vòng 4 C là C₄H₈).'
+      },
+      {
+        q: 'Câu 8. Quy tắc "4 cánh tay" dùng để kiểm tra điều gì khi viết CTCT?',
+        opts: ['Mỗi C có 4 gạch, mỗi H có 1 gạch, mỗi O có 2 gạch', 'Mỗi nguyên tử bất kỳ đều có 4 gạch', 'Chỉ đếm tổng số nguyên tử H', 'Bỏ qua liên kết nhánh dọc'],
+        ans: 0,
+        exp: 'Carbon hoá trị IV (4 gạch), Hydrogen hoá trị I (1 gạch), Oxygen hoá trị II (2 gạch).'
+      }
+    ];
+
+    let tfAnswered = new Map();
+    let mcqAnswered = new Map();
+
+    function initQuiz() {
+      tfAnswered.clear(); mcqAnswered.clear();
+      scores.tf = 0; scores.mcq = 0;
+      updateScoreUI();
+      updateQuizTag();
+
+      // Render TF
+      const tfList = document.getElementById('tfList');
+      tfList.innerHTML = '';
+      tfData.forEach((it, idx) => {
+        const row = document.createElement('div');
+        row.className = 'tf-row';
+        row.id = `tf-row-${idx}`;
+        row.innerHTML = `
+          <div class="tf-text"><strong>${idx + 1}.</strong> ${it.q}</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="answerTF(${idx}, true, this)">Đúng</button>
+            <button class="tf-btn" onclick="answerTF(${idx}, false, this)">Sai</button>
+          </div>
+          <div class="tf-exp">${it.exp}</div>
+        `;
+        tfList.appendChild(row);
+      });
+
+      // Render MCQ
+      const mcqList = document.getElementById('mcqList');
+      mcqList.innerHTML = '';
+      mcqData.forEach((it, idx) => {
+        const card = document.createElement('div');
+        card.className = 'mcq-card';
+        const letters = ['A', 'B', 'C', 'D'];
+        card.innerHTML = `
+          <div class="mcq-q">${it.q}</div>
+          <div class="mcq-opts">
+            ${it.opts.map((opt, oi) => `<button class="mcq-opt" id="mcq-${idx}-${oi}" onclick="answerMCQ(${idx}, ${oi})"><strong>${letters[oi]}.</strong> ${opt}</button>`).join('')}
+          </div>
+          <div class="mcq-exp" id="mcq-exp-${idx}">💡 ${it.exp}</div>
+        `;
+        mcqList.appendChild(card);
+      });
+    }
+
+    function answerTF(idx, val, btn) {
+      if (tfAnswered.has(idx)) return;
+      const right = (val === tfData[idx].ans);
+      tfAnswered.set(idx, right);
+      const row = document.getElementById(`tf-row-${idx}`);
+      row.classList.add('answered', right ? 'correct' : 'wrong');
+      btn.classList.add(val ? 'chosen-true' : 'chosen-false');
+      if (right) scores.tf++;
+      updateScoreUI(); updateQuizTag(); beep(right);
+    }
+
+    function answerMCQ(idx, oi) {
+      if (mcqAnswered.has(idx)) return;
+      const right = (oi === mcqData[idx].ans);
+      mcqAnswered.set(idx, right);
+      const chosenBtn = document.getElementById(`mcq-${idx}-${oi}`);
+      const correctBtn = document.getElementById(`mcq-${idx}-${mcqData[idx].ans}`);
+      chosenBtn.classList.add(right ? 'ok' : 'bad');
+      if (!right) correctBtn.classList.add('ok');
+      document.querySelectorAll(`[id^="mcq-${idx}-"]`).forEach(b => b.disabled = true);
+      document.getElementById(`mcq-exp-${idx}`).classList.add('show');
+      if (right) scores.mcq++;
+      updateScoreUI(); updateQuizTag(); beep(right);
+    }
+
+    function updateQuizTag() {
+      const done = tfAnswered.size + mcqAnswered.size;
+      const total = tfData.length + mcqData.length;
+      document.getElementById('quizStatusTag').textContent = `Đã làm ${done}/${total} câu`;
+    }
+
+    // ---------- MATCHING CTPT - CTCT ----------
+    const matchData = [
+      { id: 0, ctpt: 'C<sub>2</sub>H<sub>6</sub>', ans: 'CH₃—CH₃', desc: 'Chỉ có liên kết đơn' },
+      { id: 1, ctpt: 'C<sub>2</sub>H<sub>4</sub>', ans: 'CH₂=CH₂', desc: 'Có 1 liên kết đôi C=C' },
+      { id: 2, ctpt: 'C<sub>2</sub>H<sub>6</sub>O (tác dụng Na)', ans: 'CH₃—CH₂—OH', desc: 'Ethylic alcohol' },
+      { id: 3, ctpt: 'C<sub>2</sub>H<sub>6</sub>O (không tác dụng Na)', ans: 'CH₃—O—CH₃', desc: 'Dimethyl ether' }
+    ];
+    const matchOptions = ['CH₃—CH₃', 'CH₂=CH₂', 'CH₃—CH₂—OH', 'CH₃—O—CH₃'];
+
+    function initMatch() {
+      scores.match = 0; updateScoreUI();
+      document.getElementById('matchFeedback').className = 'feedback-bar';
+      const grid = document.getElementById('matchGrid');
+      grid.innerHTML = '';
+      matchData.forEach(it => {
+        const card = document.createElement('div');
+        card.className = 'match-card';
+        card.id = `mcard-${it.id}`;
+        card.innerHTML = `
+          <div style="font-weight:900; font-size:1.15rem; color:var(--bg-dark);">${it.ctpt}</div>
+          <div style="font-size:0.82rem; color:var(--muted);">${it.desc}</div>
+          <select id="msel-${it.id}">
+            <option value="">-- Chọn CTCT thu gọn --</option>
+            ${matchOptions.map(o => `<option value="${o}">${o}</option>`).join('')}
+          </select>
+        `;
+        grid.appendChild(card);
+      });
+    }
+    function checkMatch() {
+      let ok = 0;
+      matchData.forEach(it => {
+        const sel = document.getElementById(`msel-${it.id}`).value;
+        const card = document.getElementById(`mcard-${it.id}`);
+        card.classList.remove('ok', 'bad');
+        if (sel === it.ans) { card.classList.add('ok'); ok++; }
+        else card.classList.add('bad');
+      });
+      scores.match = ok;
+      updateScoreUI();
+      const fb = document.getElementById('matchFeedback');
+      fb.className = 'feedback-bar show ' + (ok === 4 ? 'ok' : 'warn');
+      fb.textContent = ok === 4
+        ? '🎉 Chính xác 4/4 cặp! Bạn nắm rất vững cách chuyển từ CTPT sang CTCT thu gọn.'
+        : `Bạn ghép đúng ${ok}/4 cặp. Xem lại các thẻ viền đỏ nhé!`;
+      beep(ok === 4);
+    }
+
+    // ---------- RESET ALL ----------
+    document.getElementById('resetBtn').onclick = () => {
+      if (!confirm('Làm lại toàn bộ bài tập và đưa điểm về 0?')) return;
+      resetWarmup(); initDrag1(); initDrag2(); initQuiz(); initMatch();
+    };
+
+    // ---------- INIT ----------
+    renderWarmup();
+    initDrag1();
+    initDrag2();
+    initQuiz();
+    initMatch();
+    updateScoreUI();
+  </script>
+</body>
+</html>
