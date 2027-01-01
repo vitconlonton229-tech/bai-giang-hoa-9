@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bài 25: Nguồn nhiên liệu — Bài giảng tương tác KHTN 9</title>
+<style>
+  :root{
+    --dark:#2b1d0e; --page:#fbf6ef; --card:#fff; --text:#2b1d0e; --muted:#6f5a44;
+    --or:#e8590c; --or-d:#c2410c; --gold:#f59f00; --oil:#3d2b1f; --gas:#1c7ed6; --water:#22b8cf; --green:#2b8a3e;
+    --red:#e03131; --red-bg:#fff5f5; --amber-bg:#fff4e6; --amber-b:#ffc078;
+    --border:#ecdcc8; --shadow:0 10px 28px rgba(43,29,14,.08); --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,Arial,sans-serif;background:var(--page);color:var(--text);line-height:1.55}
+  sub{font-size:.72em;vertical-align:-.22em}
+  button{font-family:inherit}
+  .topbar{position:sticky;top:0;z-index:100;background:rgba(43,29,14,.97);color:#fff;border-bottom:3px solid var(--or);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  .tb{max-width:1220px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+  .brand{display:flex;gap:10px;align-items:center;font-weight:800}
+  .badge{background:var(--or);padding:4px 10px;border-radius:999px;font-size:.74rem;text-transform:uppercase}
+  .nav{display:flex;flex-wrap:wrap;gap:6px}
+  .nav-btn{background:rgba(255,255,255,.08);color:#ffe8cc;border:1px solid rgba(255,255,255,.15);padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:600;cursor:pointer}
+  .nav-btn:hover{background:rgba(255,255,255,.18)}
+  .nav-btn.active{background:#ffd8a8;color:var(--dark);font-weight:800}
+  .acts{display:flex;gap:8px;align-items:center}
+  .score{background:rgba(245,159,0,.2);border:1px solid rgba(255,212,59,.55);color:#ffe066;padding:5px 12px;border-radius:999px;font-weight:800;font-size:.85rem;white-space:nowrap}
+  .ib{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:1rem}
+  .ptrack{height:4px;background:rgba(255,255,255,.12)}
+  .pfill{height:100%;width:0;background:linear-gradient(90deg,var(--or),#ffd43b,#69db7c);transition:width .35s}
+  .container{max-width:1180px;margin:0 auto;padding:24px 18px 64px}
+  .sec{display:none;animation:fu .28s ease}.sec.active{display:block}
+  @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .eyebrow{color:var(--or);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+  h2.st{font-size:clamp(1.45rem,2.6vw,2.05rem);font-weight:900;color:var(--dark);line-height:1.2}
+  h3{color:var(--dark)}
+  .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:800}
+  .tag-or{background:var(--or);color:#fff}.tag-soft{background:#ffe8cc;color:var(--dark);border:1px solid #ffc078}.tag-dark{background:var(--dark);color:#ffd8a8}
+  .card{background:var(--card);border:2px solid var(--border);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+  .cd{background:var(--dark);color:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+  .cd h3{color:#ffd8a8}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .split{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+  .mb{margin-bottom:20px}
+  .btn{border:none;border-radius:12px;padding:10px 18px;font-size:.94rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+  .btn:active{transform:scale(.97)}
+  .bp{background:var(--or);color:#fff;box-shadow:0 6px 16px rgba(232,89,12,.3)}.bp:hover{background:var(--or-d)}
+  .bl{background:#ffd8a8;color:var(--dark)}.bl:hover{background:#ffc078}
+  .bo{background:#fff;color:var(--dark);border:2px solid var(--border)}.bo:hover{border-color:var(--or)}
+  .bg{background:var(--green);color:#fff}
+  .bsm{padding:6px 12px;font-size:.82rem}
+  /* hero */
+  .hero{background:linear-gradient(135deg,#2b1d0e,#5c3a1a);color:#fff;border-radius:24px;padding:32px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(43,29,14,.25)}
+  .hero::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,var(--oil) 0 33%,var(--or) 33% 66%,#69db7c 66%)}
+  .hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.1;margin:8px 0 12px}
+  .hero .lead{color:#ffe8cc;margin-bottom:18px}
+  .kick{color:#ffd43b;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .pill{padding:6px 14px;border-radius:999px;font-weight:800;font-size:.85rem}
+  .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,216,168,.25);border-radius:20px;padding:20px;text-align:center}
+  .big{font-size:3.6rem;font-weight:900;color:#ffd43b;line-height:1}
+  /* use cards */
+  .use{border:2px solid var(--border);border-radius:16px;padding:18px 12px;text-align:center;cursor:pointer;background:#fff;transition:.15s;user-select:none}
+  .use:hover{transform:translateY(-2px);border-color:var(--or)}
+  .use .e{font-size:2.6rem}.use .t{font-weight:900;margin-top:4px}
+  .use .d{display:none;margin-top:8px;font-size:.88rem;color:var(--muted)}
+  .use.open{background:#fff4e6;border-color:var(--or)}.use.open .d{display:block}
+  /* bullets */
+  .bi{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--border)}
+  .bi:last-child{border-bottom:none}
+  .nc{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--or);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .nc.b{background:var(--gas)}.nc.g{background:var(--green)}.nc.o{background:var(--oil)}
+  .trap{background:rgba(255,255,255,.07);border:1px solid rgba(255,216,168,.25);border-radius:14px;padding:14px 16px;margin-top:12px}
+  .cd ul li{margin:7px 0 7px 18px;color:#ffe8cc}
+  .didyou{background:#fff4e6;border-left:5px solid var(--gold);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+  /* subtabs */
+  .subtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .subtab{background:#fff;color:var(--dark);border:2px solid var(--border);padding:9px 16px;border-radius:12px;font-weight:800;font-size:.9rem;cursor:pointer}
+  .subtab.active{background:var(--or);color:#fff;border-color:var(--or);box-shadow:0 6px 14px rgba(232,89,12,.25)}
+  .pane{display:none;animation:fu .22s}.pane.active{display:block}
+  /* oil field svg */
+  .field svg{width:100%;height:auto;border-radius:14px}
+  .layer{cursor:pointer;transition:opacity .2s}
+  .layer:hover{opacity:.8}
+  .layer.hl{stroke:#ffd43b;stroke-width:4}
+  .linfo{margin-top:10px;padding:12px 14px;border-radius:12px;background:#fff4e6;border:2px solid #ffc078;font-weight:600;min-height:52px}
+  /* compare bars */
+  .bar{height:26px;border-radius:999px;background:#e9ecef;overflow:hidden;margin:6px 0 12px}
+  .bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--gas),#74c0fc);color:#fff;font-weight:900;font-size:.85rem;display:flex;align-items:center;padding-left:12px;transition:width 1.2s ease}
+  /* flow */
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center;margin:12px 0}
+  .step{background:#fff;border:2px solid var(--border);border-radius:14px;padding:12px 14px;text-align:center;min-width:130px;opacity:.35;transition:.3s}
+  .step.on{opacity:1;border-color:var(--or);background:#fff4e6;transform:translateY(-2px)}
+  .step .e{font-size:1.8rem}
+  .arr{font-weight:900;color:var(--or);font-size:1.3rem}
+  /* tower */
+  .tower-wrap{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:start}
+  .tower{border:4px solid #495057;border-radius:40px 40px 10px 10px;overflow:hidden;background:#f1f3f5}
+  .frac{padding:9px 12px;font-weight:800;font-size:.9rem;cursor:pointer;border-bottom:2px solid #dee2e6;display:flex;justify-content:space-between;transition:.15s;color:#fff}
+  .frac:hover{filter:brightness(1.1);padding-left:18px}
+  .frac.sel{outline:4px solid #ffd43b;outline-offset:-4px}
+  .frac small{opacity:.85;font-weight:600}
+  .fdetail{background:#fff;border:2px solid var(--border);border-radius:16px;padding:18px}
+  .fdetail .ic{font-size:3rem}
+  /* state cards */
+  .stc{border-radius:16px;overflow:hidden;border:2px solid var(--border);background:#fff}
+  .stc h4{color:#fff;padding:10px 14px;font-size:1.02rem}
+  .stc p{padding:12px 14px}
+  /* safety flip */
+  .flip{perspective:900px;height:190px;cursor:pointer}
+  .fi{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+  .flip.on .fi{transform:rotateY(180deg)}
+  .ff,.fbk{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .ff{background:#fff;border:2px solid var(--border)}
+  .ff .e{font-size:2.6rem}.ff b{margin-top:6px}
+  .fbk{background:var(--dark);color:#ffe8cc;transform:rotateY(180deg);font-size:.92rem;font-weight:600}
+  /* drag */
+  .pool{background:#fffaf3;border:2px dashed var(--or);border-radius:16px;padding:14px;min-height:80px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-bottom:16px}
+  .zones{display:grid;gap:14px;margin-bottom:16px}
+  .z3{grid-template-columns:repeat(3,1fr)}.z2{grid-template-columns:1fr 1fr}
+  .zone{border-radius:16px;padding:12px;min-height:150px;border:2.5px dashed #dcc3a5;background:#fff;transition:.15s}
+  .zone.over{transform:scale(1.015);box-shadow:0 0 0 4px rgba(232,89,12,.2);background:#fff4e6}
+  .zone h4{font-size:.98rem;font-weight:900;text-align:center;padding:8px;border-radius:10px;margin-bottom:10px;color:#fff}
+  .zi{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:70px}
+  .chip{background:var(--dark);color:#fff;padding:9px 14px;border-radius:12px;font-weight:800;font-size:.93rem;cursor:grab;user-select:none;box-shadow:0 4px 10px rgba(43,29,14,.18);border:2px solid transparent;transition:.14s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip.sel{border-color:#ffd43b;box-shadow:0 0 0 3px rgba(255,212,59,.5)}
+  .chip.ok{background:var(--green)}.chip.bad{background:var(--red)}
+  .chip.txt{font-weight:600;font-size:.86rem;max-width:280px;text-align:center}
+  .mrow{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;padding:8px 12px;border:2px solid var(--border);border-radius:14px;margin-bottom:8px;background:#fff}
+  .mrow .k{font-weight:900;color:var(--or-d)}
+  .slot{min-height:44px;border:2.5px dashed var(--or);border-radius:10px;display:flex;align-items:center;justify-content:flex-start;background:#fff8f0;padding:3px}
+  .slot.over{background:#ffe8cc}
+  /* order layers */
+  .ordwrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .oslot{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;margin-bottom:8px;background:#f8f9fa;border:2px solid var(--border)}
+  .oslot .lv{font-weight:900;width:90px;font-size:.85rem;color:var(--muted)}
+  .oslot .slot{flex:1}
+  .fb{padding:12px 16px;border-radius:12px;font-weight:700;margin-top:12px;display:none}
+  .fb.show{display:block;animation:fu .2s}
+  .fb.ok{background:#d3f9d8;color:#2b8a3e;border:1.5px solid #69db7c}
+  .fb.warn{background:var(--amber-bg);color:#a34d00;border:1.5px solid var(--amber-b)}
+  .fb.err{background:var(--red-bg);color:#c92a2a;border:1.5px solid #ffa8a8}
+  /* tf / mcq */
+  .tf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:2px solid var(--border);border-radius:14px;background:#fff;margin-bottom:10px}
+  .tf.correct{border-color:var(--green);background:#f2fbf6}.tf.wrong{border-color:var(--red);background:var(--red-bg)}
+  .tft{flex:1 1 320px;font-weight:600}
+  .tfe{width:100%;font-size:.88rem;color:var(--muted);padding-top:8px;border-top:1px dashed var(--border);display:none}
+  .tf.ans .tfe{display:block}
+  .tfb{padding:7px 16px;border-radius:10px;border:2px solid var(--border);background:#fffaf3;font-weight:800;cursor:pointer}
+  .tfb.ct{background:var(--green);color:#fff;border-color:var(--green)}.tfb.cf{background:var(--red);color:#fff;border-color:var(--red)}
+  .mcq{border:2px solid var(--border);border-radius:16px;padding:18px;background:#fff;margin-bottom:14px}
+  .mq{font-weight:800;margin-bottom:12px}
+  .mo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--border);background:#fffaf3;font-weight:600;cursor:pointer;font-size:.94rem}
+  .opt:hover:not(:disabled){border-color:var(--or)}
+  .opt.ok{background:#d3f9d8;border-color:var(--green);color:#2b8a3e;font-weight:800}.opt.bad{background:var(--red-bg);border-color:var(--red);color:#c92a2a}
+  .me{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff4e6;border-left:4px solid var(--or);font-size:.89rem;display:none}
+  .me.show{display:block}
+  .timer{display:inline-flex;gap:6px;align-items:center;background:var(--dark);color:#ffd43b;border-radius:10px;padding:6px 12px;font-weight:800}
+  .timer.urg{background:var(--red);color:#fff}
+  /* gas leak scenario */
+  .scn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .act{border:2px solid var(--border);border-radius:14px;padding:14px;text-align:center;cursor:pointer;background:#fff;font-weight:700;user-select:none;transition:.15s}
+  .act .e{font-size:2rem}
+  .act.pick{border-color:var(--or);background:#fff4e6;box-shadow:0 0 0 3px rgba(232,89,12,.18)}
+  .act.ok{border-color:var(--green);background:#d3f9d8}.act.bad{border-color:var(--red);background:var(--red-bg)}
+  .act small{display:block;font-weight:600;color:var(--muted);margin-top:6px;min-height:18px}
+  /* reveal */
+  .ti{background:rgba(255,255,255,.08);border:1px solid rgba(255,216,168,.25);border-radius:14px;padding:14px;margin-bottom:12px}
+  .ta{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(255,216,168,.16);color:#ffe8cc;font-weight:600;display:none}
+  .ta.show{display:block;animation:fu .2s}
+  .mm{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+  .mmc{background:var(--or);color:#fff;border-radius:50%;width:180px;height:180px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:1.15rem;box-shadow:0 0 0 8px #ffd8a8;margin:auto}
+  .mmb{background:#fff;color:var(--text);border-radius:14px;padding:12px 14px;margin-bottom:12px;border-left:6px solid var(--or)}
+  .mmb b{color:var(--or-d)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px;padding-top:16px;border-top:2px dashed var(--border)}
+  @media(max-width:900px){.hero,.split,.g2,.g3,.mm,.tower-wrap,.ordwrap{grid-template-columns:1fr}.g4,.scn{grid-template-columns:1fr 1fr}.mo{grid-template-columns:1fr}.z3{grid-template-columns:1fr}}
+  @media(max-width:640px){.z2,.g4,.scn{grid-template-columns:1fr}.mrow{grid-template-columns:1fr}.container{padding:16px 12px 48px}.nav-btn{font-size:.76rem;padding:5px 9px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb">
+    <div class="brand"><span class="badge">KHTN 9</span><span>Bài 25: Nguồn nhiên liệu</span></div>
+    <nav class="nav">
+      <button class="nav-btn active" data-go="s1">1. Khởi động</button>
+      <button class="nav-btn" data-go="s2">2. Dầu mỏ &amp; khí</button>
+      <button class="nav-btn" data-go="s3">3. Nhiên liệu</button>
+      <button class="nav-btn" data-go="s4">4. Kéo thả</button>
+      <button class="nav-btn" data-go="s5">5. Đúng/Sai &amp; TN</button>
+      <button class="nav-btn" data-go="s6">6. Tổng kết</button>
+    </nav>
+    <div class="acts">
+      <span class="score" id="scorePill">⭐ 0 điểm</span>
+      <button class="ib" id="soundBtn" title="Âm thanh">🔊</button>
+      <button class="ib" id="fullBtn" title="Toàn màn hình">⛶</button>
+      <button class="ib" id="resetBtn" title="Làm lại toàn bộ">↺</button>
+    </div>
+  </div>
+  <div class="ptrack"><div class="pfill" id="pfill"></div></div>
+</header>
+
+<main class="container">
+
+<!-- ============ S1 ============ -->
+<section id="s1" class="sec active">
+  <div class="hero">
+    <div>
+      <div class="kick">Khoa học tự nhiên 9 – Kết nối tri thức</div>
+      <h1>BÀI 25: NGUỒN NHIÊN LIỆU</h1>
+      <p class="lead">Nguồn năng lượng vận hành thế giới – từ năng lượng hoá thạch đến giải pháp tương lai xanh.</p>
+      <div class="pills"><span class="pill" style="background:#3d2b1f;border:1px solid #8d6e63">🛢 Dầu mỏ</span><span class="pill" style="background:var(--or)">🔥 Nhiên liệu</span><span class="pill" style="background:var(--green)">🌱 Xanh &amp; tiết kiệm</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <button class="btn bl" onclick="document.getElementById('warm').scrollIntoView({behavior:'smooth'})">🚀 Khởi động</button>
+        <button class="btn bp" onclick="go('s2')">📘 Vào bài học</button>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="big"><span id="cnt">0</span>%+</div>
+      <div style="font-weight:800;margin-top:8px">năng lượng toàn cầu đến từ <span style="color:#ffd43b">nhiên liệu hoá thạch</span></div>
+      <div style="color:#ffe8cc;font-size:.9rem;margin-top:6px">dầu mỏ · khí thiên nhiên · than đá</div>
+      <button class="btn bl bsm" style="margin-top:12px" onclick="countUp()">▶ Chạy số liệu</button>
+    </div>
+  </div>
+
+  <div class="card" id="warm">
+    <div class="sh" style="margin-bottom:10px"><div><div class="eyebrow">Khởi động</div><h2 class="st">Điều gì giúp xe chạy, bếp cháy, nhà máy vận hành?</h2></div></div>
+    <p style="color:var(--muted);font-weight:600;margin-bottom:14px">Nhấn vào từng thẻ để đoán nhiên liệu được sử dụng:</p>
+    <div class="g3">
+      <div class="use" onclick="this.classList.toggle('open')"><div class="e">🏍️🚗✈️</div><div class="t">Giao thông</div><div class="d">Xăng, dầu diesel, dầu hoả (máy bay)</div></div>
+      <div class="use" onclick="this.classList.toggle('open')"><div class="e">🍳🔥</div><div class="t">Nấu nướng</div><div class="d">Gas (khí hoá lỏng: propane, butane), củi, than</div></div>
+      <div class="use" onclick="this.classList.toggle('open')"><div class="e">🏭⚡</div><div class="t">Sản xuất điện</div><div class="d">Than đá, khí thiên nhiên – nhà máy nhiệt điện</div></div>
+    </div>
+    <div class="didyou" style="margin-top:16px"><b>❓ Câu hỏi bài học:</b> Dầu mỏ hình thành thế nào? Chế biến ra sao? Dùng thế nào để an toàn, tiết kiệm?</div>
+  </div>
+  <div class="foot"><span style="color:var(--muted);font-size:.9rem">Chuyển mục bất kỳ lúc nào trên thanh trên cùng.</span><button class="btn bp" onclick="go('s2')">Tiếp: Dầu mỏ &amp; khí →</button></div>
+</section>
+
+<!-- ============ S2 DẦU MỎ ============ -->
+<section id="s2" class="sec">
+  <div class="sh"><div><div class="eyebrow">I. Dầu mỏ, khí mỏ dầu &amp; khí thiên nhiên</div><h2 class="st">Lý thuyết cô đọng – Phần I</h2></div><span class="tag tag-or">✎ GHI VÀO VỞ</span></div>
+  <div class="subtabs">
+    <button class="subtab active" data-p="p1">1. Cấu tạo mỏ dầu</button>
+    <button class="subtab" data-p="p2">2. Khí mỏ dầu vs Khí thiên nhiên</button>
+    <button class="subtab" data-p="p3">3. Khai thác</button>
+    <button class="subtab" data-p="p4">4. Chưng cất &amp; Bảng 25.1</button>
+  </div>
+
+  <div class="pane active" id="p1">
+    <div class="split">
+      <div class="card field">
+        <h3 style="margin-bottom:8px">Hình 25.1: Sơ đồ cấu tạo mỏ dầu — nhấn vào từng lớp</h3>
+        <svg viewBox="0 0 500 260">
+          <rect width="500" height="260" fill="#e8d5c4"/>
+          <path d="M0 260 L0 200 Q250 20 500 200 L500 260 Z" fill="#a1887f"/>
+          <path class="layer" id="Lwater" onclick="layer('water')" d="M30 205 Q250 60 470 205 L470 235 Q250 120 30 235 Z" fill="#66d9e8"/>
+          <path class="layer" id="Loil" onclick="layer('oil')" d="M95 165 Q250 70 405 165 L470 205 Q250 60 30 205 Z" fill="#5c7cfa"/>
+          <path class="layer" id="Lgas" onclick="layer('gas')" d="M170 120 Q250 75 330 120 L405 165 Q250 70 95 165 Z" fill="#d8f5a2"/>
+          <path d="M0 200 Q250 20 500 200" fill="none" stroke="#6d4c41" stroke-width="10"/>
+          <path d="M0 250 Q250 110 500 250" fill="none" stroke="#6d4c41" stroke-width="10"/>
+          <g font-weight="900" font-size="15" fill="#2b1d0e" pointer-events="none">
+            <text x="232" y="122">Khí</text><text x="225" y="160">Dầu</text><text x="380" y="222">Nước mặn</text>
+          </g>
+        </svg>
+        <div class="linfo" id="linfo">👆 Nhấn vào lớp Khí / Dầu / Nước mặn để xem thông tin.</div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px">Ghi nhớ</h3>
+        <div class="bi"><div class="nc o">1</div><div><b>Dầu mỏ</b> là nhiên liệu hoá thạch, có trong vỏ Trái Đất; thành phần chính là các <b>hydrocarbon</b>. Thành phần dầu mỏ khác nhau tuỳ vị trí mỏ.</div></div>
+        <div class="bi"><div class="nc">2</div><div>Dầu mỏ: chất lỏng sánh, màu nâu sẫm, <b>không tan trong nước</b> và <b>nhẹ hơn nước</b>.</div></div>
+        <div class="bi"><div class="nc b">3</div><div>Mỏ dầu thường có <b>3 lớp</b>: khí mỏ dầu (trên) → dầu lỏng (giữa) → nước mặn (đáy).</div></div>
+        <div class="didyou">💡 Vì dầu nhẹ hơn nước và khí nhẹ hơn dầu nên các lớp sắp xếp từ trên xuống: <b>Khí – Dầu – Nước mặn</b>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="p2">
+    <div class="g2">
+      <div class="card">
+        <h3>Khí mỏ dầu <span style="font-weight:600;color:var(--muted)">(khí đồng hành)</span></h3>
+        <p style="margin-top:6px">Tồn tại cùng dầu trong mỏ dầu (lớp trên cùng).</p>
+        <div style="font-weight:800;margin-top:10px">Hàm lượng methane CH<sub>4</sub>:</div>
+        <div class="bar"><div id="bar1" data-w="75">≈ 75%</div></div>
+        <p style="font-size:.9rem;color:var(--muted)">Còn lại là một số hydrocarbon khí khác.</p>
+      </div>
+      <div class="card">
+        <h3>Khí thiên nhiên</h3>
+        <p style="margin-top:6px">Tập trung trong mỏ khí riêng hoặc rải rác thoát ra từ lớp bùn ở đáy ao.</p>
+        <div style="font-weight:800;margin-top:10px">Hàm lượng methane CH<sub>4</sub>:</div>
+        <div class="bar"><div id="bar2" data-w="95">≈ 95%</div></div>
+        <p style="font-size:.9rem;color:var(--muted)">Còn có ethane, propane, butane và một ít CO<sub>2</sub>, N<sub>2</sub>…</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin:14px 0"><button class="btn bp" onclick="bars()">📊 So sánh hàm lượng CH₄</button></div>
+    <div class="cd">
+      <span class="tag tag-or" style="margin-bottom:8px">⚠ BẪY HAY GẶP</span>
+      <ul>
+        <li>Thành phần chính của <b>cả hai</b> loại khí đều là <b>methane CH<sub>4</sub></b> (không phải ethylene!).</li>
+        <li>Khí mỏ dầu ~<b>75%</b> CH<sub>4</sub> · Khí thiên nhiên ~<b>95%</b> CH<sub>4</sub>.</li>
+        <li>Bình gas chứa chủ yếu <b>propane, butane</b>, nén ở thể lỏng.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pane" id="p3">
+    <div class="card mb">
+      <h3>2. Phương pháp khai thác — nhấn "Chạy quy trình"</h3>
+      <div class="flow" id="flow">
+        <div class="step"><div class="e">⛏️</div><b>Khoan giếng</b><div style="font-size:.8rem">thu dầu và khí</div></div><span class="arr">→</span>
+        <div class="step"><div class="e">⛲</div><b>Dầu tự phun / bơm đẩy</b><div style="font-size:.8rem">do áp suất cao</div></div><span class="arr">→</span>
+        <div class="step"><div class="e">🧹</div><b>Loại bỏ tạp chất</b><div style="font-size:.8rem">thu dầu thô</div></div><span class="arr">→</span>
+        <div class="step"><div class="e">🚢</div><b>Tàu chở dầu / đường ống</b></div><span class="arr">→</span>
+        <div class="step"><div class="e">🏭</div><b>Nhà máy lọc dầu</b><div style="font-size:.8rem">chưng cất</div></div>
+      </div>
+      <div style="text-align:center"><button class="btn bp" onclick="runFlow()">▶ Chạy quy trình</button></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="bi"><div class="nc o">a</div><div><b>Dầu mỏ &amp; khí mỏ dầu:</b> khoan, thu dầu và khí → loại bỏ tạp chất thu <b>dầu thô</b> → vận chuyển (ống dẫn, tàu) đến nhà máy lọc dầu → <b>chưng cất</b>.</div></div>
+        <div class="bi"><div class="nc b">b</div><div><b>Khí thiên nhiên:</b> khoan xuống mỏ khí, khí <b>tự phun lên</b> do áp suất ở mỏ lớn hơn áp suất khí quyển → xử lí tại nhà máy → phân phối.</div></div>
+      </div>
+      <div class="card">
+        <div class="didyou" style="margin-top:0">🇻🇳 <b>Em có biết?</b> Mỏ Bạch Hổ (ngoài khơi Vũng Tàu) khai thác dầu thương mại từ năm 1986.</div>
+        <div class="didyou">🇻🇳 Dung Quất là nhà máy lọc dầu đầu tiên của Việt Nam (từ 2009).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="p4">
+    <div class="card mb">
+      <h3 style="margin-bottom:4px">Chưng cất phân đoạn – chia tách "kho báu" dầu thô</h3>
+      <p style="color:var(--muted);margin-bottom:14px"><b>Nguyên lí:</b> dầu thô là hỗn hợp nhiều chất → dựa vào <b>nhiệt độ sôi khác nhau</b>, các phân đoạn bay hơi, ngưng tụ ở các độ cao khác nhau trong tháp. Nhấn vào từng phân đoạn:</p>
+      <div class="tower-wrap">
+        <div class="tower" id="tower"></div>
+        <div class="fdetail" id="fdetail"><div class="ic">🛢️</div><h3>Chọn một phân đoạn</h3><p style="color:var(--muted)">Phân đoạn nhẹ (sôi thấp) thu ở đỉnh tháp; phân đoạn nặng thu ở đáy tháp.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s1')">← Khởi động</button><button class="btn bp" onclick="go('s3')">Tiếp: Nhiên liệu →</button></div>
+</section>
+
+<!-- ============ S3 NHIÊN LIỆU ============ -->
+<section id="s3" class="sec">
+  <div class="sh"><div><div class="eyebrow">II. Nhiên liệu</div><h2 class="st">Lý thuyết cô đọng – Phần II</h2></div><span class="tag tag-or">✎ GHI VÀO VỞ</span></div>
+  <div class="card mb">
+    <h3>1. Khái niệm &amp; phân loại</h3>
+    <div style="background:var(--dark);color:#fff;border-radius:14px;padding:14px 18px;margin:10px 0 16px;font-size:1.08rem">🔥 <b style="color:#ffd43b">Nhiên liệu</b> là những chất <b>cháy được</b>, khi cháy <b>toả nhiệt và phát sáng</b>.</div>
+    <div style="font-weight:800;color:var(--or-d);margin-bottom:8px">a) Theo trạng thái (ở điều kiện thường):</div>
+    <div class="g3 mb">
+      <div class="stc"><h4 style="background:#6d4c41">🪵 Nhiên liệu rắn</h4><p>Gỗ, than đá, than củi, than mỏ…</p></div>
+      <div class="stc"><h4 style="background:var(--or)">⛽ Nhiên liệu lỏng</h4><p>Xăng, dầu hoả, dầu diesel, ethanol…</p></div>
+      <div class="stc"><h4 style="background:var(--gas)">💨 Nhiên liệu khí</h4><p>Khí thiên nhiên, khí mỏ dầu, biogas, hydrogen, methane, propane, butane…</p></div>
+    </div>
+    <div style="font-weight:800;color:var(--or-d);margin-bottom:8px">b) Theo nguồn gốc:</div>
+    <div class="g2">
+      <div class="stc"><h4 style="background:var(--oil)">⛏ Nhiên liệu hoá thạch</h4><p>Than đá, dầu mỏ, khí thiên nhiên… hình thành từ xác sinh vật vùi lấp hàng triệu năm. <b>Nguồn cung có hạn, gây ô nhiễm</b> – là nguồn nhiên liệu chính hiện nay.</p></div>
+      <div class="stc"><h4 style="background:var(--green)">🌱 Nhiên liệu sinh học</h4><p><b>Xăng E5/E10</b>: pha ethanol C<sub>2</sub>H<sub>5</sub>OH từ tinh bột (sắn, ngô). <b>Biogas</b>: khí sinh học từ phân chuồng, rác hữu cơ. <b>Tái tạo được, thân thiện hơn.</b></p></div>
+    </div>
+  </div>
+
+  <div class="card mb">
+    <h3 style="margin-bottom:10px">2. Sử dụng nhiên liệu — vai trò (nhấn để mở)</h3>
+    <div class="g4">
+      <div class="use" onclick="this.classList.toggle('open')"><div class="e">🚚</div><div class="t">Giao thông vận tải</div><div class="d">Xe máy, ô tô, tàu thuỷ, máy bay chạy bằng xăng, dầu hoả, diesel.</div></div>
+      <div class="use" onclick="this.classList.toggle('open')"><div class="e">🏭</div><div class="t">Công nghiệp &amp; năng lượng</div><div class="d">Than đá, khí thiên nhiên vận hành nhà máy nhiệt điện, luyện kim.</div></div>
+      <div class="use" onclick="this.classList.toggle('open')"><div class="e">🏠</div><div class="t">Sinh hoạt gia đình</div><div class="d">Gas, củi, cồn dùng để đun nấu, sưởi ấm.</div></div>
+      <div class="use" onclick="this.classList.toggle('open')"><div class="e">🧪</div><div class="t">Nguyên liệu hoá dầu</div><div class="d">Đầu vào cho ngành nhựa, phân bón, dược phẩm, sợi tổng hợp…</div></div>
+    </div>
+  </div>
+
+  <div class="card mb">
+    <h3 style="margin-bottom:4px">An toàn cháy nổ — lật thẻ để xem nguyên tắc</h3>
+    <p style="color:var(--muted);margin-bottom:12px">Nhiên liệu là chất dễ cháy → phải tuân thủ nghiêm ngặt quy tắc an toàn, phòng cháy và chữa cháy.</p>
+    <div class="g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="fi"><div class="ff"><div class="e">🛢️</div><b>Bình gas</b><small style="color:var(--muted)">Nhấn để lật</small></div><div class="fbk">Đặt nơi thông thoáng, xa nguồn nhiệt; kiểm tra van thường xuyên để tránh rò rỉ.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="fi"><div class="ff"><div class="e">⛽</div><b>Xăng, dầu</b><small style="color:var(--muted)">Nhấn để lật</small></div><div class="fbk">Bảo quản trong bình chứa đúng tiêu chuẩn; tuyệt đối không dùng lửa gần nơi chứa.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="fi"><div class="ff"><div class="e">🚪</div><b>Phòng kín</b><small style="color:var(--muted)">Nhấn để lật</small></div><div class="fbk">Không đốt than, gas… trong phòng kín: nguy cơ ngộ độc khí CO, có thể tử vong.</div></div></div>
+    </div>
+    <div class="didyou">👃 <b>Em có biết?</b> Khí gas vốn không mùi. Người ta thêm chất tạo mùi đặc trưng để dễ phát hiện khi rò rỉ.</div>
+  </div>
+
+  <div class="split">
+    <div class="card">
+      <h3 style="margin-bottom:8px">Tiết kiệm nhiên liệu &amp; bảo vệ môi trường</h3>
+      <p style="margin-bottom:8px"><b>Vì sao?</b> Nhiên liệu hoá thạch <b>có hạn</b>; đốt cháy thải khí gây <b>ô nhiễm, biến đổi khí hậu</b>.</p>
+      <div class="bi"><div class="nc g">1</div><div>Tắt thiết bị, động cơ khi không sử dụng.</div></div>
+      <div class="bi"><div class="nc g">2</div><div>Ưu tiên giao thông công cộng, xe điện, xe đạp.</div></div>
+      <div class="bi"><div class="nc g">3</div><div>Bảo dưỡng xe định kỳ (lốp đủ hơi) để động cơ hiệu quả, ít tốn xăng.</div></div>
+      <div class="bi"><div class="nc g">4</div><div>Cung cấp đủ không khí khi đun nấu để nhiên liệu cháy hoàn toàn.</div></div>
+    </div>
+    <div class="cd">
+      <h3 style="margin-bottom:8px">Góc thú vị: Vì sao dầu mỏ là "vàng đen"?</h3>
+      <p style="color:#ffe8cc">Hàng nghìn sản phẩm làm từ dầu mỏ, không chỉ là nhiên liệu: nhựa, mỹ phẩm, sợi tổng hợp, thuốc, phân bón…</p>
+      <div class="trap"><b style="color:#69db7c">💧 Hydrogen H<sub>2</sub> – nhiên liệu của tương lai:</b> cháy chỉ tạo nước, không phát thải CO<sub>2</sub>. Cần sản xuất H<sub>2</sub> bằng năng lượng sạch mới thực sự "xanh".</div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s2')">← Dầu mỏ &amp; khí</button><button class="btn bp" onclick="go('s4')">Tiếp: Kéo thả →</button></div>
+</section>
+
+<!-- ============ S4 KÉO THẢ ============ -->
+<section id="s4" class="sec">
+  <div class="sh"><div><div class="eyebrow">Kéo thả (hoặc chạm thẻ → chạm ô)</div><h2 class="st">Luyện tập kéo thả</h2></div><span class="tag tag-soft">Hỗ trợ chuột &amp; cảm ứng</span></div>
+
+  <div class="card mb">
+    <h3 style="margin-bottom:8px">Bài 1: Sắp xếp các lớp trong mỏ dầu (từ trên xuống)</h3>
+    <div class="ordwrap">
+      <div><div class="pool" id="o-pool"></div></div>
+      <div>
+        <div class="oslot"><span class="lv">⬆ Trên cùng</span><div class="slot" data-a="gas"></div></div>
+        <div class="oslot"><span class="lv">Ở giữa</span><div class="slot" data-a="oil"></div></div>
+        <div class="oslot"><span class="lv">⬇ Dưới đáy</span><div class="slot" data-a="water"></div></div>
+      </div>
+    </div>
+    <button class="btn bp" onclick="checkSlots('o')">✔ Chấm bài 1</button> <button class="btn bo" onclick="initSlots('o')">↺ Làm lại</button>
+    <div class="fb" id="o-fb"></div>
+  </div>
+
+  <div class="card mb">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px"><h3>Bài 2: Phân loại nhiên liệu theo trạng thái</h3><span class="tag tag-dark" id="d1c"></span></div>
+    <div class="pool" id="d1-pool"></div>
+    <div class="zones z3">
+      <div class="zone" id="d1-ran"><h4 style="background:#6d4c41">🪵 Rắn</h4><div class="zi"></div></div>
+      <div class="zone" id="d1-long"><h4 style="background:var(--or)">⛽ Lỏng</h4><div class="zi"></div></div>
+      <div class="zone" id="d1-khi"><h4 style="background:var(--gas)">💨 Khí</h4><div class="zi"></div></div>
+    </div>
+    <button class="btn bp" onclick="checkSort('d1')">✔ Chấm bài 2</button> <button class="btn bo" onclick="initSort('d1')">↺ Làm lại</button>
+    <div class="fb" id="d1-fb"></div>
+  </div>
+
+  <div class="card mb">
+    <h3 style="margin-bottom:8px">Bài 3: Ghép sản phẩm chưng cất dầu mỏ với ứng dụng (Bảng 25.1)</h3>
+    <div class="pool" id="m-pool"></div>
+    <div id="mrows"></div>
+    <button class="btn bp" onclick="checkSlots('m')">✔ Chấm bài 3</button> <button class="btn bo" onclick="initSlots('m')">↺ Làm lại</button>
+    <div class="fb" id="m-fb"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px"><h3>Bài 4: Hoá thạch hay Sinh học? · Hành động tiết kiệm hay lãng phí?</h3></div>
+    <div class="pool" id="d2-pool"></div>
+    <div class="zones z2">
+      <div class="zone" id="d2-hoathach"><h4 style="background:var(--oil)">⛏ Nhiên liệu hoá thạch</h4><div class="zi"></div></div>
+      <div class="zone" id="d2-sinhhoc"><h4 style="background:var(--green)">🌱 Nhiên liệu sinh học</h4><div class="zi"></div></div>
+    </div>
+    <div class="pool" id="d3-pool" style="margin-top:18px"></div>
+    <div class="zones z2">
+      <div class="zone" id="d3-tk"><h4 style="background:var(--green)">✅ Tiết kiệm – an toàn</h4><div class="zi"></div></div>
+      <div class="zone" id="d3-lp"><h4 style="background:var(--red)">❌ Lãng phí – nguy hiểm</h4><div class="zi"></div></div>
+    </div>
+    <button class="btn bp" onclick="checkSort('d2');checkSort('d3')">✔ Chấm bài 4</button> <button class="btn bo" onclick="initSort('d2');initSort('d3')">↺ Làm lại</button>
+    <div class="fb" id="d2-fb"></div><div class="fb" id="d3-fb"></div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s3')">← Nhiên liệu</button><button class="btn bp" onclick="go('s5')">Tiếp: Đúng/Sai &amp; TN →</button></div>
+</section>
+
+<!-- ============ S5 QUIZ ============ -->
+<section id="s5" class="sec">
+  <div class="sh"><div><div class="eyebrow">Kiểm tra hiểu bài</div><h2 class="st">Đúng/Sai, Trắc nghiệm &amp; Tình huống</h2></div><span class="tag tag-soft" id="qTag"></span></div>
+  <div class="card mb">
+    <h3 style="margin-bottom:6px">Phần A: Đúng hay Sai? (6 câu)</h3>
+    <div id="tfList"></div>
+  </div>
+  <div class="card mb">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+      <h3>Phần B: Trắc nghiệm (8 câu)</h3>
+      <span><span class="timer" id="qTimer">⏱ 15s</span> <button class="btn bp bsm" onclick="startQTimer()">Thử thách 15 giây/câu</button></span>
+    </div>
+    <div id="mcqList"></div>
+    <button class="btn bo" onclick="initQuiz()">↺ Làm lại Phần A &amp; B</button>
+  </div>
+  <div class="card">
+    <h3>Phần C: Tình huống — Nhà có mùi gas nồng do rò rỉ! 🚨</h3>
+    <p style="color:var(--muted);margin:6px 0 14px">Chọn <b>tất cả</b> hành động <b>ĐÚNG</b> cần làm, rồi nhấn kiểm tra.</p>
+    <div class="scn" id="scn"></div>
+    <div style="margin-top:12px"><button class="btn bp" onclick="checkScn()">✔ Kiểm tra</button> <button class="btn bo" onclick="initScn()">↺ Làm lại</button></div>
+    <div class="fb" id="scn-fb"></div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s4')">← Kéo thả</button><button class="btn bp" onclick="go('s6')">Tiếp: Tổng kết →</button></div>
+</section>
+
+<!-- ============ S6 TỔNG KẾT ============ -->
+<section id="s6" class="sec">
+  <div class="cd mb">
+    <div class="sh"><div><div class="eyebrow" style="color:#ffd43b">Tổng kết bài học</div><h2 class="st" style="color:#fff">Sơ đồ tư duy: Nguồn nhiên liệu</h2></div><span class="tag tag-or">EM ĐÃ HỌC</span></div>
+    <div class="mm">
+      <div>
+        <div class="mmb"><b>Dầu mỏ &amp; khí đốt:</b> Nhiên liệu hoá thạch; thành phần chính là hydrocarbon. Mỏ dầu 3 lớp (khí – dầu – nước mặn). Khí mỏ dầu ~75% CH<sub>4</sub>; khí thiên nhiên ~95% CH<sub>4</sub>.</div>
+        <div class="mmb"><b>Khai thác &amp; chế biến:</b> Khoan, thu dầu và khí → chưng cất phân đoạn (LPG, xăng, dầu hoả, diesel, nhựa đường…).</div>
+      </div>
+      <div class="mmc">NGUỒN<br>NHIÊN LIỆU</div>
+      <div>
+        <div class="mmb"><b>Nhiên liệu:</b> Chất cháy được, khi cháy toả nhiệt và phát sáng. Rắn: than, gỗ · Lỏng: xăng, dầu · Khí: gas, CH<sub>4</sub>.</div>
+        <div class="mmb"><b>Sử dụng an toàn &amp; hiệu quả:</b> Tuân thủ PCCC · tiết kiệm năng lượng · chuyển sang năng lượng tái tạo.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cd mb">
+    <span class="tag tag-or" style="margin-bottom:12px">PHIẾU CHỐT – EM CÓ THỂ</span>
+    <div class="ti"><b>Câu 1:</b> Bếp nấu ăn, xe máy, ô tô ở Việt Nam hiện đang dùng những loại nhiên liệu gì?<br><button class="btn bl bsm" style="margin-top:8px" onclick="toggle('k1')">Hiện đáp án</button><div class="ta" id="k1">Bếp: gas (khí hoá lỏng propane, butane), củi, than, biogas… · Xe máy: xăng (RON 95, E5) · Ô tô: xăng, dầu diesel.</div></div>
+    <div class="ti"><b>Câu 2:</b> Đề xuất 3 biện pháp sử dụng các nhiên liệu này an toàn và hiệu quả.<br><button class="btn bl bsm" style="margin-top:8px" onclick="toggle('k2')">Hiện đáp án</button><div class="ta" id="k2">Đặt bình gas nơi thông thoáng, kiểm tra van, khoá van khi không dùng · Bảo dưỡng xe định kỳ, tắt máy khi dừng lâu · Điều chỉnh lửa vừa đủ, cấp đủ không khí để cháy hoàn toàn · Ưu tiên giao thông công cộng.</div></div>
+    <div class="ti"><b>Câu 3:</b> Vì sao cần sử dụng nhiên liệu hoá thạch tiết kiệm?<br><button class="btn bl bsm" style="margin-top:8px" onclick="toggle('k3')">Hiện đáp án</button><div class="ta" id="k3">Trữ lượng có hạn và việc sử dụng gây ô nhiễm môi trường, biến đổi khí hậu.</div></div>
+    <div style="margin-top:14px;background:#ffd8a8;color:var(--dark);padding:14px 18px;border-radius:14px;font-weight:800;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
+      <span>🌍 "Tiết kiệm một giọt nhiên liệu hôm nay – Bảo vệ Trái Đất cho ngày mai."</span><span id="finalScore"></span>
+    </div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s5')">← Đúng/Sai &amp; TN</button><button class="btn bp" onclick="go('s1')">🏠 Về đầu bài</button></div>
+</section>
+</main>
+
+<script>
+/* sound */
+let soundOn=true;const AC=window.AudioContext||window.webkitAudioContext;const ac=AC?new AC():null;
+function beep(ok=true){if(!soundOn||!ac)return;try{if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=ok?680:200;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.21)}catch(e){}}
+soundBtn.onclick=()=>{soundOn=!soundOn;soundBtn.textContent=soundOn?'🔊':'🔇'};
+fullBtn.onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
+
+/* score & nav */
+const scores={o:0,d1:0,m:0,d2:0,d3:0,tf:0,mcq:0,scn:0};
+const MAX={o:3,d1:12,m:8,d2:6,d3:6,tf:6,mcq:8,scn:6};const MAXT=Object.values(MAX).reduce((a,b)=>a+b,0);
+function upd(){const t=Object.values(scores).reduce((a,b)=>a+b,0);scorePill.textContent=`⭐ ${t}/${MAXT} điểm`;pfill.style.width=Math.round(t/MAXT*100)+'%';finalScore.textContent=`Tổng điểm: ${t}/${MAXT} (${Math.round(t/MAXT*100)}%)`}
+function go(id){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.go===id));scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll('.subtab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.p))});
+function toggle(id){document.getElementById(id).classList.toggle('show')}
+function fb(id,cls,msg){const e=document.getElementById(id);e.className='fb show '+cls;e.innerHTML=msg}
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+
+/* hero counter */
+function countUp(){let v=0;const t=setInterval(()=>{v+=2;cnt.textContent=v;if(v>=80){clearInterval(t);beep(true)}},25)}
+
+/* oil field layers */
+const LI={gas:'☁️ <b>Khí mỏ dầu (khí đồng hành)</b> – lớp trên cùng; chứa chủ yếu methane CH₄ (~75%) và một số hydrocarbon khí khác.',
+  oil:'🛢️ <b>Lớp dầu lỏng</b> – ở giữa; hỗn hợp phức tạp nhiều hydrocarbon có hoà tan khí và một lượng nhỏ hợp chất khác.',
+  water:'🌊 <b>Nước mặn</b> – dưới đáy mỏ dầu (dầu nhẹ hơn và không tan trong nước nên nổi lên trên).'};
+function layer(k){document.querySelectorAll('.layer').forEach(l=>l.classList.remove('hl'));document.getElementById('L'+k).classList.add('hl');linfo.innerHTML=LI[k];beep(true)}
+function bars(){bar1.style.width='0';bar2.style.width='0';setTimeout(()=>{bar1.style.width='75%';bar2.style.width='95%'},60);beep(true)}
+function runFlow(){const st=[...document.querySelectorAll('#flow .step')];st.forEach(s=>s.classList.remove('on'));st.forEach((s,i)=>setTimeout(()=>{s.classList.add('on');beep(true)},i*600))}
+
+/* tower */
+const FR=[
+  {n:'Khí hoá lỏng (LPG)',c:'#74c0fc',ic:'🔥',u:'Nhiên liệu (sưởi ấm, bếp gas)'},
+  {n:'Dầu nhẹ',c:'#4dabf7',ic:'🧴',u:'Dung môi'},
+  {n:'Naphtha nhẹ',c:'#339af0',ic:'🧪',u:'Dung môi (naphtha còn dùng sản xuất xăng, làm nguyên liệu điều chế ethylene…)'},
+  {n:'Xăng',c:'#fcc419',ic:'🏍️',u:'Nhiên liệu cho động cơ đốt trong (xe máy, ô tô…)'},
+  {n:'Dầu hoả',c:'#fab005',ic:'✈️',u:'Nhiên liệu cho động cơ phản lực'},
+  {n:'Dầu diesel',c:'#f76707',ic:'🚚',u:'Nhiên liệu cho động cơ diesel và các lò nung'},
+  {n:'Dầu bôi trơn',c:'#d9480f',ic:'⚙️',u:'Chất bôi trơn'},
+  {n:'Sáp paraffin',c:'#a0522d',ic:'🕯️',u:'Sáp bóng, sáp dầu khoáng (nến…)'},
+  {n:'Nhựa đường',c:'#3d2b1f',ic:'🛣️',u:'Bề mặt đường nhựa, giấy dầu lợp mái'}];
+function buildTower(){tower.innerHTML=FR.map((f,i)=>`<div class="frac" style="background:${f.c};${i<5&&i!==4&&i!==3?'color:#0b2a4a':''}" onclick="showFrac(${i},this)"><span>${f.n}</span><small>${i===0?'đỉnh – sôi thấp':i===FR.length-1?'đáy – sôi cao':''}</small></div>`).join('')+'<div style="background:#c92a2a;color:#fff;text-align:center;padding:6px;font-weight:800;font-size:.85rem">🔥 Dầu thô được đun nóng</div>'}
+function showFrac(i,el){document.querySelectorAll('.frac').forEach(f=>f.classList.remove('sel'));el.classList.add('sel');const f=FR[i];
+  fdetail.innerHTML=`<div class="ic">${f.ic}</div><h3>${f.n}</h3><p style="margin-top:6px"><b>Ứng dụng:</b> ${f.u}</p><p style="margin-top:8px;color:var(--muted);font-size:.9rem">Vị trí: ${i<3?'phần trên tháp (nhiệt độ sôi thấp, phân đoạn nhẹ)':i<6?'phần giữa tháp':'phần dưới tháp (nhiệt độ sôi cao, phân đoạn nặng)'}</p>`;beep(true)}
+
+/* generic drag/tap */
+let active=null;
+function makeChip(p,it,txt){const c=document.createElement('div');c.className='chip'+(txt?' txt':'');c.draggable=true;c.id=`${p}-c-${it.id}`;c.dataset.g=p;c.dataset.ans=it.ans;c.innerHTML=it.label;
+  c.addEventListener('dragstart',e=>{active=c;e.dataTransfer.setData('text/plain',c.id)});
+  c.addEventListener('click',e=>{e.stopPropagation();if(active===c){c.classList.remove('sel');active=null}else{document.querySelectorAll('.chip.sel').forEach(x=>x.classList.remove('sel'));active=c;c.classList.add('sel')}});return c}
+function bindZone(zone,p,target,on){
+  const place=ch=>{if(!ch||ch.dataset.g!==p)return;const t=target();if(zone.classList.contains('slot')&&t.firstElementChild&&t.firstElementChild!==ch)document.getElementById(p+'-pool').appendChild(t.firstElementChild);t.appendChild(ch);ch.classList.remove('sel','ok','bad');active=null;on&&on()};
+  zone.ondragover=e=>{e.preventDefault();zone.classList.add('over')};zone.ondragleave=()=>zone.classList.remove('over');
+  zone.ondrop=e=>{e.preventDefault();zone.classList.remove('over');place(document.getElementById(e.dataTransfer.getData('text/plain'))||active)};
+  zone.onclick=()=>{if(active)place(active)}}
+
+/* sort exercises */
+const sortData={
+  d1:{txt:false,zones:['ran','long','khi'],items:[
+    {id:1,label:'🪵 Gỗ',ans:'ran'},{id:2,label:'Than đá',ans:'ran'},{id:3,label:'Than củi',ans:'ran'},
+    {id:4,label:'Xăng',ans:'long'},{id:5,label:'Dầu hoả',ans:'long'},{id:6,label:'Dầu diesel',ans:'long'},{id:7,label:'Ethanol',ans:'long'},
+    {id:8,label:'Khí thiên nhiên',ans:'khi'},{id:9,label:'Biogas',ans:'khi'},{id:10,label:'Hydrogen H<sub>2</sub>',ans:'khi'},{id:11,label:'Methane CH<sub>4</sub>',ans:'khi'},{id:12,label:'Propane, butane',ans:'khi'}],
+    ok:'🎉 Chính xác 12/12! Bạn phân loại nhiên liệu theo trạng thái rất tốt.',bad:'Thẻ đỏ bị xếp sai. Nhớ xét trạng thái ở điều kiện thường!'},
+  d2:{txt:false,zones:['hoathach','sinhhoc'],items:[
+    {id:1,label:'Than đá',ans:'hoathach'},{id:2,label:'Dầu mỏ',ans:'hoathach'},{id:3,label:'Khí thiên nhiên',ans:'hoathach'},
+    {id:4,label:'Xăng E5',ans:'sinhhoc'},{id:5,label:'Biogas',ans:'sinhhoc'},{id:6,label:'Ethanol từ sắn, ngô',ans:'sinhhoc'}],
+    ok:'🌱 Hoá thạch – Sinh học: 6/6 chính xác!',bad:'Nhiên liệu hoá thạch hình thành từ xác sinh vật hàng triệu năm; nhiên liệu sinh học tái tạo được.'},
+  d3:{txt:true,zones:['tk','lp'],items:[
+    {id:1,label:'Tắt máy xe khi dừng đèn đỏ lâu',ans:'tk'},{id:2,label:'Đi xe buýt, xe đạp thay xe máy',ans:'tk'},{id:3,label:'Bảo dưỡng xe, bơm lốp đủ hơi',ans:'tk'},
+    {id:4,label:'Đốt than sưởi ấm trong phòng kín',ans:'lp'},{id:5,label:'Để bình gas sát bếp đang đun',ans:'lp'},{id:6,label:'Mở lửa to quá đáy nồi khi đun nấu',ans:'lp'}],
+    ok:'✅ Hành động: 6/6 chính xác! Bạn đã biết sử dụng nhiên liệu an toàn, tiết kiệm.',bad:'Xem lại các thẻ đỏ – chú ý nguy cơ ngộ độc CO và cháy nổ!'}
+};
+function initSort(p){const d=sortData[p];const pool=document.getElementById(p+'-pool');pool.innerHTML='';d.zones.forEach(z=>document.querySelector(`#${p}-${z} .zi`).innerHTML='');
+  shuffle(d.items).forEach(it=>pool.appendChild(makeChip(p,it,d.txt)));
+  const cnt=()=>{const el=document.getElementById(p+'c');if(el){const n=pool.children.length;el.textContent=n?`Còn ${n} thẻ chưa xếp`:'Đã xếp hết!'}};
+  bindZone(pool,p,()=>pool,cnt);d.zones.forEach(z=>{const zone=document.getElementById(`${p}-${z}`);bindZone(zone,p,()=>zone.querySelector('.zi'),cnt)});cnt();scores[p]=0;upd();document.getElementById(p+'-fb').className='fb'}
+function checkSort(p){const d=sortData[p];let ok=0,pl=0;d.zones.forEach(z=>[...document.querySelector(`#${p}-${z} .zi`).children].forEach(c=>{pl++;const r=c.dataset.ans===z;c.classList.remove('ok','bad');c.classList.add(r?'ok':'bad');if(r)ok++}));
+  scores[p]=ok;upd();const n=d.items.length;if(pl<n)fb(p+'-fb','warn',`Mới xếp ${pl}/${n} thẻ (đúng ${ok}). Hãy xếp hết nhé!`);else if(ok===n)fb(p+'-fb','ok',d.ok);else fb(p+'-fb','err',`Đúng ${ok}/${n}. `+d.bad);beep(ok===n)}
+
+/* slot exercises */
+const slotData={
+  o:{chips:[{id:'gas',label:'☁️ Khí mỏ dầu'},{id:'oil',label:'🛢️ Dầu lỏng'},{id:'water',label:'🌊 Nước mặn'}],ok:'🎉 Đúng! Khí – Dầu – Nước mặn (từ trên xuống).',bad:'Gợi ý: chất nào nhẹ hơn thì nằm phía trên.'},
+  m:{rows:[['Khí hoá lỏng','lpg'],['Xăng','xang'],['Dầu hoả','dh'],['Dầu diesel','ds'],['Dầu bôi trơn','bt'],['Sáp paraffin','sap'],['Nhựa đường','nd'],['Dầu nhẹ, naphtha nhẹ','dm']],
+    chips:[{id:'lpg',label:'Nhiên liệu sưởi ấm, bếp gas'},{id:'xang',label:'Động cơ đốt trong (xe máy, ô tô)'},{id:'dh',label:'Động cơ phản lực'},{id:'ds',label:'Động cơ diesel và lò nung'},{id:'bt',label:'Chất bôi trơn'},{id:'sap',label:'Sáp bóng, sáp dầu khoáng'},{id:'nd',label:'Mặt đường nhựa, giấy dầu lợp mái'},{id:'dm',label:'Dung môi'}],
+    ok:'🏆 8/8 chính xác! Bạn đã thuộc Bảng 25.1.',bad:'Xem lại tháp chưng cất ở mục 2 → tab "Chưng cất & Bảng 25.1".'}
+};
+function initSlots(p){const d=slotData[p];const pool=document.getElementById(p+'-pool');pool.innerHTML='';
+  if(p==='m'){mrows.innerHTML=d.rows.map(r=>`<div class="mrow"><span class="k">${r[0]}</span><div class="slot" data-a="${r[1]}"></div></div>`).join('')}
+  else document.querySelectorAll('.oslot .slot').forEach(s=>s.innerHTML='');
+  shuffle(d.chips).forEach(c=>pool.appendChild(makeChip(p,{id:c.id,label:c.label,ans:c.id},p==='m')));
+  bindZone(pool,p,()=>pool);slotsOf(p).forEach(s=>bindZone(s,p,()=>s));scores[p]=0;upd();document.getElementById(p+'-fb').className='fb'}
+function slotsOf(p){return p==='m'?document.querySelectorAll('#mrows .slot'):document.querySelectorAll('.oslot .slot')}
+function checkSlots(p){const d=slotData[p];let ok=0,f=0;const sl=slotsOf(p);sl.forEach(s=>{const c=s.firstElementChild;if(!c)return;f++;const r=c.dataset.ans===s.dataset.a;c.classList.remove('ok','bad');c.classList.add(r?'ok':'bad');if(r)ok++});
+  scores[p]=ok;upd();if(f<sl.length)fb(p+'-fb','warn',`Còn ${sl.length-f} ô trống (đúng ${ok}).`);else if(ok===sl.length)fb(p+'-fb','ok',d.ok);else fb(p+'-fb','err',`Đúng ${ok}/${sl.length}. `+d.bad);beep(ok===sl.length)}
+
+/* quiz */
+const tfData=[
+  {q:'Dầu mỏ là một hợp chất hoá học có công thức xác định.',a:false,e:'Sai – dầu mỏ là hỗn hợp phức tạp của nhiều hydrocarbon và một lượng nhỏ hợp chất khác.'},
+  {q:'Dầu mỏ không tan trong nước và nhẹ hơn nước.',a:true,e:'Đúng – vì vậy trong mỏ dầu, lớp dầu nằm trên lớp nước mặn.'},
+  {q:'Thành phần chính của khí thiên nhiên là ethylene C₂H₄.',a:false,e:'Sai – thành phần chính là methane CH₄ (khoảng 95%).'},
+  {q:'Chưng cất dầu mỏ dựa vào sự khác nhau về nhiệt độ sôi của các thành phần.',a:true,e:'Đúng – các phân đoạn bay hơi, ngưng tụ ở các độ cao khác nhau trong tháp chưng cất.'},
+  {q:'Nhiên liệu là những chất cháy được, khi cháy toả nhiệt và phát sáng.',a:true,e:'Đúng – đây là khái niệm nhiên liệu trong SGK.'},
+  {q:'Có thể đốt than để sưởi ấm trong phòng ngủ đóng kín cửa vì than cháy rất an toàn.',a:false,e:'Sai – đốt than trong phòng kín sinh ra khí CO gây ngộ độc, có thể tử vong.'}
+];
+const mcqData=[
+  {q:'Câu 1. Khí chiếm khoảng 95% trong khí thiên nhiên là gì?',o:['Ethylene (C₂H₄)','Methane (CH₄)','Carbon dioxide (CO₂)','Hydrogen (H₂)'],a:1,e:'Methane CH₄ là thành phần chính của khí thiên nhiên.'},
+  {q:'Câu 2. Nhà có mùi gas nồng do rò rỉ, hành động nào SAI và NGUY HIỂM?',o:['Mở tất cả cửa sổ','Bật công tắc điện hoặc quạt hút gas ra','Khoá van bình gas ngay','Ra khỏi nhà và gọi người hỗ trợ'],a:1,e:'Tia lửa điện từ công tắc có thể gây nổ khí gas!'},
+  {q:'Câu 3. Trong mỏ dầu, lớp nằm ở trên cùng là:',o:['Nước mặn','Dầu lỏng','Khí mỏ dầu','Cát và bùn'],a:2,e:'Mỏ dầu: khí mỏ dầu (trên) – dầu lỏng (giữa) – nước mặn (đáy).'},
+  {q:'Câu 4. Khí mỏ dầu còn được gọi là:',o:['Khí đồng hành','Khí biogas','Khí than','Khí hoá lỏng'],a:0,e:'Khí mỏ dầu tồn tại cùng dầu nên còn gọi là khí đồng hành, chứa ~75% CH₄.'},
+  {q:'Câu 5. Sản phẩm chưng cất dầu mỏ dùng làm nhiên liệu cho động cơ phản lực (máy bay) là:',o:['Xăng','Dầu hoả','Dầu diesel','Nhựa đường'],a:1,e:'Theo Bảng 25.1, dầu hoả là nhiên liệu cho động cơ phản lực.'},
+  {q:'Câu 6. Dãy nào gồm toàn nhiên liệu lỏng?',o:['Xăng, dầu diesel, ethanol','Than đá, xăng, gas','Gỗ, dầu hoả, hydrogen','Methane, propane, butane'],a:0,e:'Xăng, dầu diesel, ethanol đều ở trạng thái lỏng ở điều kiện thường.'},
+  {q:'Câu 7. Xăng E5 được gọi là nhiên liệu sinh học vì:',o:['Được chưng cất trực tiếp từ dầu mỏ','Có pha ethanol sản xuất từ tinh bột (sắn, ngô)','Được làm từ khí thiên nhiên','Không cháy được'],a:1,e:'Xăng E5 pha khoảng 5% ethanol C₂H₅OH từ tinh bột – nguồn tái tạo.'},
+  {q:'Câu 8. Biện pháp nào KHÔNG giúp tiết kiệm nhiên liệu?',o:['Tắt động cơ khi không sử dụng','Ưu tiên phương tiện công cộng','Bảo dưỡng xe thường xuyên','Để xe nổ máy chờ lâu'],a:3,e:'Để xe nổ máy chờ lâu gây lãng phí nhiên liệu và ô nhiễm không khí.'}
+];
+const tfDone=new Map(),mcqDone=new Map();let qInt=null,qSec=15,qOn=false;
+function initQuiz(){tfDone.clear();mcqDone.clear();scores.tf=scores.mcq=0;upd();stopQTimer();
+  tfList.innerHTML=tfData.map((t,i)=>`<div class="tf" id="tf-${i}"><div class="tft"><b>${i+1}.</b> ${t.q}</div><div style="display:flex;gap:8px"><button class="tfb" onclick="ansTF(${i},true,this)">Đúng</button><button class="tfb" onclick="ansTF(${i},false,this)">Sai</button></div><div class="tfe">💡 ${t.e}</div></div>`).join('');
+  mcqList.innerHTML=mcqData.map((m,i)=>`<div class="mcq" id="mc-${i}"><div class="mq">${m.q}</div><div class="mo">${m.o.map((o,j)=>`<button class="opt" id="m-${i}-${j}" onclick="ansM(${i},${j})"><b>${'ABCD'[j]}.</b> ${o}</button>`).join('')}</div><div class="me" id="me-${i}">💡 ${m.e}</div></div>`).join('');qtag()}
+function ansTF(i,v,btn){if(tfDone.has(i))return;const r=v===tfData[i].a;tfDone.set(i,r);document.getElementById('tf-'+i).classList.add('ans',r?'correct':'wrong');btn.classList.add(v?'ct':'cf');if(r)scores.tf++;upd();qtag();beep(r)}
+function reveal(i){document.getElementById(`m-${i}-${mcqData[i].a}`).classList.add('ok');document.querySelectorAll(`#mc-${i} .opt`).forEach(b=>b.disabled=true);document.getElementById('me-'+i).classList.add('show');document.getElementById('mc-'+i).style.borderColor=''}
+function ansM(i,j){if(mcqDone.has(i))return;const r=j===mcqData[i].a;mcqDone.set(i,r);document.getElementById(`m-${i}-${j}`).classList.add(r?'ok':'bad');reveal(i);if(r)scores.mcq++;upd();qtag();beep(r);if(qOn)nextQ()}
+function qtag(){qTag.textContent=`Đã làm ${tfDone.size+mcqDone.size}/${tfData.length+mcqData.length} câu`}
+function startQTimer(){qOn=true;nextQ()}
+function nextQ(){clearInterval(qInt);let i=-1;for(let k=0;k<mcqData.length;k++)if(!mcqDone.has(k)){i=k;break}
+  if(i<0){stopQTimer();qTimer.textContent='🏁 Xong!';return}
+  const card=document.getElementById('mc-'+i);card.scrollIntoView({behavior:'smooth',block:'center'});card.style.borderColor='var(--or)';
+  qSec=15;qTimer.textContent=`⏱ ${qSec}s`;qTimer.classList.remove('urg');
+  qInt=setInterval(()=>{qSec--;qTimer.textContent=`⏱ ${qSec}s`;if(qSec<=3)qTimer.classList.add('urg');if(qSec<=0){clearInterval(qInt);mcqDone.set(i,false);reveal(i);qtag();beep(false);setTimeout(nextQ,1200)}},1000)}
+function stopQTimer(){qOn=false;clearInterval(qInt);qTimer.textContent='⏱ 15s';qTimer.classList.remove('urg')}
+
+/* gas leak scenario */
+const scnData=[
+  {e:'🔒',t:'Khoá van bình gas ngay',ok:true,n:'Ngắt nguồn rò rỉ.'},
+  {e:'🪟',t:'Mở hết cửa sổ, cửa ra vào',ok:true,n:'Để khí gas thoát ra ngoài.'},
+  {e:'💡',t:'Bật đèn để nhìn rõ hơn',ok:false,n:'Tia lửa điện có thể gây nổ!'},
+  {e:'🌀',t:'Bật quạt điện hút gas ra',ok:false,n:'Công tắc, động cơ quạt phát tia lửa.'},
+  {e:'🏃',t:'Ra khỏi khu vực, gọi người lớn / thợ kiểm tra',ok:true,n:'Đảm bảo an toàn, xử lí đúng chuyên môn.'},
+  {e:'🔥',t:'Bật bếp kiểm tra xem gas còn không',ok:false,n:'Cực kì nguy hiểm – gây cháy nổ!'}];
+const picked=new Set();
+function initScn(){picked.clear();scores.scn=0;upd();scn.innerHTML=scnData.map((s,i)=>`<div class="act" id="sc-${i}" onclick="pickScn(${i})"><div class="e">${s.e}</div>${s.t}<small id="scn-n-${i}"></small></div>`).join('');document.getElementById('scn-fb').className='fb'}
+function pickScn(i){if(scn.dataset.done)return;picked.has(i)?picked.delete(i):picked.add(i);document.getElementById('sc-'+i).classList.toggle('pick')}
+function checkScn(){let ok=0;scnData.forEach((s,i)=>{const el=document.getElementById('sc-'+i);const r=picked.has(i)===s.ok;el.classList.remove('pick','ok','bad');el.classList.add(s.ok?'ok':'bad');document.getElementById('scn-n-'+i).textContent=(s.ok?'✅ ':'❌ ')+s.n;if(r)ok++});
+  scores.scn=ok;upd();fb('scn-fb',ok===6?'ok':'warn',ok===6?'🎉 Xuất sắc! Bạn xử lí tình huống rò rỉ gas hoàn toàn đúng.':`Bạn đúng ${ok}/6 lựa chọn. Thẻ xanh = nên làm, thẻ đỏ = tuyệt đối không làm.`);beep(ok===6)}
+
+/* reset & init */
+resetBtn.onclick=()=>{if(!confirm('Làm lại toàn bộ bài tập và đưa điểm về 0?'))return;initAll()};
+function initAll(){initSlots('o');initSlots('m');initSort('d1');initSort('d2');initSort('d3');initQuiz();initScn();upd()}
+buildTower();initAll();
+</script>
+</body>
+</html>
