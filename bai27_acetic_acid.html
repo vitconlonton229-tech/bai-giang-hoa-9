@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bài 27: Acetic acid — Bài giảng tương tác KHTN 9</title>
+<style>
+  :root{
+    --dark:#0c3b2e; --page:#f3f8f4; --card:#fff; --text:#132a22; --muted:#52695f;
+    --pri:#15803d; --pri-d:#166534; --lime:#84cc16; --amber:#f59e0b; --amber-bg:#fffbeb; --amber-b:#fcd34d;
+    --red:#dc2626; --red-bg:#fef2f2; --blue:#2563eb; --border:#cfe3d6; --shadow:0 10px 28px rgba(12,59,46,.09); --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,Arial,sans-serif;background:var(--page);color:var(--text);line-height:1.55}
+  sub{font-size:.72em;vertical-align:-.22em} sup{font-size:.72em;vertical-align:.35em}
+  button{font-family:inherit}
+  .topbar{position:sticky;top:0;z-index:100;background:rgba(12,59,46,.97);color:#fff;border-bottom:3px solid var(--lime);box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .tb{max-width:1220px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+  .brand{display:flex;gap:10px;align-items:center;font-weight:800}
+  .badge{background:var(--lime);color:#132a22;padding:4px 10px;border-radius:999px;font-size:.74rem;font-weight:900;text-transform:uppercase}
+  .nav{display:flex;flex-wrap:wrap;gap:6px}
+  .nav-btn{background:rgba(255,255,255,.09);color:#dcfce7;border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:600;cursor:pointer}
+  .nav-btn:hover{background:rgba(255,255,255,.2)}
+  .nav-btn.active{background:#d9f99d;color:var(--dark);font-weight:800}
+  .acts{display:flex;gap:8px;align-items:center}
+  .score{background:rgba(245,158,11,.22);border:1px solid rgba(253,224,71,.55);color:#fef08a;padding:5px 12px;border-radius:999px;font-weight:800;font-size:.85rem;white-space:nowrap}
+  .ib{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);width:34px;height:34px;border-radius:10px;cursor:pointer}
+  .ptrack{height:4px;background:rgba(255,255,255,.14)}
+  .pfill{height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--amber));transition:width .35s}
+  .container{max-width:1180px;margin:0 auto;padding:24px 18px 64px}
+  .sec{display:none;animation:fu .28s}.sec.active{display:block}
+  @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .eyebrow{color:var(--pri);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+  h2.st{font-size:clamp(1.45rem,2.6vw,2.05rem);font-weight:900;color:var(--dark);line-height:1.2}
+  h3{color:var(--dark)}
+  .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:800}
+  .tag-a{background:var(--amber);color:#132a22}.tag-p{background:var(--pri);color:#fff}.tag-d{background:var(--dark);color:#d9f99d}
+  .card{background:var(--card);border:2px solid var(--border);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+  .cd{background:var(--dark);color:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+  .cd h3{color:#d9f99d}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .split{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+  .mb{margin-bottom:20px}
+  .btn{border:none;border-radius:12px;padding:10px 18px;font-size:.94rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+  .btn:active{transform:scale(.97)}
+  .bp{background:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(21,128,61,.3)}.bp:hover{background:var(--pri-d)}
+  .ba{background:var(--amber);color:#132a22}.ba:hover{background:#d97706;color:#fff}
+  .bo{background:#fff;color:var(--dark);border:2px solid var(--border)}.bo:hover{border-color:var(--pri)}
+  .bsm{padding:6px 12px;font-size:.82rem}
+  .hero{background:linear-gradient(135deg,#0c3b2e,#166534);color:#fff;border-radius:24px;padding:32px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(12,59,46,.3)}
+  .hero::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,#84cc16 0 33%,#f59e0b 33% 66%,#ef4444 66%)}
+  .hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.1;margin:8px 0 12px}
+  .hero .lead{color:#dcfce7;margin-bottom:18px}
+  .kick{display:inline-block;background:var(--lime);color:#132a22;padding:4px 14px;border-radius:999px;font-weight:900;font-size:.8rem}
+  .molp{background:#fff;color:var(--text);border:3px solid var(--lime);border-radius:20px;padding:18px;text-align:center}
+  .molp svg{width:100%;max-width:330px}
+  .atom{cursor:pointer;transition:transform .15s;transform-box:fill-box;transform-origin:center}
+  .atom:hover{transform:scale(1.1)}
+  .minfo{margin-top:8px;min-height:40px;font-size:.86rem;color:var(--pri-d);font-weight:700}
+  .fcard{border:2px solid var(--border);border-radius:16px;padding:16px;background:#fff;cursor:pointer;transition:.16s;user-select:none}
+  .fcard:hover{border-color:var(--pri);transform:translateY(-2px)}
+  .fcard.open{background:#f0fdf4;border-color:var(--pri)}
+  .fcard .e{font-size:2rem}
+  .fcard .d{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:.88rem;color:var(--muted)}
+  .fcard.open .d{display:block}
+  .bi{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--border)}
+  .bi:last-child{border-bottom:none}
+  .nc{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .nc.a{background:var(--amber);color:#132a22}.nc.r{background:var(--red)}.nc.b{background:var(--blue)}
+  .eq{font-family:"Cambria Math","Segoe UI",serif;font-weight:800;font-size:1.04rem;background:#f0fdf4;border:2px solid #bbf7d0;border-radius:12px;padding:9px 12px;text-align:center;margin:8px 0;color:var(--dark)}
+  .cd .eq{background:rgba(255,255,255,.09);border-color:rgba(217,249,157,.3);color:#fff}
+  .didyou{background:var(--amber-bg);border-left:5px solid var(--amber);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+  .subtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .subtab{background:#fff;color:var(--dark);border:2px solid var(--border);padding:9px 16px;border-radius:12px;font-weight:800;font-size:.9rem;cursor:pointer}
+  .subtab.active{background:var(--pri);color:#fff;border-color:var(--pri);box-shadow:0 6px 14px rgba(21,128,61,.25)}
+  .pane{display:none;animation:fu .22s}.pane.active{display:block}
+  table.phys{width:100%;border-collapse:separate;border-spacing:0;border:2px solid var(--border);border-radius:14px;overflow:hidden}
+  .phys td,.phys th{padding:10px 12px;border-top:1px solid var(--border);text-align:left}
+  .phys th{background:var(--pri);color:#fff;border:none}
+  .phys td:first-child{font-weight:800;background:#f0fdf4}
+  .rx{border:2px solid var(--border);border-radius:14px;padding:12px;background:#fff;margin-bottom:10px}
+  .rx b.t{color:var(--pri-d)}
+  /* lab tubes */
+  .tubes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .tw{text-align:center;border:2px solid var(--border);border-radius:16px;padding:12px 8px;background:#fff}
+  .tw.done{border-color:var(--pri);background:#f0fdf4}
+  .tube{width:46px;height:130px;margin:8px auto;border:3px solid #94a3b8;border-top:none;border-radius:0 0 23px 23px;position:relative;overflow:hidden;background:#f8fafc}
+  .liq{position:absolute;bottom:0;left:0;right:0;height:50%;transition:background 1.6s,height .6s}
+  .solid{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);transition:opacity 2s}
+  .bub{position:absolute;inset:0;display:none}
+  .bub span{position:absolute;bottom:0;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid #94a3b8;animation:bb 1.2s infinite ease-in}
+  @keyframes bb{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-70px);opacity:0}}
+  .paper{width:46px;height:70px;margin:8px auto;border-radius:6px;background:#a78bfa;transition:background 1.2s;border:2px solid #7c3aed}
+  .tobs{font-size:.8rem;font-weight:700;color:var(--pri-d);min-height:54px;margin-top:6px}
+  .labbox{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:center}
+  .stage{background:#f8fafc;border:2px solid var(--border);border-radius:16px;padding:14px;text-align:center}
+  .step-card{border:2px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  .step-card.done{border-color:var(--pri);background:#f0fdf4}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center;margin:12px 0}
+  .step{background:#fff;border:2px solid var(--border);border-radius:14px;padding:12px 14px;text-align:center;min-width:120px;opacity:.35;transition:.3s}
+  .step.on{opacity:1;border-color:var(--pri);background:#f0fdf4;transform:translateY(-2px)}
+  .arr{font-weight:900;color:var(--pri);font-size:1.3rem}
+  .flip{perspective:900px;height:145px;cursor:pointer}
+  .fi{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+  .flip.on .fi{transform:rotateY(180deg)}
+  .ff,.fbk{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .ff{background:#fff;border:2px solid var(--border)}.ff .e{font-size:2.2rem}
+  .fbk{background:var(--dark);color:#dcfce7;transform:rotateY(180deg);font-size:.88rem;font-weight:600}
+  .pool{background:#f7fcf8;border:2px dashed var(--pri);border-radius:16px;padding:14px;min-height:80px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-bottom:16px}
+  .zones{display:grid;gap:14px;margin-bottom:16px}
+  .z2{grid-template-columns:1fr 1fr}.z4{grid-template-columns:repeat(4,1fr)}
+  .zone{border-radius:16px;padding:12px;min-height:150px;border:2.5px dashed #a7d3b5;background:#fff;transition:.15s}
+  .zone.over{transform:scale(1.015);box-shadow:0 0 0 4px rgba(21,128,61,.2);background:#f0fdf4}
+  .zone h4{font-size:.94rem;font-weight:900;text-align:center;padding:8px;border-radius:10px;margin-bottom:10px;color:#fff}
+  .zi{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:70px}
+  .chip{background:var(--dark);color:#fff;padding:9px 14px;border-radius:12px;font-weight:800;font-size:.92rem;cursor:grab;user-select:none;box-shadow:0 4px 10px rgba(12,59,46,.2);border:2px solid transparent;transition:.14s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip.sel{border-color:#fde047;box-shadow:0 0 0 3px rgba(253,224,71,.5)}
+  .chip.ok{background:var(--pri)}.chip.bad{background:var(--red)}
+  .chip.txt{font-weight:600;font-size:.86rem;max-width:320px;text-align:center}
+  .eqrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border:2px solid var(--border);border-radius:14px;margin-bottom:10px;background:#fff;font-weight:800;font-size:1.02rem}
+  .eqrow .lbl{flex-basis:100%;font-size:.8rem;color:var(--pri);text-transform:uppercase}
+  .slot{min-width:110px;min-height:42px;border:2.5px dashed var(--pri);border-radius:10px;display:inline-flex;align-items:center;justify-content:flex-start;background:#f0fdf4;padding:2px}
+  .slot.over{background:#dcfce7}
+  .mrow{display:grid;grid-template-columns:230px 1fr;gap:10px;align-items:center;padding:8px 12px;border:2px solid var(--border);border-radius:14px;margin-bottom:8px;background:#fff}
+  .mrow .k{font-weight:900;color:var(--pri-d)}
+  .fb{padding:12px 16px;border-radius:12px;font-weight:700;margin-top:12px;display:none}
+  .fb.show{display:block;animation:fu .2s}
+  .fb.ok{background:#dcfce7;color:#166534;border:1.5px solid #4ade80}
+  .fb.warn{background:var(--amber-bg);color:#92400e;border:1.5px solid var(--amber-b)}
+  .fb.err{background:var(--red-bg);color:#991b1b;border:1.5px solid #fca5a5}
+  .tf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:2px solid var(--border);border-radius:14px;background:#fff;margin-bottom:10px}
+  .tf.correct{border-color:var(--pri);background:#f0fdf4}.tf.wrong{border-color:var(--red);background:var(--red-bg)}
+  .tft{flex:1 1 320px;font-weight:600}
+  .tfe{width:100%;font-size:.88rem;color:var(--muted);padding-top:8px;border-top:1px dashed var(--border);display:none}
+  .tf.ans .tfe{display:block}
+  .tfb{padding:7px 16px;border-radius:10px;border:2px solid var(--border);background:#f7fcf8;font-weight:800;cursor:pointer}
+  .tfb.ct{background:var(--pri);color:#fff;border-color:var(--pri)}.tfb.cf{background:var(--red);color:#fff;border-color:var(--red)}
+  .mcq{border:2px solid var(--border);border-radius:16px;padding:18px;background:#fff;margin-bottom:14px}
+  .mq{font-weight:800;margin-bottom:12px}
+  .mo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--border);background:#f7fcf8;font-weight:600;cursor:pointer;font-size:.94rem}
+  .opt:hover:not(:disabled){border-color:var(--pri)}
+  .opt.ok{background:#dcfce7;border-color:var(--pri);color:#166534;font-weight:800}.opt.bad{background:var(--red-bg);border-color:var(--red);color:#991b1b}
+  .me{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f0fdf4;border-left:4px solid var(--pri);font-size:.89rem;display:none}
+  .me.show{display:block}
+  .timer{display:inline-flex;gap:6px;align-items:center;background:var(--dark);color:#fde047;border-radius:10px;padding:6px 12px;font-weight:800}
+  .timer.urg{background:var(--red);color:#fff}
+  .mm{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+  .mmc{background:var(--pri);color:#fff;border-radius:18px;padding:24px 28px;text-align:center;font-weight:900;font-size:1.25rem;box-shadow:0 0 0 6px #d9f99d;margin:auto}
+  .mmb{background:#fff;color:var(--text);border-radius:14px;padding:12px 14px;margin-bottom:12px;border-left:6px solid var(--pri)}
+  .mmb.a{border-left-color:var(--amber)}.mmb.r{border-left-color:var(--red)}
+  .ta{margin-top:10px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.1);color:#dcfce7;font-weight:600;display:none;line-height:1.7}
+  .ta.show{display:block;animation:fu .2s}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px;padding-top:16px;border-top:2px dashed var(--border)}
+  @media(max-width:900px){.hero,.split,.g2,.g3,.mm,.labbox{grid-template-columns:1fr}.mo{grid-template-columns:1fr}.tubes,.g5{grid-template-columns:repeat(3,1fr)}.z4{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.z2,.z4{grid-template-columns:1fr}.tubes,.g5{grid-template-columns:1fr 1fr}.mrow{grid-template-columns:1fr}.container{padding:16px 12px 48px}.nav-btn{font-size:.76rem;padding:5px 9px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb">
+    <div class="brand"><span class="badge">KHTN 9</span><span>Bài 27: Acetic acid</span></div>
+    <nav class="nav">
+      <button class="nav-btn active" data-go="s1">1. Khởi động</button>
+      <button class="nav-btn" data-go="s2">2. Lý thuyết</button>
+      <button class="nav-btn" data-go="s3">3. Thí nghiệm ảo</button>
+      <button class="nav-btn" data-go="s4">4. Kéo thả</button>
+      <button class="nav-btn" data-go="s5">5. Đúng/Sai &amp; TN</button>
+      <button class="nav-btn" data-go="s6">6. Tổng kết</button>
+    </nav>
+    <div class="acts">
+      <span class="score" id="scorePill">⭐ 0 điểm</span>
+      <button class="ib" id="soundBtn" title="Âm thanh">🔊</button>
+      <button class="ib" id="fullBtn" title="Toàn màn hình">⛶</button>
+      <button class="ib" id="resetBtn" title="Làm lại toàn bộ">↺</button>
+    </div>
+  </div>
+  <div class="ptrack"><div class="pfill" id="pfill"></div></div>
+</header>
+
+<main class="container">
+
+<!-- S1 -->
+<section id="s1" class="sec active">
+  <div class="hero">
+    <div>
+      <span class="kick">CHƯƠNG VIII · ETHYLIC ALCOHOL VÀ ACETIC ACID</span>
+      <h1>BÀI 27: ACETIC ACID</h1>
+      <p class="lead">Khoa học tự nhiên 9 – Kết nối tri thức với cuộc sống. Chất nào tạo nên vị chua của giấm? Khám phá cấu tạo, tính chất, điều chế và ứng dụng của acetic acid.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <button class="btn ba" onclick="document.getElementById('warm').scrollIntoView({behavior:'smooth'})">🍶 Khởi động</button>
+        <button class="btn bp" style="border:2px solid #d9f99d" onclick="go('s2')">📘 Lý thuyết cô đọng</button>
+      </div>
+    </div>
+    <div class="molp">
+      <div style="font-weight:900;color:var(--pri-d);font-size:1.15rem">CH<sub>3</sub>COOH · Acetic acid</div>
+      <svg viewBox="0 0 330 210">
+        <g stroke="#94a3b8" stroke-width="5">
+          <line x1="95" y1="120" x2="180" y2="110"/>
+          <line x1="95" y1="120" x2="50" y2="70"/><line x1="95" y1="120" x2="45" y2="160"/><line x1="95" y1="120" x2="110" y2="180"/>
+          <line x1="180" y1="110" x2="245" y2="140"/><line x1="245" y1="140" x2="295" y2="115"/>
+        </g>
+        <line x1="173" y1="105" x2="173" y2="48" stroke="#94a3b8" stroke-width="5"/><line x1="187" y1="105" x2="187" y2="48" stroke="#94a3b8" stroke-width="5"/>
+        <g class="atom" onclick="molSay('Nhóm –CH₃ (methyl): phần gốc hydrocarbon, chỉ có liên kết đơn.')">
+          <circle cx="95" cy="120" r="22" fill="#334155"/><text x="95" y="127" text-anchor="middle" fill="#fff" font-size="17" font-weight="900">C</text>
+          <g fill="#e2e8f0" stroke="#64748b" stroke-width="2"><circle cx="50" cy="70" r="14"/><circle cx="45" cy="160" r="14"/><circle cx="110" cy="180" r="14"/></g>
+        </g>
+        <g class="atom" onclick="molSay('Nhóm –COOH (carboxyl) gồm nhóm –OH liên kết với nhóm C=O. Đây là nhóm gây nên tính chất đặc trưng của acetic acid!')">
+          <rect x="150" y="18" width="170" height="150" rx="18" fill="#fef9c3" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4" opacity=".55"/>
+          <circle cx="180" cy="110" r="22" fill="#334155"/><text x="180" y="117" text-anchor="middle" fill="#fff" font-size="17" font-weight="900">C</text>
+          <circle cx="180" cy="40" r="22" fill="#dc2626"/><text x="180" y="47" text-anchor="middle" fill="#fff" font-size="17" font-weight="900">O</text>
+          <circle cx="245" cy="140" r="22" fill="#dc2626"/><text x="245" y="147" text-anchor="middle" fill="#fff" font-size="17" font-weight="900">O</text>
+          <circle cx="295" cy="115" r="14" fill="#fff" stroke="#64748b" stroke-width="2"/><text x="295" y="120" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="900">H</text>
+          <text x="262" y="40" text-anchor="middle" fill="#b45309" font-size="15" font-weight="900">–COOH</text>
+        </g>
+      </svg>
+      <div class="minfo" id="molInfo">👆 Nhấn vào vùng vàng (nhóm –COOH) hoặc nhóm –CH₃!</div>
+    </div>
+  </div>
+
+  <div class="card" id="warm">
+    <div class="sh" style="margin-bottom:12px"><div><div class="eyebrow">Khởi động</div><h2 class="st">Giấm – gia vị quen thuộc trong bếp</h2></div><span class="tag tag-a">Nhấn từng thẻ để mở</span></div>
+    <div class="g3">
+      <div class="fcard" onclick="this.classList.toggle('open')"><div class="e">🥗</div><b>Giấm trộn gỏi, dưa muối</b><div class="d">Giấm ăn chứa acetic acid nồng độ 2% – 5% tạo vị chua.</div></div>
+      <div class="fcard" onclick="this.classList.toggle('open')"><div class="e">🍷</div><b>Rượu vang để lâu bị chua</b><div class="d">Ethylic alcohol loãng bị lên men giấm (có O₂ không khí) → acetic acid.</div></div>
+      <div class="fcard" onclick="this.classList.toggle('open')"><div class="e">🫖</div><b>Ấm đun nước bị đóng cặn</b><div class="d">Cặn CaCO₃ tan trong giấm do acetic acid phản ứng với muối carbonate.</div></div>
+    </div>
+    <div class="mcq" style="margin-top:16px" id="warmQ"></div>
+  </div>
+  <div class="foot"><span style="color:var(--muted);font-size:.9rem">Chuyển mục bất kỳ lúc nào trên thanh trên cùng.</span><button class="btn bp" onclick="go('s2')">Tiếp: Lý thuyết cô đọng →</button></div>
+</section>
+
+<!-- S2 -->
+<section id="s2" class="sec">
+  <div class="sh"><div><div class="eyebrow">Trọng tâm cần nhớ</div><h2 class="st">Lý thuyết cô đọng Bài 27</h2></div><span class="tag tag-a">✎ GHI VÀO VỞ</span></div>
+  <div class="subtabs">
+    <button class="subtab active" data-p="p1">I. Cấu tạo</button>
+    <button class="subtab" data-p="p2">II. Tính chất vật lí</button>
+    <button class="subtab" data-p="p3">III.1 Tính acid</button>
+    <button class="subtab" data-p="p4">III.2–3 Ester hoá &amp; Cháy</button>
+    <button class="subtab" data-p="p5">IV–V. Điều chế &amp; Ứng dụng</button>
+  </div>
+
+  <div class="pane active" id="p1">
+    <div class="split">
+      <div class="card">
+        <h3 style="margin-bottom:8px">I. Công thức và đặc điểm cấu tạo</h3>
+        <div class="bi"><div class="nc">1</div><div>Acetic acid là hợp chất hữu cơ có <b>CTPT C<sub>2</sub>H<sub>4</sub>O<sub>2</sub></b>.</div></div>
+        <div class="bi"><div class="nc a">2</div><div><b>CTCT thu gọn: CH<sub>3</sub>–COOH</b> (CH<sub>3</sub>COOH).</div></div>
+        <div class="bi"><div class="nc r">3</div><div>Phân tử có <b>nhóm –COOH</b> (gồm nhóm –OH liên kết với nhóm C=O). Đây là nhóm gây nên <b>tính chất đặc trưng</b> của acetic acid.</div></div>
+        <div class="eq" style="font-family:monospace;line-height:1.35">&nbsp;&nbsp;H&nbsp;&nbsp;&nbsp;O<br>&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;‖<br>H–C–<span style="background:#fde047;padding:0 6px;border-radius:6px">C–O–H</span><br>&nbsp;&nbsp;|<br>&nbsp;&nbsp;H</div>
+      </div>
+      <div class="cd">
+        <span class="tag tag-a" style="margin-bottom:8px">SO SÁNH NHANH</span>
+        <div class="bi" style="border-color:rgba(255,255,255,.2)"><div class="nc b">C₂</div><div><b>Ethane C<sub>2</sub>H<sub>6</sub>:</b> chỉ C, H.</div></div>
+        <div class="bi" style="border-color:rgba(255,255,255,.2)"><div class="nc a">–OH</div><div><b>Ethylic alcohol C<sub>2</sub>H<sub>5</sub>OH:</b> có nhóm –OH.</div></div>
+        <div class="bi" style="border-color:rgba(255,255,255,.2)"><div class="nc r">–COOH</div><div><b>Acetic acid CH<sub>3</sub>COOH:</b> có nhóm –COOH → tính acid.</div></div>
+        <div style="color:#fde047;font-size:.9rem;margin-top:8px">💡 Câu hỏi SGK: HCOOH cũng có nhóm –COOH nên có tính chất hoá học đặc trưng giống acetic acid!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="p2">
+    <div class="g2">
+      <div class="card">
+        <h3 style="margin-bottom:8px">II. Tính chất vật lí</h3>
+        <table class="phys">
+          <tr><th>Đặc điểm</th><th>Acetic acid</th></tr>
+          <tr><td>Trạng thái</td><td>Chất <b>lỏng</b>, không màu</td></tr>
+          <tr><td>Vị, mùi</td><td><b>Vị chua</b>, mùi đặc trưng</td></tr>
+          <tr><td>Nhiệt độ sôi</td><td>118 °C</td></tr>
+          <tr><td>Khối lượng riêng</td><td>1,045 g/mL (ở 25 °C)</td></tr>
+          <tr><td>Tính tan</td><td><b>Tan vô hạn</b> trong nước</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px">Giấm ăn</h3>
+        <p>Giấm ăn là dung dịch acetic acid có nồng độ thường <b>từ 2% đến 5%</b>.</p>
+        <div style="display:flex;align-items:flex-end;gap:16px;margin-top:16px;justify-content:center">
+          <div style="text-align:center"><div style="font-size:3.5rem">🧪</div><b>Acetic acid (PTN)</b><div style="font-size:.82rem;color:var(--muted)">Hình 27.3a</div></div>
+          <div style="text-align:center"><div style="font-size:3.5rem">🍶</div><b>Giấm ăn 2–5%</b><div style="font-size:.82rem;color:var(--muted)">Hình 27.3b</div></div>
+        </div>
+        <div class="didyou">So với ethylic alcohol (sôi 78,3 °C), acetic acid sôi ở nhiệt độ cao hơn (118 °C).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="p3">
+    <div class="card">
+      <h3 style="margin-bottom:4px">III.1. Tính acid</h3>
+      <p style="color:var(--muted);margin-bottom:12px">Acetic acid là <b>acid yếu</b> và có đầy đủ tính chất của một acid thông thường.</p>
+      <div class="g2">
+        <div>
+          <div class="rx"><b class="t">① Làm đổi màu chất chỉ thị:</b> giấy quỳ tím → <b style="color:#dc2626">đỏ</b>.</div>
+          <div class="rx"><b class="t">② Kim loại → muối + H<sub>2</sub>:</b><div class="eq">2CH<sub>3</sub>COOH + Mg → (CH<sub>3</sub>COO)<sub>2</sub>Mg + H<sub>2</sub>↑</div></div>
+          <div class="rx"><b class="t">③ Oxide kim loại → muối + nước:</b><div class="eq">2CH<sub>3</sub>COOH + CuO → (CH<sub>3</sub>COO)<sub>2</sub>Cu + H<sub>2</sub>O</div></div>
+        </div>
+        <div>
+          <div class="rx"><b class="t">④ Base → muối + nước:</b><div class="eq">CH<sub>3</sub>COOH + NaOH → CH<sub>3</sub>COONa + H<sub>2</sub>O</div></div>
+          <div class="rx"><b class="t">⑤ Muối carbonate → muối + CO<sub>2</sub> + H<sub>2</sub>O:</b><div class="eq">2CH<sub>3</sub>COOH + CaCO<sub>3</sub> → (CH<sub>3</sub>COO)<sub>2</sub>Ca + CO<sub>2</sub>↑ + H<sub>2</sub>O</div></div>
+          <div class="didyou" style="margin-top:0">🫖 Ứng dụng: dùng giấm loại bỏ cặn CaCO<sub>3</sub> trong ấm đun nước, thiết bị vệ sinh.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="p4">
+    <div class="g2">
+      <div class="card" style="border-color:var(--amber)">
+        <span class="tag tag-a">2. Phản ứng ester hoá ★</span>
+        <p style="margin-top:10px">Acetic acid tác dụng với ethylic alcohol (xúc tác H<sub>2</sub>SO<sub>4</sub> đặc, đun nóng) tạo <b>ester (ethyl acetate)</b> và nước.</p>
+        <div class="eq">CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH <span style="white-space:nowrap">⇌<sup>H₂SO₄ đặc, t°</sup></span> CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O</div>
+        <p style="font-size:.9rem;color:var(--muted)">Dấu hiệu: xuất hiện <b>lớp chất lỏng nổi phía trên</b> (khi đổ vào nước muối bão hoà), <b>không màu, mùi thơm nhẹ</b>.</p>
+        <div class="didyou">🌸 Nhiều ester dễ bay hơi, có mùi thơm của hoa, quả (lê, chuối, dứa…) → dùng làm hương liệu trong mĩ phẩm, thực phẩm.</div>
+      </div>
+      <div class="card">
+        <span class="tag tag-p">3. Phản ứng cháy</span>
+        <p style="margin-top:10px">Acetic acid cháy trong oxygen tạo CO<sub>2</sub> và hơi nước.</p>
+        <div class="eq">CH<sub>3</sub>COOH + 2O<sub>2</sub> →<sup>t°</sup> 2CO<sub>2</sub> + 2H<sub>2</sub>O</div>
+        <div class="didyou">⚠ H<sub>2</sub>SO<sub>4</sub> đặc có thể gây bỏng – cần cẩn thận khi làm thí nghiệm ester hoá.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="p5">
+    <div class="card mb">
+      <h3>IV. Điều chế – lên men giấm</h3>
+      <p style="color:var(--muted)">Acetic acid dùng sản xuất giấm được điều chế từ ethylic alcohol loãng bằng phương pháp lên men giấm.</p>
+      <div class="flow" id="flow1">
+        <div class="step"><div style="font-size:1.8rem">🍷</div><b>Rượu loãng</b><div style="font-size:.8rem">C<sub>2</sub>H<sub>5</sub>OH</div></div><span class="arr">+</span>
+        <div class="step"><div style="font-size:1.8rem">💨</div><b>Oxygen</b><div style="font-size:.8rem">O<sub>2</sub> không khí</div></div><span class="arr">→<small style="font-size:.6rem;display:block">men giấm</small></span>
+        <div class="step"><div style="font-size:1.8rem">🍶</div><b>Acetic acid</b><div style="font-size:.8rem">CH<sub>3</sub>COOH + H<sub>2</sub>O</div></div>
+      </div>
+      <div style="text-align:center"><button class="btn bp bsm" onclick="runFlow('flow1')">▶ Chạy quy trình</button></div>
+      <div class="eq">C<sub>2</sub>H<sub>5</sub>OH + O<sub>2</sub> →<sup>men giấm</sup> CH<sub>3</sub>COOH + H<sub>2</sub>O</div>
+      <div class="didyou">❓ Vì sao rượu vang, rượu mơ để tiếp xúc không khí lâu bị chua? → Ethylic alcohol bị lên men giấm thành acetic acid.</div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px">V. Ứng dụng (Hình 27.4) — lật thẻ</h3>
+      <div class="g3">
+        <div class="flip" onclick="this.classList.toggle('on')"><div class="fi"><div class="ff"><div class="e">🍶</div><b>Sản xuất giấm ăn</b></div><div class="fbk">Công nghiệp thực phẩm: giấm, chế biến thực phẩm.</div></div></div>
+        <div class="flip" onclick="this.classList.toggle('on')"><div class="fi"><div class="ff"><div class="e">💊</div><b>Sản xuất dược phẩm</b></div><div class="fbk">Nguyên liệu đầu để sản xuất nhiều loại thuốc.</div></div></div>
+        <div class="flip" onclick="this.classList.toggle('on')"><div class="fi"><div class="ff"><div class="e">🧵</div><b>Sản xuất tơ</b></div><div class="fbk">Tơ nhân tạo, phẩm nhuộm.</div></div></div>
+        <div class="flip" onclick="this.classList.toggle('on')"><div class="fi"><div class="ff"><div class="e">🧴</div><b>Sản xuất chất kết dính</b></div><div class="fbk">Keo dán, chất dẻo…</div></div></div>
+        <div class="flip" onclick="this.classList.toggle('on')"><div class="fi"><div class="ff"><div class="e">🏭</div><b>Sản xuất hoá chất</b></div><div class="fbk">Nguyên liệu đầu để sản xuất các hoá chất khác.</div></div></div>
+        <div class="flip" onclick="this.classList.toggle('on')"><div class="fi"><div class="ff"><div class="e">⚗️</div><b>Dung môi</b></div><div class="fbk">Dùng làm dung môi trong phòng thí nghiệm, công nghiệp.</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s1')">← Khởi động</button><button class="btn bp" onclick="go('s3')">Tiếp: Thí nghiệm ảo →</button></div>
+</section>
+
+<!-- S3 -->
+<section id="s3" class="sec">
+  <div class="sh"><div><div class="eyebrow">Thí nghiệm SGK · Mô phỏng</div><h2 class="st">Thí nghiệm ảo: Tính acid &amp; Ester hoá</h2></div><span class="tag tag-d">Dung dịch acetic acid 10%</span></div>
+  <div class="card mb">
+    <h3 style="margin-bottom:4px">① 5 thí nghiệm tính acid — nhấn "Nhỏ CH₃COOH" ở từng ống</h3>
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:12px">Quan sát hiện tượng rồi giải thích. Hoàn thành cả 5 ống để mở phương trình hoá học.</p>
+    <div class="tubes">
+      <div class="tw" id="tw0"><b>Quỳ tím</b><div class="paper" id="paper"></div><button class="btn bp bsm" onclick="lab(0)">Nhỏ CH₃COOH</button><div class="tobs" id="ob0"></div></div>
+      <div class="tw" id="tw1"><b>Mg</b><div class="tube"><div class="liq" style="background:#e0f2fe"></div><div class="solid" id="s1x" style="width:18px;height:6px;background:#9ca3af"></div><div class="bub" id="bb1"></div></div><button class="btn bp bsm" onclick="lab(1)">Nhỏ CH₃COOH</button><div class="tobs" id="ob1"></div></div>
+      <div class="tw" id="tw2"><b>CuO (đun nhẹ)</b><div class="tube"><div class="liq" id="lq2" style="background:#e0f2fe"></div><div class="solid" id="s2x" style="width:22px;height:10px;background:#111827;border-radius:50%"></div></div><button class="btn bp bsm" onclick="lab(2)">Nhỏ CH₃COOH</button><div class="tobs" id="ob2"></div></div>
+      <div class="tw" id="tw3"><b>NaOH + phenolphthalein</b><div class="tube"><div class="liq" id="lq3" style="background:#f472b6"></div></div><button class="btn bp bsm" onclick="lab(3)">Nhỏ CH₃COOH</button><div class="tobs" id="ob3"></div></div>
+      <div class="tw" id="tw4"><b>Đá vôi CaCO₃</b><div class="tube"><div class="liq" style="background:#e0f2fe"></div><div class="solid" id="s4x" style="width:26px;height:14px;background:#e5e7eb;border:1px solid #9ca3af;border-radius:4px"></div><div class="bub" id="bb4"></div></div><button class="btn bp bsm" onclick="lab(4)">Nhỏ CH₃COOH</button><div class="tobs" id="ob4"></div></div>
+    </div>
+    <div class="fb" id="labFb"></div>
+    <div style="margin-top:10px"><button class="btn bo bsm" onclick="resetLab()">↺ Làm lại</button></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:10px">② Phản ứng ester hoá giữa acetic acid và ethylic alcohol</h3>
+    <div class="labbox">
+      <div class="stage">
+        <svg viewBox="0 0 200 220" style="width:100%;max-width:200px">
+          <rect x="70" y="20" width="60" height="180" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>
+          <rect id="eL1" x="73" y="120" width="54" height="77" fill="#e0f2fe"/>
+          <rect id="eL2" x="73" y="120" width="54" height="0" fill="#fde68a"/>
+          <text id="eTxt" x="100" y="214" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">Ống nghiệm rỗng</text>
+        </svg>
+      </div>
+      <div>
+        <div class="step-card" id="e1"><b>B1.</b> Cho 2 mL ethylic alcohol + 2 mL acetic acid đặc, lắc đều. <button class="btn bp bsm" onclick="est(1)">Thực hiện</button></div>
+        <div class="step-card" id="e2"><b>B2.</b> Thêm 1 mL H<sub>2</sub>SO<sub>4</sub> đặc, lắc nhẹ. <button class="btn bp bsm" onclick="est(2)">Thực hiện</button></div>
+        <div class="step-card" id="e3"><b>B3.</b> Ngâm cốc nước nóng 60–70 °C khoảng 5 phút. <button class="btn bp bsm" onclick="est(3)">Thực hiện</button></div>
+        <div class="step-card" id="e4"><b>B4.</b> Để nguội, đổ sang ống chứa 5 mL dung dịch muối ăn bão hoà. <button class="btn bp bsm" onclick="est(4)">Thực hiện</button></div>
+        <div class="fb" id="estFb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s2')">← Lý thuyết</button><button class="btn bp" onclick="go('s4')">Tiếp: Kéo thả →</button></div>
+</section>
+
+<!-- S4 -->
+<section id="s4" class="sec">
+  <div class="sh"><div><div class="eyebrow">Kéo thả (hoặc chạm thẻ → chạm ô)</div><h2 class="st">Luyện tập kéo thả</h2></div><span class="tag tag-a">Hỗ trợ chuột &amp; cảm ứng</span></div>
+
+  <div class="card mb">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px"><h3>Bài 1 (Câu hỏi SGK): Acetic acid tác dụng được với chất nào?</h3><span class="tag tag-d" id="d1c"></span></div>
+    <div class="pool" id="d1-pool"></div>
+    <div class="zones z2">
+      <div class="zone" id="d1-yes"><h4 style="background:var(--pri)">✅ Có phản ứng</h4><div class="zi"></div></div>
+      <div class="zone" id="d1-no"><h4 style="background:#64748b">❌ Không phản ứng</h4><div class="zi"></div></div>
+    </div>
+    <button class="btn bp" onclick="checkSort('d1')">✔ Chấm bài 1</button> <button class="btn bo" onclick="initSort('d1')">↺ Làm lại</button>
+    <div class="fb" id="d1-fb"></div>
+  </div>
+
+  <div class="card mb">
+    <h3 style="margin-bottom:8px">Bài 2: Ghép thí nghiệm với hiện tượng quan sát được</h3>
+    <div class="pool" id="m-pool"></div>
+    <div id="mrows"></div>
+    <button class="btn bp" onclick="checkSlots('m')">✔ Chấm bài 2</button> <button class="btn bo" onclick="initSlots('m')">↺ Làm lại</button>
+    <div class="fb" id="m-fb"></div>
+  </div>
+
+  <div class="card mb">
+    <h3 style="margin-bottom:8px">Bài 3: Hoàn thành phương trình hoá học</h3>
+    <div class="pool" id="e-pool"></div>
+    <div id="eqSlots"></div>
+    <button class="btn bp" onclick="checkSlots('e')">✔ Chấm bài 3</button> <button class="btn bo" onclick="initSlots('e')">↺ Làm lại</button>
+    <div class="fb" id="e-fb"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px"><h3>Bài 4: Phân loại hợp chất hữu cơ theo nhóm đặc trưng</h3><span class="tag tag-d" id="d2c"></span></div>
+    <div class="pool" id="d2-pool"></div>
+    <div class="zones z4">
+      <div class="zone" id="d2-hc"><h4 style="background:#2563eb">Hydrocarbon</h4><div class="zi"></div></div>
+      <div class="zone" id="d2-oh"><h4 style="background:#7c3aed">Alcohol (–OH)</h4><div class="zi"></div></div>
+      <div class="zone" id="d2-cooh"><h4 style="background:var(--pri)">Acid (–COOH)</h4><div class="zi"></div></div>
+      <div class="zone" id="d2-ester"><h4 style="background:var(--amber);color:#132a22">Ester (–COO–)</h4><div class="zi"></div></div>
+    </div>
+    <button class="btn bp" onclick="checkSort('d2')">✔ Chấm bài 4</button> <button class="btn bo" onclick="initSort('d2')">↺ Làm lại</button>
+    <div class="fb" id="d2-fb"></div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s3')">← Thí nghiệm ảo</button><button class="btn bp" onclick="go('s5')">Tiếp: Đúng/Sai &amp; TN →</button></div>
+</section>
+
+<!-- S5 -->
+<section id="s5" class="sec">
+  <div class="sh"><div><div class="eyebrow">Kiểm tra hiểu bài</div><h2 class="st">Đúng/Sai &amp; Trắc nghiệm</h2></div><span class="tag tag-a" id="qTag"></span></div>
+  <div class="card mb"><h3 style="margin-bottom:8px">Phần A: Đúng hay Sai? (6 câu)</h3><div id="tfList"></div></div>
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px">
+      <h3>Phần B: Trắc nghiệm (8 câu)</h3>
+      <span><span class="timer" id="qTimer">⏱ 15s</span> <button class="btn ba bsm" onclick="startQTimer()">Thử thách 15 giây/câu</button></span>
+    </div>
+    <div id="mcqList"></div>
+    <button class="btn bo" onclick="initQuiz()">↺ Làm lại Phần A &amp; B</button>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s4')">← Kéo thả</button><button class="btn bp" onclick="go('s6')">Tiếp: Tổng kết →</button></div>
+</section>
+
+<!-- S6 -->
+<section id="s6" class="sec">
+  <div class="cd mb">
+    <div class="sh"><div><div class="eyebrow" style="color:#fde047">Tổng kết bài học</div><h2 class="st" style="color:#fff">Sơ đồ tư duy: Acetic acid</h2></div><span class="tag tag-a">EM ĐÃ HỌC</span></div>
+    <div class="mm">
+      <div>
+        <div class="mmb"><b>Cấu tạo:</b> C<sub>2</sub>H<sub>4</sub>O<sub>2</sub>; CH<sub>3</sub>COOH; nhóm –COOH gây nên tính chất đặc trưng.</div>
+        <div class="mmb a"><b>Tính chất vật lí:</b> Lỏng, không màu, vị chua, mùi đặc trưng, sôi 118 °C, tan vô hạn trong nước. Giấm ăn 2–5%.</div>
+      </div>
+      <div class="mmc">ACETIC<br>ACID</div>
+      <div>
+        <div class="mmb r"><b>Tính chất hoá học:</b> Đủ tính chất của acid (quỳ tím, kim loại, oxide base, base, muối carbonate); ester hoá với C<sub>2</sub>H<sub>5</sub>OH; cháy.</div>
+        <div class="mmb"><b>Điều chế &amp; ứng dụng:</b> Lên men giấm rượu loãng. Dùng trong công nghiệp thực phẩm, nguyên liệu sản xuất dược phẩm, tơ, chất dẻo…</div>
+      </div>
+    </div>
+  </div>
+  <div class="cd mb">
+    <span class="tag tag-a" style="margin-bottom:10px">VẬN DỤNG – TÍNH NHANH</span>
+    <p style="font-size:1.02rem">Một chai giấm ăn nặng <b>500 g</b> có nồng độ acetic acid <b>4%</b>. Khối lượng acetic acid có trong chai là bao nhiêu gam?</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px">
+      <input type="number" id="calcAns" placeholder="Nhập đáp số (g)..." style="padding:10px 14px;border-radius:12px;border:2px solid #d9f99d;font-size:1rem;font-weight:800;width:200px">
+      <button class="btn ba" onclick="checkCalc()">✔ Kiểm tra</button>
+      <button class="btn bo" onclick="toggle('calcSol')">👁 Lời giải</button>
+    </div>
+    <div class="fb" id="calcFb"></div>
+    <div class="ta" id="calcSol">m<sub>CH₃COOH</sub> = 500 × 4 / 100 = <b>20 g</b>.</div>
+  </div>
+  <div class="cd">
+    <span class="tag tag-a" style="margin-bottom:10px">EM CÓ THỂ</span>
+    <p style="color:#dcfce7">✔ Biết cách tạo ra giấm bằng phương pháp lên men để sử dụng trong gia đình · ✔ Vận dụng tính chất của acetic acid để loại bỏ cặn trong ấm đun nước, thiết bị vệ sinh…</p>
+    <div style="margin-top:14px;background:#d9f99d;color:var(--dark);padding:14px 18px;border-radius:14px;font-weight:800;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px"><span>📌 Chuẩn bị bài tiếp theo trong chương VIII.</span><span id="finalScore"></span></div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s5')">← Đúng/Sai &amp; TN</button><button class="btn bp" onclick="go('s1')">🏠 Về đầu bài</button></div>
+</section>
+</main>
+
+<script>
+let soundOn=true;const AC=window.AudioContext||window.webkitAudioContext;const ac=AC?new AC():null;
+function beep(ok=true){if(!soundOn||!ac)return;try{if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=ok?680:200;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.21)}catch(e){}}
+soundBtn.onclick=()=>{soundOn=!soundOn;soundBtn.textContent=soundOn?'🔊':'🔇'};
+fullBtn.onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
+
+const scores={warm:0,d1:0,m:0,e:0,d2:0,tf:0,mcq:0,calc:0};
+const MAX={warm:1,d1:6,m:5,e:6,d2:8,tf:6,mcq:8,calc:1};const MAXT=Object.values(MAX).reduce((a,b)=>a+b,0);
+function upd(){const t=Object.values(scores).reduce((a,b)=>a+b,0);scorePill.textContent=`⭐ ${t}/${MAXT} điểm`;pfill.style.width=Math.round(t/MAXT*100)+'%';finalScore.textContent=`Tổng điểm: ${t}/${MAXT} (${Math.round(t/MAXT*100)}%)`}
+function go(id){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.go===id));scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll('.subtab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.p))});
+function toggle(id){document.getElementById(id).classList.toggle('show')}
+function fb(id,cls,msg){const e=document.getElementById(id);e.className='fb show '+cls;e.innerHTML=msg}
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+function molSay(m){molInfo.textContent=m;beep(true)}
+function runFlow(id){const st=[...document.querySelectorAll('#'+id+' .step')];st.forEach(s=>s.classList.remove('on'));st.forEach((s,i)=>setTimeout(()=>{s.classList.add('on');beep(true)},i*650))}
+
+function renderWarmQ(){const o=['Ethylic alcohol','Acetic acid','Muối ăn','Đường glucose'];
+  warmQ.innerHTML='<div class="mq">❓ Chất nào đã tạo nên vị chua của giấm?</div><div class="mo">'+o.map((x,i)=>`<button class="opt" id="w-${i}" onclick="ansWarm(${i})"><b>${'ABCD'[i]}.</b> ${x}</button>`).join('')+'</div><div class="me" id="w-exp">💡 Giấm ăn là dung dịch acetic acid (CH₃COOH) nồng độ 2–5%.</div>'}
+function ansWarm(i){if(warmQ.dataset.done)return;warmQ.dataset.done=1;const ok=i===1;document.getElementById('w-'+i).classList.add(ok?'ok':'bad');document.getElementById('w-1').classList.add('ok');warmQ.querySelectorAll('.opt').forEach(b=>b.disabled=true);document.getElementById('w-exp').classList.add('show');scores.warm=ok?1:0;upd();beep(ok)}
+
+/* lab */
+const labDone=new Set();
+const OBS=['Quỳ tím hoá <b style="color:#dc2626">đỏ</b> → acetic acid có tính acid.','Mg tan dần, <b>sủi bọt khí H₂</b>.','CuO (đen) tan, dung dịch chuyển <b style="color:#2563eb">xanh lam</b>.','Dung dịch hồng <b>mất màu</b> → đã phản ứng với NaOH.','Đá vôi tan, <b>sủi bọt khí CO₂</b>.'];
+function bubbles(id){const b=document.getElementById(id);b.innerHTML='';for(let i=0;i<5;i++){const s=document.createElement('span');s.style.left=(6+i*7)+'px';s.style.animationDelay=(i*.22)+'s';b.appendChild(s)}b.style.display='block'}
+function lab(i){if(labDone.has(i))return;labDone.add(i);
+  if(i===0)paper.style.background='#ef4444';
+  if(i===1){bubbles('bb1');setTimeout(()=>s1x.style.opacity=0,2500)}
+  if(i===2){lq2.style.background='#60a5fa';setTimeout(()=>s2x.style.opacity=0,1500)}
+  if(i===3)lq3.style.background='#f1f5f9';
+  if(i===4){bubbles('bb4');setTimeout(()=>s4x.style.opacity=.2,2500)}
+  document.getElementById('ob'+i).innerHTML=OBS[i];document.getElementById('tw'+i).classList.add('done');beep(true);
+  if(labDone.size===5)fb('labFb','ok','🎉 Hoàn thành 5 thí nghiệm! Kết luận: acetic acid có đầy đủ tính chất của một acid (acid yếu). Xem phương trình ở mục Lý thuyết → III.1.')}
+function resetLab(){labDone.clear();paper.style.background='#a78bfa';['bb1','bb4'].forEach(id=>{const b=document.getElementById(id);b.style.display='none';b.innerHTML=''});s1x.style.opacity=1;s2x.style.opacity=1;s4x.style.opacity=1;lq2.style.background='#e0f2fe';lq3.style.background='#f472b6';
+  for(let i=0;i<5;i++){document.getElementById('ob'+i).innerHTML='';document.getElementById('tw'+i).classList.remove('done')}labFb.className='fb';
+  estStep=0;eL1.setAttribute('y',120);eL1.setAttribute('height',0);eL2.setAttribute('height',0);eTxt.textContent='Ống nghiệm rỗng';[1,2,3,4].forEach(k=>document.getElementById('e'+k).classList.remove('done'));estFb.className='fb'}
+let estStep=0;
+function est(k){if(k!==estStep+1){fb('estFb','warn','Hãy thực hiện theo đúng thứ tự các bước!');beep(false);return}estStep=k;document.getElementById('e'+k).classList.add('done');
+  if(k===1){eL1.setAttribute('y',140);eL1.setAttribute('height',57);eL1.setAttribute('fill','#e0f2fe');eTxt.textContent='Hỗn hợp acid + alcohol'}
+  if(k===2){eL1.setAttribute('y',128);eL1.setAttribute('height',69);eTxt.textContent='Đã thêm H₂SO₄ đặc (xúc tác)'}
+  if(k===3){eTxt.textContent='Đun nóng 60–70 °C ♨️'}
+  if(k===4){eL1.setAttribute('y',110);eL1.setAttribute('height',87);eL2.setAttribute('y',80);eL2.setAttribute('height',30);eTxt.textContent='Lớp ester nổi phía trên, mùi thơm';
+    fb('estFb','ok','✅ Xuất hiện lớp chất lỏng không màu (hình minh hoạ tô vàng cho dễ thấy), nổi phía trên, mùi thơm nhẹ → đã tạo ester ethyl acetate.<br>CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O (H₂SO₄ đặc, t°)')}else estFb.className='fb';beep(true)}
+
+/* drag helper */
+let active=null;
+function makeChip(p,it,txt){const c=document.createElement('div');c.className='chip'+(txt?' txt':'');c.draggable=true;c.id=`${p}-c-${it.id}`;c.dataset.g=p;c.dataset.ans=it.ans;c.innerHTML=it.label;
+  c.addEventListener('dragstart',e=>{active=c;e.dataTransfer.setData('text/plain',c.id)});
+  c.addEventListener('click',e=>{e.stopPropagation();if(active===c){c.classList.remove('sel');active=null}else{document.querySelectorAll('.chip.sel').forEach(x=>x.classList.remove('sel'));active=c;c.classList.add('sel')}});return c}
+function bindZone(zone,p,target,on){
+  const place=ch=>{if(!ch||ch.dataset.g!==p)return;const t=target();if(zone.classList.contains('slot')&&t.firstElementChild&&t.firstElementChild!==ch)document.getElementById(p+'-pool').appendChild(t.firstElementChild);t.appendChild(ch);ch.classList.remove('sel','ok','bad');active=null;on&&on()};
+  zone.ondragover=e=>{e.preventDefault();zone.classList.add('over')};zone.ondragleave=()=>zone.classList.remove('over');
+  zone.ondrop=e=>{e.preventDefault();zone.classList.remove('over');place(document.getElementById(e.dataTransfer.getData('text/plain'))||active)};
+  zone.onclick=()=>{if(active)place(active)}}
+
+const sortData={
+  d1:{zones:['yes','no'],items:[
+    {id:1,label:'Zn',ans:'yes'},{id:2,label:'KOH',ans:'yes'},{id:3,label:'ZnO',ans:'yes'},{id:4,label:'NaCl',ans:'no'},{id:5,label:'MgCO<sub>3</sub>',ans:'yes'},{id:6,label:'Cu',ans:'no'}],
+    ok:'🎉 6/6! Zn (kim loại), KOH (base), ZnO (oxide), MgCO₃ (muối carbonate) phản ứng; Cu đứng sau H và NaCl không phản ứng.',bad:'Gợi ý: Cu là kim loại đứng sau H; NaCl không phải muối carbonate.'},
+  d2:{zones:['hc','oh','cooh','ester'],items:[
+    {id:1,label:'CH<sub>4</sub>',ans:'hc'},{id:2,label:'C<sub>2</sub>H<sub>4</sub>',ans:'hc'},
+    {id:3,label:'C<sub>2</sub>H<sub>5</sub>OH',ans:'oh'},{id:4,label:'CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH',ans:'oh'},
+    {id:5,label:'CH<sub>3</sub>COOH',ans:'cooh'},{id:6,label:'HCOOH',ans:'cooh'},
+    {id:7,label:'CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>',ans:'ester'},{id:8,label:'CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>',ans:'ester'}],
+    ok:'🏆 8/8 chính xác!',bad:'Chú ý: –COOH (acid) có H ở cuối; ester –COO– nối với gốc hydrocarbon.'}
+};
+function initSort(p){const d=sortData[p];const pool=document.getElementById(p+'-pool');pool.innerHTML='';d.zones.forEach(z=>document.querySelector(`#${p}-${z} .zi`).innerHTML='');
+  shuffle(d.items).forEach(it=>pool.appendChild(makeChip(p,it)));
+  const cnt=()=>{const el=document.getElementById(p+'c');if(el){const n=pool.children.length;el.textContent=n?`Còn ${n} chất chưa xếp`:'Đã xếp hết!'}};
+  bindZone(pool,p,()=>pool,cnt);d.zones.forEach(z=>{const zone=document.getElementById(`${p}-${z}`);bindZone(zone,p,()=>zone.querySelector('.zi'),cnt)});cnt();scores[p]=0;upd();document.getElementById(p+'-fb').className='fb'}
+function checkSort(p){const d=sortData[p];let ok=0,pl=0;d.zones.forEach(z=>[...document.querySelector(`#${p}-${z} .zi`).children].forEach(c=>{pl++;const r=c.dataset.ans===z;c.classList.remove('ok','bad');c.classList.add(r?'ok':'bad');if(r)ok++}));
+  scores[p]=ok;upd();const n=d.items.length;if(pl<n)fb(p+'-fb','warn',`Mới xếp ${pl}/${n} thẻ (đúng ${ok}). Hãy xếp hết nhé!`);else if(ok===n)fb(p+'-fb','ok',d.ok);else fb(p+'-fb','err',`Đúng ${ok}/${n}. `+d.bad);beep(ok===n)}
+
+const slotData={
+  m:{rows:[['Nhỏ CH₃COOH lên quỳ tím','a'],['Cho Mg vào dd CH₃COOH','b'],['Cho CuO vào dd CH₃COOH, đun nhẹ','c'],['Nhỏ CH₃COOH vào dd NaOH có phenolphthalein','d'],['Cho đá vôi vào dd CH₃COOH','e']],
+    chips:[{id:'a',label:'Quỳ tím hoá đỏ'},{id:'b',label:'Kim loại tan, sủi bọt khí H₂'},{id:'c',label:'Chất rắn đen tan, dung dịch màu xanh lam'},{id:'d',label:'Màu hồng nhạt dần rồi mất màu'},{id:'e',label:'Chất rắn tan, sủi bọt khí CO₂'}],
+    ok:'🎉 5/5 hiện tượng chính xác!',bad:'Xem lại mục Thí nghiệm ảo ① nhé.'},
+  e:{eqs:[
+    {lbl:'Với kim loại',parts:['2CH<sub>3</sub>COOH + Mg → ',{a:'mg'},' + H<sub>2</sub>']},
+    {lbl:'Với base',parts:['CH<sub>3</sub>COOH + NaOH → ',{a:'na'},' + H<sub>2</sub>O']},
+    {lbl:'Với muối carbonate',parts:['2CH<sub>3</sub>COOH + CaCO<sub>3</sub> → (CH<sub>3</sub>COO)<sub>2</sub>Ca + ',{a:'co2'},' + H<sub>2</sub>O']},
+    {lbl:'Ester hoá',parts:['CH<sub>3</sub>COOH + ',{a:'et'},' ⇌<sup>H₂SO₄ đặc, t°</sup> ',{a:'es'},' + H<sub>2</sub>O']},
+    {lbl:'Lên men giấm',parts:['C<sub>2</sub>H<sub>5</sub>OH + O<sub>2</sub> →<sup>men giấm</sup> ',{a:'ac'},' + H<sub>2</sub>O']}],
+    chips:[{id:'mg',label:'(CH<sub>3</sub>COO)<sub>2</sub>Mg'},{id:'na',label:'CH<sub>3</sub>COONa'},{id:'co2',label:'CO<sub>2</sub>'},{id:'et',label:'C<sub>2</sub>H<sub>5</sub>OH'},{id:'es',label:'CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>'},{id:'ac',label:'CH<sub>3</sub>COOH'},{id:'x1',label:'CH<sub>3</sub>COOMg'},{id:'x2',label:'CO'},{id:'x3',label:'C<sub>2</sub>H<sub>4</sub>'}],
+    ok:'🏆 6/6 chính xác!',bad:'Lưu ý: Mg hoá trị II nên muối là (CH₃COO)₂Mg.'}
+};
+function slotsOf(p){return p==='m'?document.querySelectorAll('#mrows .slot'):document.querySelectorAll('#eqSlots .slot')}
+function initSlots(p){const d=slotData[p];const pool=document.getElementById(p+'-pool');pool.innerHTML='';
+  if(p==='m'){mrows.innerHTML=d.rows.map(r=>`<div class="mrow"><span class="k">${r[0]}</span><div class="slot" data-a="${r[1]}" style="width:100%"></div></div>`).join('')}
+  else{eqSlots.innerHTML='';d.eqs.forEach((e,i)=>{const row=document.createElement('div');row.className='eqrow';row.innerHTML=`<span class="lbl">${i+1}. ${e.lbl}</span>`;e.parts.forEach(pt=>{if(typeof pt==='string')row.insertAdjacentHTML('beforeend',`<span>${pt}</span>`);else{const s=document.createElement('span');s.className='slot';s.dataset.a=pt.a;row.appendChild(s)}});eqSlots.appendChild(row)})}
+  shuffle(d.chips).forEach(c=>pool.appendChild(makeChip(p,{id:c.id,label:c.label,ans:c.id},p==='m')));
+  bindZone(pool,p,()=>pool);slotsOf(p).forEach(s=>bindZone(s,p,()=>s));scores[p]=0;upd();document.getElementById(p+'-fb').className='fb'}
+function checkSlots(p){const d=slotData[p];let ok=0,f=0;const sl=slotsOf(p);sl.forEach(s=>{const c=s.firstElementChild;if(!c)return;f++;const r=c.dataset.ans===s.dataset.a;c.classList.remove('ok','bad');c.classList.add(r?'ok':'bad');if(r)ok++});
+  scores[p]=ok;upd();if(f<sl.length)fb(p+'-fb','warn',`Còn ${sl.length-f} ô trống (đúng ${ok}).`);else if(ok===sl.length)fb(p+'-fb','ok',d.ok);else fb(p+'-fb','err',`Đúng ${ok}/${sl.length}. `+d.bad);beep(ok===sl.length)}
+
+const tfData=[
+  {q:'Acetic acid có công thức cấu tạo thu gọn là CH₃COOH.',a:true,e:'Đúng – CTPT C₂H₄O₂, có nhóm –COOH.'},
+  {q:'Acetic acid là acid mạnh giống HCl, H₂SO₄.',a:false,e:'Sai – acetic acid là acid yếu nhưng có đầy đủ tính chất của acid.'},
+  {q:'Giấm ăn là dung dịch acetic acid có nồng độ từ 2% đến 5%.',a:true,e:'Đúng – theo SGK.'},
+  {q:'Acetic acid tác dụng được với đồng (Cu) giải phóng khí hydrogen.',a:false,e:'Sai – Cu đứng sau H trong dãy hoạt động hoá học nên không phản ứng.'},
+  {q:'Phản ứng giữa acetic acid và ethylic alcohol tạo ester gọi là phản ứng ester hoá.',a:true,e:'Đúng – sản phẩm là ethyl acetate CH₃COOC₂H₅ và nước.'},
+  {q:'Có thể dùng giấm ăn để làm sạch lớp cặn CaCO₃ bám trong ấm đun nước.',a:true,e:'Đúng – 2CH₃COOH + CaCO₃ → (CH₃COO)₂Ca + CO₂ + H₂O.'}
+];
+const mcqData=[
+  {q:'Câu 1. Công thức phân tử của acetic acid là:',o:['C₂H₆O','C₂H₄O₂','CH₂O₂','C₂H₄'],a:1,e:'Acetic acid: C₂H₄O₂ (CH₃COOH).'},
+  {q:'Câu 2. Nhóm nguyên tử gây nên tính chất đặc trưng của acetic acid là:',o:['–OH','–CH₃','–COOH','C=C'],a:2,e:'Nhóm –COOH (gồm –OH liên kết với C=O).'},
+  {q:'Câu 3 (SGK). Chất nào có tính chất hoá học đặc trưng giống acetic acid?',o:['CH₃OH','CH₃CHO','HCOOH','CH₃COOC₂H₅'],a:2,e:'HCOOH có nhóm –COOH nên có tính acid giống acetic acid.'},
+  {q:'Câu 4. Dung dịch acetic acid làm quỳ tím chuyển sang màu:',o:['Xanh','Đỏ','Không đổi màu','Tím đậm'],a:1,e:'Acetic acid có tính acid → quỳ tím hoá đỏ.'},
+  {q:'Câu 5. Cho CaCO₃ vào dung dịch acetic acid, khí thoát ra là:',o:['H₂','O₂','CO₂','CO'],a:2,e:'Acid + muối carbonate → muối + CO₂ + H₂O.'},
+  {q:'Câu 6. Sản phẩm của phản ứng ester hoá giữa acetic acid và ethylic alcohol là:',o:['CH₃COONa','CH₃COOC₂H₅ và H₂O','C₂H₅ONa và H₂','CO₂ và H₂O'],a:1,e:'Tạo ethyl acetate CH₃COOC₂H₅ và nước.'},
+  {q:'Câu 7. Acetic acid dùng sản xuất giấm được điều chế bằng cách:',o:['Lên men giấm ethylic alcohol loãng','Cộng nước vào ethylene','Đốt cháy methane','Chưng cất dầu mỏ'],a:0,e:'C₂H₅OH + O₂ → CH₃COOH + H₂O (men giấm).'},
+  {q:'Câu 8. Acetic acid KHÔNG tác dụng với chất nào sau đây?',o:['Zn','NaOH','NaCl','CuO'],a:2,e:'NaCl không phản ứng với acetic acid.'}
+];
+const tfDone=new Map(),mcqDone=new Map();let qInt=null,qSec=15,qOn=false;
+function initQuiz(){tfDone.clear();mcqDone.clear();scores.tf=scores.mcq=0;upd();stopQTimer();
+  tfList.innerHTML=tfData.map((t,i)=>`<div class="tf" id="tf-${i}"><div class="tft"><b>${i+1}.</b> ${t.q}</div><div style="display:flex;gap:8px"><button class="tfb" onclick="ansTF(${i},true,this)">Đúng</button><button class="tfb" onclick="ansTF(${i},false,this)">Sai</button></div><div class="tfe">💡 ${t.e}</div></div>`).join('');
+  mcqList.innerHTML=mcqData.map((m,i)=>`<div class="mcq" id="mc-${i}"><div class="mq">${m.q}</div><div class="mo">${m.o.map((o,j)=>`<button class="opt" id="m-${i}-${j}" onclick="ansM(${i},${j})"><b>${'ABCD'[j]}.</b> ${o}</button>`).join('')}</div><div class="me" id="me-${i}">💡 ${m.e}</div></div>`).join('');qtag()}
+function ansTF(i,v,btn){if(tfDone.has(i))return;const r=v===tfData[i].a;tfDone.set(i,r);document.getElementById('tf-'+i).classList.add('ans',r?'correct':'wrong');btn.classList.add(v?'ct':'cf');if(r)scores.tf++;upd();qtag();beep(r)}
+function reveal(i){document.getElementById(`m-${i}-${mcqData[i].a}`).classList.add('ok');document.querySelectorAll(`#mc-${i} .opt`).forEach(b=>b.disabled=true);document.getElementById('me-'+i).classList.add('show');document.getElementById('mc-'+i).style.borderColor=''}
+function ansM(i,j){if(mcqDone.has(i))return;const r=j===mcqData[i].a;mcqDone.set(i,r);document.getElementById(`m-${i}-${j}`).classList.add(r?'ok':'bad');reveal(i);if(r)scores.mcq++;upd();qtag();beep(r);if(qOn)nextQ()}
+function qtag(){qTag.textContent=`Đã làm ${tfDone.size+mcqDone.size}/${tfData.length+mcqData.length} câu`}
+function startQTimer(){qOn=true;nextQ()}
+function nextQ(){clearInterval(qInt);let i=-1;for(let k=0;k<mcqData.length;k++)if(!mcqDone.has(k)){i=k;break}
+  if(i<0){stopQTimer();qTimer.textContent='🏁 Xong!';return}
+  const card=document.getElementById('mc-'+i);card.scrollIntoView({behavior:'smooth',block:'center'});card.style.borderColor='var(--amber)';
+  qSec=15;qTimer.textContent=`⏱ ${qSec}s`;qTimer.classList.remove('urg');
+  qInt=setInterval(()=>{qSec--;qTimer.textContent=`⏱ ${qSec}s`;if(qSec<=3)qTimer.classList.add('urg');if(qSec<=0){clearInterval(qInt);mcqDone.set(i,false);reveal(i);qtag();beep(false);setTimeout(nextQ,1200)}},1000)}
+function stopQTimer(){qOn=false;clearInterval(qInt);qTimer.textContent='⏱ 15s';qTimer.classList.remove('urg')}
+
+function checkCalc(){const v=parseFloat(calcAns.value);if(isNaN(v)){fb('calcFb','warn','Hãy nhập đáp số (g) nhé!');return}
+  if(Math.abs(v-20)<0.01){scores.calc=1;upd();fb('calcFb','ok','🎉 Chính xác! 500 × 4% = 20 g.');beep(true)}else{fb('calcFb','err','Chưa đúng. Gợi ý: m chất tan = m dung dịch × C% / 100.');beep(false)}}
+
+resetBtn.onclick=()=>{if(!confirm('Làm lại toàn bộ bài tập và đưa điểm về 0?'))return;delete warmQ.dataset.done;renderWarmQ();scores.warm=0;scores.calc=0;calcAns.value='';calcFb.className='fb';resetLab();initSort('d1');initSort('d2');initSlots('m');initSlots('e');initQuiz();upd()};
+renderWarmQ();resetLab();initSort('d1');initSort('d2');initSlots('m');initSlots('e');initQuiz();upd();
+</script>
+</body>
+</html>
