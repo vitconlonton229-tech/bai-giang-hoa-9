@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bài 24: Alkene — Bài giảng tương tác KHTN 9</title>
+<style>
+  :root{
+    --dark:#3a0d2e; --dark2:#4f1640; --page:#fbf4f7; --card:#fff; --text:#2a1022; --muted:#6b4a5f;
+    --pink:#d6336c; --pink-d:#a61e4d; --plum:#7b2cbf; --mint:#c3fae8; --green:#0d8a52; --green-l:#e6f6ef;
+    --amber:#e8590c; --amber-bg:#fff4e6; --amber-b:#ffc078; --red:#e03131; --red-bg:#fff5f5;
+    --border:#ecd3df; --shadow:0 10px 28px rgba(58,13,46,.08); --r:18px; --br:#f59f00;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,Arial,sans-serif;background:var(--page);color:var(--text);line-height:1.55}
+  sub{font-size:.72em;vertical-align:-.22em}
+  button{font-family:inherit}
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:100;background:rgba(58,13,46,.97);color:#fff;border-bottom:3px solid var(--pink);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  .tb{max-width:1220px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+  .brand{display:flex;gap:10px;align-items:center;font-weight:800}
+  .badge{background:var(--pink);padding:4px 10px;border-radius:999px;font-size:.74rem;text-transform:uppercase}
+  .nav{display:flex;flex-wrap:wrap;gap:6px}
+  .nav-btn{background:rgba(255,255,255,.08);color:#fbe3ee;border:1px solid rgba(255,255,255,.15);padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:600;cursor:pointer}
+  .nav-btn:hover{background:rgba(255,255,255,.18)}
+  .nav-btn.active{background:#ffdeeb;color:var(--dark);font-weight:800}
+  .acts{display:flex;gap:8px;align-items:center}
+  .score{background:rgba(245,159,0,.2);border:1px solid rgba(255,212,59,.55);color:#ffe066;padding:5px 12px;border-radius:999px;font-weight:800;font-size:.85rem;white-space:nowrap}
+  .ib{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:1rem}
+  .ptrack{height:4px;background:rgba(255,255,255,.12)}
+  .pfill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),#ffd43b);transition:width .35s}
+  .container{max-width:1180px;margin:0 auto;padding:24px 18px 64px}
+  .sec{display:none;animation:fu .28s ease}.sec.active{display:block}
+  @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .eyebrow{color:var(--pink);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+  h2.st{font-size:clamp(1.45rem,2.6vw,2.05rem);font-weight:900;color:var(--dark);line-height:1.2}
+  h3{color:var(--dark)}
+  .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:800}
+  .tag-amber{background:var(--amber);color:#fff}
+  .tag-soft{background:#ffdeeb;color:var(--dark);border:1px solid #fcc2d7}
+  .tag-dark{background:var(--dark);color:#ffdeeb}
+  .card{background:var(--card);border:2px solid var(--border);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+  .cd{background:var(--dark);color:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+  .cd h3{color:#ffdeeb}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .split{display:grid;grid-template-columns:1.3fr .95fr;gap:20px;align-items:start}
+  .mb{margin-bottom:20px}
+  .btn{border:none;border-radius:12px;padding:10px 18px;font-size:.94rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+  .btn:active{transform:scale(.97)}
+  .bp{background:var(--pink);color:#fff;box-shadow:0 6px 16px rgba(214,51,108,.3)}.bp:hover{background:var(--pink-d)}
+  .bl{background:#ffdeeb;color:var(--dark)}.bl:hover{background:#fcc2d7}
+  .bo{background:#fff;color:var(--dark);border:2px solid var(--border)}.bo:hover{border-color:var(--pink)}
+  .bg{background:var(--green);color:#fff}
+  .ba{background:var(--amber);color:#fff}
+  .bsm{padding:6px 12px;font-size:.82rem}
+  /* hero */
+  .hero{background:linear-gradient(135deg,var(--dark),#6a1b52);color:#fff;border-radius:24px;padding:32px;display:grid;grid-template-columns:1.25fr .95fr;gap:28px;align-items:center;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(58,13,46,.25)}
+  .hero::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,var(--pink) 0 33%,var(--plum) 33% 66%,#ffd43b 66%)}
+  .hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.1;margin:8px 0 12px}
+  .hero .lead{color:#fbe3ee;margin-bottom:18px}
+  .kick{color:#ffd43b;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+  .molp{background:rgba(255,255,255,.06);border:1px solid rgba(255,222,235,.25);border-radius:20px;padding:18px;text-align:center}
+  .molp svg{width:100%;max-width:320px}
+  .bond-weak{cursor:pointer}
+  .bond-weak:hover line{stroke:#ffd43b}
+  .info{margin-top:8px;min-height:24px;font-size:.88rem;color:#ffd43b;font-weight:600}
+  /* bullets */
+  .bi{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--border)}
+  .bi:last-child{border-bottom:none}
+  .nc{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .nc.p{background:var(--plum)}.nc.a{background:var(--amber)}.nc.g{background:var(--green)}
+  .trap{background:rgba(255,255,255,.07);border:1px solid rgba(255,222,235,.25);border-radius:14px;padding:14px 16px;margin-top:12px}
+  .cd ul li{margin:7px 0 7px 18px;color:#fbe3ee}
+  .chip-f{display:inline-block;background:rgba(255,222,235,.16);border:1px solid rgba(255,222,235,.35);padding:2px 9px;border-radius:8px;font-weight:800;margin:2px}
+  .eq{font-family:"Cambria Math","Segoe UI",serif;font-weight:800;font-size:1.12rem;background:#fff0f6;border:2px solid #fcc2d7;border-radius:12px;padding:10px 14px;text-align:center;margin:10px 0;color:var(--dark)}
+  .cd .eq{background:rgba(255,255,255,.08);border-color:rgba(255,222,235,.3);color:#fff}
+  /* subtabs */
+  .subtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .subtab{background:#fff;color:var(--dark);border:2px solid var(--border);padding:9px 16px;border-radius:12px;font-weight:800;font-size:.9rem;cursor:pointer}
+  .subtab.active{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 6px 14px rgba(214,51,108,.25)}
+  .pane{display:none;animation:fu .22s}.pane.active{display:block}
+  /* example cards */
+  .ex{border-radius:14px;padding:14px;text-align:center;color:#fff}
+  .ex .n{font-size:.8rem;opacity:.9}.ex .f{font-weight:900;font-size:1.12rem}.ex .m{font-size:.85rem;margin-top:4px;background:rgba(255,255,255,.18);border-radius:999px;display:inline-block;padding:2px 10px}
+  /* calculator */
+  .calc{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#fff0f6;border:2px dashed var(--pink);border-radius:14px;padding:14px;margin-top:14px}
+  .calc input[type=range]{flex:1 1 180px;accent-color:var(--pink)}
+  .calc .out{font-size:1.5rem;font-weight:900;color:var(--pink-d);min-width:120px}
+  /* temp slider */
+  .thermo{margin-top:12px}
+  .thermo input{width:100%;accent-color:var(--plum)}
+  .state-box{display:flex;align-items:center;gap:14px;margin-top:10px;padding:12px;border-radius:12px;background:#f3f0ff;border:2px solid #d0bfff}
+  .state-ico{font-size:2.2rem}
+  .scale{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted);font-weight:700}
+  /* lab */
+  .lab{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tube-wrap{text-align:center}
+  .tube{width:56px;height:150px;margin:0 auto;border:3px solid #adb5bd;border-top:none;border-radius:0 0 28px 28px;position:relative;overflow:hidden;background:#f8f9fa}
+  .liquid{position:absolute;bottom:0;left:0;right:0;height:60%;background:#f59f00;transition:background 2.2s ease}
+  .bubbles span{position:absolute;bottom:0;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.85);animation:bub 1.3s infinite ease-in}
+  @keyframes bub{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-90px);opacity:0}}
+  .flame{font-size:3rem;height:70px;display:flex;align-items:flex-end;justify-content:center;opacity:.15;transition:.4s}
+  .flame.on{opacity:1;animation:flk .25s infinite alternate}
+  @keyframes flk{from{transform:scale(1)}to{transform:scale(1.08) translateY(-2px)}}
+  /* polymer */
+  .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;min-height:56px;padding:12px;background:#f8f0fc;border:2px dashed var(--plum);border-radius:14px;margin:10px 0}
+  .mono{background:var(--plum);color:#fff;padding:6px 10px;border-radius:10px;font-weight:800;font-size:.9rem;animation:fu .25s}
+  .mono.link{background:var(--green)}
+  /* apps */
+  .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .app{border:2px solid var(--border);border-radius:14px;padding:14px;text-align:center;cursor:pointer;background:#fff;transition:.15s;user-select:none}
+  .app:hover{border-color:var(--pink);transform:translateY(-2px)}
+  .app .e{font-size:2rem}.app .t{font-weight:800}.app .d{font-size:.82rem;color:var(--muted);display:none;margin-top:6px}
+  .app.open{background:#fff0f6;border-color:var(--pink)}.app.open .d{display:block}
+  /* drag */
+  .pool{background:#fff8fb;border:2px dashed var(--pink);border-radius:16px;padding:14px;min-height:80px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-bottom:16px}
+  .zones{display:grid;gap:14px;margin-bottom:16px}
+  .z3{grid-template-columns:repeat(3,1fr)}.z2{grid-template-columns:1fr 1fr}
+  .zone{border-radius:16px;padding:12px;min-height:160px;border:2.5px dashed #d9b3c6;background:#fff;transition:.15s}
+  .zone.over{transform:scale(1.015);box-shadow:0 0 0 4px rgba(214,51,108,.2);background:#fff0f6}
+  .zone h4{font-size:.98rem;font-weight:900;text-align:center;padding:8px;border-radius:10px;margin-bottom:10px;color:#fff}
+  .zi{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:80px}
+  .chip{background:var(--dark);color:#fff;padding:9px 14px;border-radius:12px;font-weight:800;font-size:.95rem;cursor:grab;user-select:none;box-shadow:0 4px 10px rgba(58,13,46,.18);border:2px solid transparent;transition:.14s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip.sel{border-color:#ffd43b;box-shadow:0 0 0 3px rgba(255,212,59,.5)}
+  .chip.ok{background:var(--green)}.chip.bad{background:var(--red)}
+  .chip.txt{font-weight:600;font-size:.88rem;max-width:300px;text-align:center}
+  /* equation slots */
+  .eqrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border:2px solid var(--border);border-radius:14px;margin-bottom:10px;background:#fff;font-weight:800;font-size:1.05rem}
+  .eqrow .lbl{flex-basis:100%;font-size:.8rem;color:var(--pink);text-transform:uppercase;letter-spacing:.04em}
+  .slot{min-width:120px;min-height:42px;border:2.5px dashed var(--plum);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:#f8f0fc;padding:2px}
+  .slot.over{background:#e5dbff}
+  .arrow{color:var(--pink-d)}
+  .fb{padding:12px 16px;border-radius:12px;font-weight:700;margin-top:12px;display:none}
+  .fb.show{display:block;animation:fu .2s}
+  .fb.ok{background:#d3f9d8;color:#2b8a3e;border:1.5px solid #69db7c}
+  .fb.warn{background:var(--amber-bg);color:#a34d00;border:1.5px solid var(--amber-b)}
+  .fb.err{background:var(--red-bg);color:#c92a2a;border:1.5px solid #ffa8a8}
+  /* tf / mcq */
+  .tf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:2px solid var(--border);border-radius:14px;background:#fff;margin-bottom:10px}
+  .tf.correct{border-color:var(--green);background:#f2fbf6}.tf.wrong{border-color:var(--red);background:var(--red-bg)}
+  .tft{flex:1 1 320px;font-weight:600}
+  .tfe{width:100%;font-size:.88rem;color:var(--muted);padding-top:8px;border-top:1px dashed var(--border);display:none}
+  .tf.ans .tfe{display:block}
+  .tfb{padding:7px 16px;border-radius:10px;border:2px solid var(--border);background:#fff8fb;font-weight:800;cursor:pointer}
+  .tfb.ct{background:var(--green);color:#fff;border-color:var(--green)}.tfb.cf{background:var(--red);color:#fff;border-color:var(--red)}
+  .mcq{border:2px solid var(--border);border-radius:16px;padding:18px;background:#fff;margin-bottom:14px}
+  .mq{font-weight:800;margin-bottom:12px;color:var(--dark)}
+  .mo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--border);background:#fff8fb;font-weight:600;cursor:pointer;font-size:.94rem}
+  .opt:hover:not(:disabled){border-color:var(--pink)}
+  .opt.ok{background:#d3f9d8;border-color:var(--green);color:#2b8a3e;font-weight:800}.opt.bad{background:var(--red-bg);border-color:var(--red);color:#c92a2a}
+  .me{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff0f6;border-left:4px solid var(--pink);font-size:.89rem;display:none}
+  .me.show{display:block}
+  .timer{display:inline-flex;gap:6px;align-items:center;background:var(--dark);color:#ffd43b;border-radius:10px;padding:6px 12px;font-weight:800}
+  .timer.urg{background:var(--red);color:#fff}
+  /* reveal */
+  .ti{background:rgba(255,255,255,.08);border:1px solid rgba(255,222,235,.25);border-radius:14px;padding:14px;margin-bottom:12px}
+  .ta{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(255,222,235,.16);color:#ffdeeb;font-weight:600;display:none}
+  .ta.show{display:block;animation:fu .2s}
+  /* compare table */
+  table.cmp{width:100%;border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;border:2px solid var(--border)}
+  .cmp th{background:var(--dark);color:#fff;padding:12px;text-align:left}
+  .cmp th:nth-child(3){background:var(--pink)}
+  .cmp td{padding:11px 12px;border-top:1px solid var(--border);background:#fff}
+  .cmp td:first-child{font-weight:800;background:#fff0f6;color:var(--dark)}
+  .hid{filter:blur(6px);cursor:pointer;transition:.25s;user-select:none}
+  .hid:hover{filter:blur(4px)}
+  /* mind map */
+  .mm{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+  .mmc{background:var(--pink);color:#fff;border-radius:50%;width:170px;height:170px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:1.15rem;box-shadow:0 0 0 8px #ffdeeb;margin:auto}
+  .mmb{background:#fff;color:var(--text);border-radius:14px;padding:12px 14px;margin-bottom:12px;border-left:6px solid var(--pink)}
+  .mmb b{color:var(--pink-d)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px;padding-top:16px;border-top:2px dashed var(--border)}
+  /* fruit warmup */
+  .bag{display:flex;gap:24px;align-items:flex-end;justify-content:center;padding:20px;border:3px dashed #e599f7;border-radius:20px;background:#fff8fb;min-height:170px;position:relative}
+  .fruit{font-size:3.4rem;transition:filter 1.2s, transform .3s;cursor:pointer;text-align:center}
+  .fruit small{display:block;font-size:.8rem;font-weight:800;color:var(--muted)}
+  .green-banana{filter:hue-rotate(55deg) saturate(1.6) brightness(.85)}
+  .gas{position:absolute;top:10px;font-weight:800;color:var(--plum);opacity:0;animation:gas 2s infinite}
+  @keyframes gas{0%{opacity:0;transform:translateY(20px)}50%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+  @media(max-width:900px){.hero,.split,.g2,.g3,.mm{grid-template-columns:1fr}.lab,.apps{grid-template-columns:1fr 1fr}.mo{grid-template-columns:1fr}.z3{grid-template-columns:1fr}}
+  @media(max-width:640px){.z2,.lab,.apps{grid-template-columns:1fr}.container{padding:16px 12px 48px}.nav-btn{font-size:.76rem;padding:5px 9px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb">
+    <div class="brand"><span class="badge">KHTN 9</span><span>Bài 24: Alkene</span></div>
+    <nav class="nav">
+      <button class="nav-btn active" data-go="s1">1. Khởi động</button>
+      <button class="nav-btn" data-go="s2">2. Lý thuyết</button>
+      <button class="nav-btn" data-go="s3">3. Thí nghiệm ảo</button>
+      <button class="nav-btn" data-go="s4">4. Kéo thả</button>
+      <button class="nav-btn" data-go="s5">5. Đúng/Sai &amp; TN</button>
+      <button class="nav-btn" data-go="s6">6. Tổng kết</button>
+    </nav>
+    <div class="acts">
+      <span class="score" id="scorePill">⭐ 0 điểm</span>
+      <button class="ib" id="soundBtn" title="Âm thanh">🔊</button>
+      <button class="ib" id="fullBtn" title="Toàn màn hình">⛶</button>
+      <button class="ib" id="resetBtn" title="Làm lại toàn bộ">↺</button>
+    </div>
+  </div>
+  <div class="ptrack"><div class="pfill" id="pfill"></div></div>
+</header>
+
+<main class="container">
+
+<!-- ============ S1 KHỞI ĐỘNG ============ -->
+<section id="s1" class="sec active">
+  <div class="hero">
+    <div>
+      <div class="kick">Alkene · Ethylene · KHTN 9 – Kết nối tri thức</div>
+      <h1>BÀI 24: ALKENE</h1>
+      <p class="lead">Từ hormone thúc chín trái cây đến vật liệu nhựa polyethylene. Liên kết đôi C=C chính là "trung tâm phản ứng".</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <button class="btn bl" onclick="document.getElementById('warm').scrollIntoView({behavior:'smooth'})">🍌 Thí nghiệm khởi động</button>
+        <button class="btn bp" onclick="go('s2')">📘 Lý thuyết cô đọng</button>
+      </div>
+    </div>
+    <div class="molp">
+      <div style="color:#ffdeeb;font-weight:800;margin-bottom:6px">Phân tử ethylene C<sub>2</sub>H<sub>4</sub> — nhấn vào liên kết đôi!</div>
+      <svg viewBox="0 0 320 200" id="heroMol">
+        <line x1="70" y1="45" x2="120" y2="100" stroke="#fcc2d7" stroke-width="5"/>
+        <line x1="70" y1="155" x2="120" y2="100" stroke="#fcc2d7" stroke-width="5"/>
+        <line x1="250" y1="45" x2="200" y2="100" stroke="#fcc2d7" stroke-width="5"/>
+        <line x1="250" y1="155" x2="200" y2="100" stroke="#fcc2d7" stroke-width="5"/>
+        <line x1="120" y1="91" x2="200" y2="91" stroke="#fcc2d7" stroke-width="6" onclick="molInfo('Liên kết BỀN: không bị phá vỡ khi phản ứng cộng.')" style="cursor:pointer"/>
+        <g class="bond-weak" onclick="breakBond()"><line id="weakLine" x1="120" y1="110" x2="200" y2="110" stroke="#ffa94d" stroke-width="6" stroke-dasharray="10 6"/></g>
+        <circle cx="120" cy="100" r="24" fill="#d6336c" stroke="#ffdeeb" stroke-width="2.5"/><text x="120" y="107" text-anchor="middle" fill="#fff" font-size="19" font-weight="900">C</text>
+        <circle cx="200" cy="100" r="24" fill="#d6336c" stroke="#ffdeeb" stroke-width="2.5"/><text x="200" y="107" text-anchor="middle" fill="#fff" font-size="19" font-weight="900">C</text>
+        <g fill="#fff" font-weight="900" font-size="14">
+          <circle cx="70" cy="45" r="15"/><circle cx="70" cy="155" r="15"/><circle cx="250" cy="45" r="15"/><circle cx="250" cy="155" r="15"/>
+        </g>
+        <g fill="#3a0d2e" font-weight="900" font-size="14" text-anchor="middle">
+          <text x="70" y="50">H</text><text x="70" y="160">H</text><text x="250" y="50">H</text><text x="250" y="160">H</text>
+        </g>
+      </svg>
+      <div class="info" id="molInfo">Nét đứt màu cam = liên kết kém bền trong liên kết đôi.</div>
+    </div>
+  </div>
+
+  <div class="card" id="warm">
+    <div class="sh" style="margin-bottom:12px">
+      <div><div class="eyebrow">Khởi động</div><h2 class="st">Vì sao để trái cây chín cạnh trái cây xanh thì mau chín?</h2></div>
+    </div>
+    <p style="color:var(--muted);font-weight:600;margin-bottom:12px">Nhấn <b>"Cho táo chín vào túi"</b> rồi quan sát chuối xanh. Sau đó trả lời câu hỏi bên dưới.</p>
+    <div class="bag" id="bag">
+      <div class="fruit green-banana" id="banana">🍌<small>Chuối xanh</small></div>
+      <div class="fruit" id="apple" style="display:none">🍎<small>Táo chín</small></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+      <button class="btn bp" onclick="ripen()">🍎 Cho táo chín vào túi kín</button>
+      <button class="btn bo" onclick="resetFruit()">↺ Làm lại</button>
+    </div>
+    <div class="mcq" style="margin-top:16px" id="warmQ"></div>
+  </div>
+  <div class="foot"><span style="color:var(--muted);font-size:.9rem">Có thể chuyển mục bất kỳ lúc nào trên thanh trên cùng.</span><button class="btn bp" onclick="go('s2')">Tiếp: Lý thuyết →</button></div>
+</section>
+
+<!-- ============ S2 LÝ THUYẾT ============ -->
+<section id="s2" class="sec">
+  <div class="sh"><div><div class="eyebrow">Trọng tâm cần nhớ</div><h2 class="st">Lý thuyết cô đọng Bài 24</h2></div><span class="tag tag-amber">✎ GHI VÀO VỞ</span></div>
+  <div class="subtabs">
+    <button class="subtab active" data-p="p1">I. Khái niệm alkene</button>
+    <button class="subtab" data-p="p2">II. Tính chất vật lí &amp; Cấu tạo</button>
+    <button class="subtab" data-p="p3">III. Tính chất hoá học</button>
+    <button class="subtab" data-p="p4">IV. Ứng dụng</button>
+  </div>
+
+  <div class="pane active" id="p1">
+    <div class="split">
+      <div class="card">
+        <h3 style="margin-bottom:10px">I. Khái niệm alkene</h3>
+        <div class="bi"><div class="nc">1</div><div><b>Alkene</b> là những <b>hydrocarbon mạch hở</b>, trong phân tử có <b>một liên kết đôi C=C</b>.</div></div>
+        <div class="bi"><div class="nc p">2</div><div><b>Công thức chung:</b> <span style="font-size:1.2rem;font-weight:900;color:var(--pink-d)">C<sub>n</sub>H<sub>2n</sub></span> (n ≥ 2, n là số nguyên dương).</div></div>
+        <div class="g3" style="margin-top:12px">
+          <div class="ex" style="background:var(--pink)"><div class="n">Ethylene</div><div class="f">CH<sub>2</sub>=CH<sub>2</sub></div><div class="m">C<sub>2</sub>H<sub>4</sub></div></div>
+          <div class="ex" style="background:var(--plum)"><div class="n">Propylene</div><div class="f">CH<sub>3</sub>–CH=CH<sub>2</sub></div><div class="m">C<sub>3</sub>H<sub>6</sub></div></div>
+          <div class="ex" style="background:var(--pink-d)"><div class="n">But-2-ene</div><div class="f">CH<sub>3</sub>–CH=CH–CH<sub>3</sub></div><div class="m">C<sub>4</sub>H<sub>8</sub></div></div>
+        </div>
+        <div class="calc">
+          <b>🧮 Máy tạo CTPT alkene:</b>
+          <span>n =</span><input type="range" min="2" max="10" value="2" id="nRange" oninput="calcN()"><b id="nVal">2</b>
+          <span class="out" id="nOut">C<sub>2</sub>H<sub>4</sub></span>
+          <span id="nM" style="font-weight:700;color:var(--muted)">M = 28 g/mol</span>
+        </div>
+      </div>
+      <div class="cd">
+        <span class="tag tag-amber" style="margin-bottom:10px">⚠ BẪY HAY GẶP</span>
+        <h3 style="margin-bottom:8px">Phân biệt nhanh với alkane</h3>
+        <ul>
+          <li>Alkane: <span class="chip-f">C<sub>n</sub>H<sub>2n+2</sub></span> (n ≥ 1) – chỉ liên kết đơn.</li>
+          <li>Alkene: <span class="chip-f">C<sub>n</sub>H<sub>2n</sub></span> (n ≥ 2) – có <b>1</b> liên kết đôi.</li>
+          <li>Không có alkene nào với n = 1 (cần ít nhất 2 C để tạo C=C).</li>
+        </ul>
+        <div class="trap"><b style="color:#ffd43b">Mẹo:</b> Số H = 2 × số C → alkene. Số H = 2 × số C + 2 → alkane.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="p2">
+    <div class="g2">
+      <div class="card">
+        <h3 style="margin-bottom:10px">1. Tính chất vật lí của ethylene</h3>
+        <div class="bi"><div class="nc">1</div><div>Chất <b>khí</b> ở điều kiện thường (hoá lỏng ở −104 °C, hoá rắn ở −169 °C).</div></div>
+        <div class="bi"><div class="nc p">2</div><div><b>Không màu</b>, hầu như <b>không mùi</b>.</div></div>
+        <div class="bi"><div class="nc a">3</div><div><b>Hầu như không tan trong nước</b>; tan ít trong dung môi hữu cơ như ethylic alcohol → thu khí bằng cách đẩy nước.</div></div>
+        <div class="thermo">
+          <b>🌡 Kéo thanh nhiệt độ để xem trạng thái của ethylene:</b>
+          <input type="range" min="-200" max="40" value="25" id="tRange" oninput="tempState()">
+          <div class="scale"><span>−200 °C</span><span>−169 °C</span><span>−104 °C</span><span>40 °C</span></div>
+          <div class="state-box"><span class="state-ico" id="tIco">💨</span><div><b id="tTxt">25 °C → Khí</b><div style="font-size:.85rem;color:var(--muted)" id="tSub">Điều kiện thường</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">2. Cấu tạo phân tử ethylene</h3>
+        <div class="bi"><div class="nc">1</div><div>CTPT: <b>C<sub>2</sub>H<sub>4</sub></b> (M = 28 g/mol). CTCT: <b>CH<sub>2</sub>=CH<sub>2</sub></b>.</div></div>
+        <div class="bi"><div class="nc p">2</div><div>Liên kết đôi C=C gồm <b>1 liên kết bền</b> và <b>1 liên kết kém bền</b>.</div></div>
+        <div class="bi"><div class="nc a">3</div><div>Liên kết kém bền <b>dễ bị phá vỡ</b> trong các phản ứng hoá học → tạo nên tính chất hoá học đặc trưng của alkene.</div></div>
+        <div class="eq" style="font-family:monospace;line-height:1.3">H&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;H<br>&nbsp;\&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/<br>&nbsp;&nbsp;C = C<br>&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<br>H&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;H</div>
+        <p style="font-size:.88rem;color:var(--muted)">💡 Quay lại mục Khởi động và nhấn vào nét cam trên mô hình để "bẻ gãy" liên kết kém bền.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="p3">
+    <div class="g3 mb">
+      <div class="card">
+        <span class="tag tag-soft">a) Phản ứng cháy</span>
+        <p style="margin-top:10px">Tạo CO<sub>2</sub> và hơi nước, <b>toả nhiều nhiệt</b> (giống alkane).</p>
+        <div class="eq">C<sub>2</sub>H<sub>4</sub> + 3O<sub>2</sub> <span class="arrow">→<sup>t°</sup></span> 2CO<sub>2</sub> + 2H<sub>2</sub>O</div>
+        <p style="font-size:.88rem;color:var(--muted)">Nhận xét: đốt cháy alkene thu được <b>n<sub>CO₂</sub> = n<sub>H₂O</sub></b>.</p>
+      </div>
+      <div class="card" style="border-color:var(--pink)">
+        <span class="tag tag-amber">b) Phản ứng cộng ★</span>
+        <p style="margin-top:10px">Br<sub>2</sub> cộng vào nối đôi; liên kết kém bền bị phá vỡ.</p>
+        <div class="eq">CH<sub>2</sub>=CH<sub>2</sub> + Br–Br → CH<sub>2</sub>Br–CH<sub>2</sub>Br</div>
+        <div class="eq" style="font-size:1rem">C<sub>2</sub>H<sub>4</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub></div>
+        <p style="font-size:.88rem;color:var(--muted)">Sản phẩm: 1,2-dibromoethane. <b>Nước bromine màu vàng cam bị mất màu</b> → dùng nhận biết alkene.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-soft">c) Phản ứng trùng hợp</span>
+        <p style="margin-top:10px">Nhiều phân tử ethylene cộng hợp liên tiếp tạo polymer.</p>
+        <div class="eq">nCH<sub>2</sub>=CH<sub>2</sub> <span class="arrow">→<sup>t°, p, xt</sup></span> (–CH<sub>2</sub>–CH<sub>2</sub>–)<sub>n</sub></div>
+        <p style="font-size:.88rem;color:var(--muted)">Ethylene (monomer) → <b>Polyethylene (PE)</b>: chất rắn, không tan, không độc; làm túi, màng bọc, chai… nhưng <b>rất khó phân huỷ sinh học</b>.</p>
+      </div>
+    </div>
+    <div class="cd">
+      <h3 style="margin-bottom:8px">Mở rộng: Propylene CH<sub>3</sub>–CH=CH<sub>2</sub> có tính chất giống ethylene không?</h3>
+      <p style="color:#fbe3ee">Có! Vì propylene cũng có liên kết đôi C=C.</p>
+      <div class="g3" style="margin-top:10px">
+        <div class="eq">2C<sub>3</sub>H<sub>6</sub> + 9O<sub>2</sub> →<sup>t°</sup> 6CO<sub>2</sub> + 6H<sub>2</sub>O</div>
+        <div class="eq">CH<sub>3</sub>–CH=CH<sub>2</sub> + Br<sub>2</sub> → CH<sub>3</sub>–CHBr–CH<sub>2</sub>Br</div>
+        <div class="eq">nCH<sub>3</sub>–CH=CH<sub>2</sub> →<sup>t°,p,xt</sup> (–CH(CH<sub>3</sub>)–CH<sub>2</sub>–)<sub>n</sub></div>
+      </div>
+      <div class="trap" style="font-size:.9rem">♻ Bảo vệ môi trường với nhựa PE: <b>Giảm</b> đồ nhựa dùng một lần · <b>Tái sử dụng</b> túi, chai, hộp · <b>Tái chế</b> – phân loại rác đúng cách.</div>
+    </div>
+  </div>
+
+  <div class="pane" id="p4">
+    <div class="card">
+      <h3 style="margin-bottom:6px">IV. Ứng dụng của ethylene (Hình 24.2) — nhấn vào từng thẻ</h3>
+      <p style="color:var(--muted);margin-bottom:14px">Ethylene là nguyên liệu quan trọng của công nghiệp hoá chất và tổng hợp polymer.</p>
+      <div class="apps">
+        <div class="app" onclick="this.classList.toggle('open')"><div class="e">🍺</div><div class="t">Tổng hợp ethylic alcohol</div><div class="d">Sản xuất C<sub>2</sub>H<sub>5</sub>OH dùng làm dung môi, nhiên liệu, đồ uống…</div></div>
+        <div class="app" onclick="this.classList.toggle('open')"><div class="e">🧴</div><div class="t">Tổng hợp acetic acid</div><div class="d">CH<sub>3</sub>COOH – thành phần chính của giấm ăn.</div></div>
+        <div class="app" onclick="this.classList.toggle('open')"><div class="e">🧪</div><div class="t">Sản xuất dung môi</div><div class="d">Các dung môi hữu cơ dùng trong công nghiệp.</div></div>
+        <div class="app" onclick="this.classList.toggle('open')"><div class="e">🛍</div><div class="t">Sản xuất PE</div><div class="d">Polyethylene làm túi, màng bọc, chai, bình chứa.</div></div>
+        <div class="app" onclick="this.classList.toggle('open')"><div class="e">🚰</div><div class="t">Sản xuất PVC</div><div class="d">Poly(vinyl chloride) làm ống nước, vỏ dây điện…</div></div>
+        <div class="app" onclick="this.classList.toggle('open')"><div class="e">🍌</div><div class="t">Kích thích quả mau chín</div><div class="d">Thu hoạch quả xanh → vận chuyển → ủ chín bằng ethylene nồng độ thấp, có kiểm soát → quả chín đều.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s1')">← Khởi động</button><button class="btn bp" onclick="go('s3')">Tiếp: Thí nghiệm ảo →</button></div>
+</section>
+
+<!-- ============ S3 THÍ NGHIỆM ẢO ============ -->
+<section id="s3" class="sec">
+  <div class="sh"><div><div class="eyebrow">Hình 24.1 SGK · Mô phỏng</div><h2 class="st">Thí nghiệm ảo: Tính chất hoá học của ethylene</h2></div><span class="tag tag-dark">⚠ Thực tế: H₂SO₄ đặc, Br₂ độc – GV biểu diễn</span></div>
+  <div class="card mb">
+    <div class="lab">
+      <div class="tube-wrap">
+        <h3 style="margin-bottom:8px">① Đốt ethylene</h3>
+        <div class="flame" id="flame">🔥</div>
+        <div style="width:14px;height:80px;background:#ced4da;margin:0 auto;border-radius:0 0 6px 6px"></div>
+        <button class="btn ba bsm" style="margin-top:10px" onclick="burn()">Châm lửa đầu ống vuốt nhọn</button>
+        <div class="eq" id="eqBurn" style="visibility:hidden;font-size:.95rem">C<sub>2</sub>H<sub>4</sub> + 3O<sub>2</sub> →<sup>t°</sup> 2CO<sub>2</sub> + 2H<sub>2</sub>O</div>
+      </div>
+      <div class="tube-wrap">
+        <h3 style="margin-bottom:8px">② Dẫn vào nước Br₂</h3>
+        <div class="tube"><div class="liquid" id="liq"></div><div class="bubbles" id="bub"></div></div>
+        <div style="font-weight:700;margin-top:6px" id="liqTxt">Nước bromine: vàng cam</div>
+        <button class="btn bp bsm" style="margin-top:8px" onclick="bromine()">Dẫn khí C₂H₄ vào</button>
+        <div class="eq" id="eqBr" style="visibility:hidden;font-size:.95rem">C<sub>2</sub>H<sub>4</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub></div>
+      </div>
+      <div class="tube-wrap">
+        <h3 style="margin-bottom:8px">③ So sánh: dẫn CH₄</h3>
+        <div class="tube"><div class="liquid" id="liq2"></div><div class="bubbles" id="bub2"></div></div>
+        <div style="font-weight:700;margin-top:6px" id="liqTxt2">Nước bromine: vàng cam</div>
+        <button class="btn bo bsm" style="margin-top:8px" onclick="methane()">Dẫn khí CH₄ vào</button>
+        <div class="eq" id="eqMe" style="visibility:hidden;font-size:.9rem">CH₄ (alkane) không làm mất màu nước Br₂</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:12px"><button class="btn bo bsm" onclick="resetLab()">↺ Làm lại thí nghiệm</button></div>
+  </div>
+
+  <div class="card">
+    <h3>④ Mô phỏng phản ứng trùng hợp → nhựa PE</h3>
+    <p style="color:var(--muted);font-size:.92rem">Thêm các phân tử ethylene (monomer), rồi nhấn "Trùng hợp" để phá vỡ liên kết kém bền và nối thành mạch polymer.</p>
+    <div class="chain" id="chain"><span style="color:var(--muted)">Chưa có phân tử nào…</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <button class="btn bp bsm" onclick="addMono()">+ Thêm CH₂=CH₂</button>
+      <button class="btn bg bsm" onclick="polymerize()">⚡ Trùng hợp (t°, p, xt)</button>
+      <button class="btn bo bsm" onclick="resetChain()">↺ Làm lại</button>
+    </div>
+    <div class="fb" id="chainFb"></div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s2')">← Lý thuyết</button><button class="btn bp" onclick="go('s4')">Tiếp: Kéo thả →</button></div>
+</section>
+
+<!-- ============ S4 KÉO THẢ ============ -->
+<section id="s4" class="sec">
+  <div class="sh"><div><div class="eyebrow">Kéo thả (hoặc chạm thẻ → chạm ô)</div><h2 class="st">Luyện tập kéo thả</h2></div><span class="tag tag-soft">Hỗ trợ chuột &amp; cảm ứng</span></div>
+
+  <div class="card mb">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px">
+      <h3>Bài 1: Phân loại hydrocarbon — Alkane hay Alkene?</h3><span class="tag tag-dark" id="d1c"></span>
+    </div>
+    <p style="color:var(--muted);font-size:.92rem;margin-bottom:12px">Dùng mẹo: C<sub>n</sub>H<sub>2n+2</sub> → alkane; C<sub>n</sub>H<sub>2n</sub> (mạch hở, 1 nối đôi) → alkene; có nguyên tố khác C, H → không phải hydrocarbon.</p>
+    <div class="pool" id="d1-pool"></div>
+    <div class="zones z3">
+      <div class="zone" data-k="alkane" id="d1-alkane"><h4 style="background:var(--plum)">Alkane</h4><div class="zi"></div></div>
+      <div class="zone" data-k="alkene" id="d1-alkene"><h4 style="background:var(--pink)">Alkene</h4><div class="zi"></div></div>
+      <div class="zone" data-k="other" id="d1-other"><h4 style="background:#868e96">Không phải hydrocarbon</h4><div class="zi"></div></div>
+    </div>
+    <button class="btn bp" onclick="checkSort('d1')">✔ Chấm bài 1</button> <button class="btn bo" onclick="initSort('d1')">↺ Làm lại</button>
+    <div class="fb" id="d1-fb"></div>
+  </div>
+
+  <div class="card mb">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px">
+      <h3>Bài 2: Hoàn thành phương trình hoá học</h3><span class="tag tag-dark">Kéo thẻ vào ô trống</span>
+    </div>
+    <div class="pool" id="d2-pool"></div>
+    <div id="eqSlots"></div>
+    <button class="btn bp" onclick="checkSlots()">✔ Chấm bài 2</button> <button class="btn bo" onclick="initSlots()">↺ Làm lại</button>
+    <div class="fb" id="d2-fb"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px">
+      <h3>Bài 3: Đặc điểm nào của Alkane, đặc điểm nào của Alkene?</h3><span class="tag tag-dark">So sánh Bài 23 – Bài 24</span>
+    </div>
+    <div class="pool" id="d3-pool"></div>
+    <div class="zones z2">
+      <div class="zone" data-k="alkane" id="d3-alkane"><h4 style="background:var(--plum)">Alkane (Bài 23)</h4><div class="zi"></div></div>
+      <div class="zone" data-k="alkene" id="d3-alkene"><h4 style="background:var(--pink)">Alkene (Bài 24)</h4><div class="zi"></div></div>
+    </div>
+    <button class="btn bp" onclick="checkSort('d3')">✔ Chấm bài 3</button> <button class="btn bo" onclick="initSort('d3')">↺ Làm lại</button>
+    <div class="fb" id="d3-fb"></div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s3')">← Thí nghiệm ảo</button><button class="btn bp" onclick="go('s5')">Tiếp: Đúng/Sai &amp; TN →</button></div>
+</section>
+
+<!-- ============ S5 QUIZ ============ -->
+<section id="s5" class="sec">
+  <div class="sh"><div><div class="eyebrow">Kiểm tra hiểu bài</div><h2 class="st">Đúng/Sai &amp; Trắc nghiệm</h2></div><span class="tag tag-soft" id="qTag"></span></div>
+  <div class="card mb">
+    <h3 style="margin-bottom:6px">Phần A: Đúng hay Sai? (6 câu)</h3>
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:14px">Chọn đáp án để xem giải thích ngay.</p>
+    <div id="tfList"></div>
+  </div>
+  <div class="card mb">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+      <h3>Phần B: Trắc nghiệm (8 câu)</h3>
+      <span><span class="timer" id="qTimer">⏱ 10s</span> <button class="btn ba bsm" onclick="startQTimer()">Thử thách 10 giây/câu</button></span>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:14px">Bật "Thử thách 10 giây" để luyện phản xạ như trên lớp (đồng hồ chạy lại sau mỗi câu).</p>
+    <div id="mcqList"></div>
+    <button class="btn bo" onclick="initQuiz()">↺ Làm lại Phần A &amp; B</button>
+  </div>
+  <div class="cd">
+    <span class="tag tag-amber" style="margin-bottom:8px">Câu hỏi tình huống (Slide 16)</span>
+    <p style="font-weight:600">Hàng xóm hái một buồng chuối xanh và muốn chuối chín nhanh mà <b>không dùng hoá chất</b>. Dựa vào bài học, em sẽ tư vấn cách làm nào và giải thích vì sao?</p>
+    <textarea id="essay" rows="3" style="width:100%;margin-top:10px;border-radius:12px;padding:10px;border:none;font-family:inherit;font-size:.95rem" placeholder="Nhập câu trả lời của em..."></textarea>
+    <button class="btn bl bsm" style="margin-top:8px" onclick="toggle('essayAns')">👁 Xem gợi ý đáp án</button>
+    <div class="ta" id="essayAns">Ủ buồng chuối xanh cùng vài quả táo hoặc chuối chín trong túi giấy/túi kín. Quả chín tự giải phóng một lượng nhỏ khí <b>ethylene</b> – chất kích thích quả mau chín; túi kín giữ khí ethylene lại quanh chuối xanh nên chuối chín nhanh và đều hơn.</div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s4')">← Kéo thả</button><button class="btn bp" onclick="go('s6')">Tiếp: Tổng kết →</button></div>
+</section>
+
+<!-- ============ S6 TỔNG KẾT ============ -->
+<section id="s6" class="sec">
+  <div class="sh"><div><div class="eyebrow">Tổng kết</div><h2 class="st">So sánh Alkane – Alkene &amp; Sơ đồ tư duy</h2></div><span class="tag tag-amber">✎ GHI VÀO VỞ</span></div>
+  <div class="card mb">
+    <h3 style="margin-bottom:6px">Bảng so sánh — nhấn vào ô bị mờ để tự kiểm tra trí nhớ</h3>
+    <div style="overflow-x:auto;margin-top:10px">
+    <table class="cmp">
+      <tr><th>Tiêu chí</th><th>Alkane (Bài 23)</th><th>Alkene (Bài 24)</th></tr>
+      <tr><td>Công thức chung</td><td><span class="hid" onclick="unhide(this)">C<sub>n</sub>H<sub>2n+2</sub> (n ≥ 1)</span></td><td><span class="hid" onclick="unhide(this)">C<sub>n</sub>H<sub>2n</sub> (n ≥ 2)</span></td></tr>
+      <tr><td>Liên kết C–C</td><td><span class="hid" onclick="unhide(this)">Chỉ có liên kết đơn</span></td><td><span class="hid" onclick="unhide(this)">Có một liên kết đôi C=C</span></td></tr>
+      <tr><td>Phản ứng hoá học</td><td><span class="hid" onclick="unhide(this)">Cháy toả nhiều nhiệt; khá bền, không phản ứng với acid, base</span></td><td><span class="hid" onclick="unhide(this)">Cháy, cộng, trùng hợp</span></td></tr>
+      <tr><td>Nước bromine</td><td><span class="hid" onclick="unhide(this)">Không làm mất màu (điều kiện thường)</span></td><td><span class="hid" onclick="unhide(this)">Làm mất màu</span></td></tr>
+    </table>
+    </div>
+    <button class="btn bo bsm" style="margin-top:10px" onclick="document.querySelectorAll('.hid').forEach(e=>e.classList.remove('hid'))">Hiện tất cả</button>
+  </div>
+  <div class="cd mb">
+    <div class="mm">
+      <div>
+        <div class="mmb"><b>Khái niệm:</b> Hydrocarbon mạch hở, một liên kết đôi C=C; C<sub>n</sub>H<sub>2n</sub> (n ≥ 2).</div>
+        <div class="mmb"><b>Tính chất vật lí:</b> Khí, không màu, không mùi, hầu như không tan trong nước.</div>
+      </div>
+      <div class="mmc">ALKENE<br>(ethylene)</div>
+      <div>
+        <div class="mmb"><b>Tính chất hoá học:</b> Cháy · Cộng (làm mất màu nước Br<sub>2</sub>) · Trùng hợp (nhựa PE).</div>
+        <div class="mmb"><b>Ứng dụng:</b> Thúc chín quả, tổng hợp ethylic alcohol, acetic acid, PE, PVC, dung môi.</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;background:#ffdeeb;color:var(--dark);padding:14px 18px;border-radius:14px;font-weight:800;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
+      <span>📌 Em có thể: Nhận biết, lựa chọn sản phẩm làm từ PE và sử dụng đúng cách để bảo vệ môi trường.</span>
+      <span id="finalScore"></span>
+    </div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s5')">← Đúng/Sai &amp; TN</button><button class="btn bp" onclick="go('s1')">🏠 Về đầu bài</button></div>
+</section>
+</main>
+
+<script>
+/* ---------- sound ---------- */
+let soundOn=true; const AC=window.AudioContext||window.webkitAudioContext; const ac=AC?new AC():null;
+function beep(ok=true){if(!soundOn||!ac)return;try{if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=ok?680:200;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.21);}catch(e){}}
+soundBtn.onclick=()=>{soundOn=!soundOn;soundBtn.textContent=soundOn?'🔊':'🔇'};
+fullBtn.onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
+
+/* ---------- score ---------- */
+const scores={warm:0,d1:0,d2:0,d3:0,tf:0,mcq:0};
+const MAX={warm:1,d1:12,d2:6,d3:8,tf:6,mcq:8}; const MAXT=Object.values(MAX).reduce((a,b)=>a+b,0);
+function upd(){const t=Object.values(scores).reduce((a,b)=>a+b,0);scorePill.textContent=`⭐ ${t}/${MAXT} điểm`;pfill.style.width=Math.round(t/MAXT*100)+'%';finalScore.textContent=`Tổng điểm: ${t}/${MAXT} (${Math.round(t/MAXT*100)}%)`;}
+function go(id){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.go===id));scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll('.subtab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.p))});
+function toggle(id){document.getElementById(id).classList.toggle('show')}
+function unhide(el){el.classList.remove('hid');beep(true)}
+function fb(id,cls,msg){const e=document.getElementById(id);e.className='fb show '+cls;e.innerHTML=msg}
+
+/* ---------- hero molecule ---------- */
+function molInfo(m){document.getElementById('molInfo').textContent=m}
+let broken=false;
+function breakBond(){broken=!broken;const l=document.getElementById('weakLine');l.style.opacity=broken?0:1;
+  molInfo(broken?'💥 Liên kết kém bền đã bị phá vỡ! Mỗi C còn 1 "tay" trống để cộng thêm nguyên tử khác (vd: Br). Nhấn lại để khôi phục.':'Nét đứt màu cam = liên kết kém bền trong liên kết đôi.');beep(true)}
+
+/* ---------- warmup ---------- */
+function ripen(){apple.style.display='block';const b=document.getElementById('bag');if(!b.querySelector('.gas')){[20,45,70].forEach((l,i)=>{const g=document.createElement('span');g.className='gas';g.style.left=l+'%';g.style.animationDelay=i*.5+'s';g.innerHTML='C<sub>2</sub>H<sub>4</sub>↑';b.appendChild(g)})}
+  setTimeout(()=>{banana.classList.remove('green-banana');banana.querySelector('small').textContent='Chuối đã chín!'},1600);beep(true)}
+function resetFruit(){apple.style.display='none';banana.classList.add('green-banana');banana.querySelector('small').textContent='Chuối xanh';document.querySelectorAll('#bag .gas').forEach(g=>g.remove())}
+function renderWarmQ(){const opts=['Táo chín hút hết oxygen trong túi','Quả chín tự phát ra khí ethylene giúp quả xanh mau chín','Táo chín toả nhiệt làm chuối nóng lên','Táo chín tiết ra nước làm mềm chuối'];
+  warmQ.innerHTML='<div class="mq">❓ Vì sao chuối xanh mau chín hơn khi để cạnh táo chín trong túi kín?</div><div class="mo">'+opts.map((o,i)=>`<button class="opt" id="w-${i}" onclick="ansWarm(${i})"><b>${'ABCD'[i]}.</b> ${o}</button>`).join('')+'</div><div class="me" id="w-exp">💡 Trái cây chín tự phát ra một lượng nhỏ khí <b>ethylene (C₂H₄)</b> – chất thúc đẩy quá trình chín. Ethylene là một <b>alkene</b>!</div>'}
+function ansWarm(i){if(warmQ.dataset.done)return;warmQ.dataset.done=1;const ok=i===1;document.getElementById('w-'+i).classList.add(ok?'ok':'bad');document.getElementById('w-1').classList.add('ok');warmQ.querySelectorAll('.opt').forEach(b=>b.disabled=true);document.getElementById('w-exp').classList.add('show');scores.warm=ok?1:0;upd();beep(ok)}
+
+/* ---------- theory interactives ---------- */
+function calcN(){const n=+nRange.value;nVal.textContent=n;nOut.innerHTML=`C<sub>${n}</sub>H<sub>${2*n}</sub>`;nM.textContent=`M = ${14*n} g/mol`}
+function tempState(){const t=+tRange.value;let ico,txt,sub;
+  if(t<-169){ico='🧊';txt='Rắn';sub='Dưới −169 °C'}else if(t<-104){ico='💧';txt='Lỏng';sub='Từ −169 °C đến −104 °C'}else{ico='💨';txt='Khí';sub=t>=15&&t<=35?'Điều kiện thường':'Trên −104 °C'}
+  tIco.textContent=ico;tTxt.textContent=`${t} °C → ${txt}`;tSub.textContent=sub}
+
+/* ---------- lab ---------- */
+function burn(){flame.classList.add('on');eqBurn.style.visibility='visible';beep(true)}
+function addBubbles(id){const b=document.getElementById(id);b.innerHTML='';for(let i=0;i<6;i++){const s=document.createElement('span');s.style.left=(8+i*7)+'px';s.style.animationDelay=(i*.2)+'s';b.appendChild(s)}setTimeout(()=>b.innerHTML='',2600)}
+function bromine(){addBubbles('bub');liq.style.background='#e9ecef';liqTxt.textContent='Đang phản ứng…';setTimeout(()=>{liqTxt.innerHTML='✅ Nước Br₂ <b>mất màu</b>!';eqBr.style.visibility='visible';beep(true)},2200)}
+function methane(){addBubbles('bub2');liqTxt2.textContent='Đang dẫn khí…';setTimeout(()=>{liqTxt2.innerHTML='❌ Vẫn giữ màu vàng cam';eqMe.style.visibility='visible';beep(false)},2200)}
+function resetLab(){flame.classList.remove('on');[eqBurn,eqBr,eqMe].forEach(e=>e.style.visibility='hidden');liq.style.transition='none';liq.style.background='#f59f00';setTimeout(()=>liq.style.transition='',50);liqTxt.textContent=liqTxt2.textContent='Nước bromine: vàng cam'}
+let monos=0;
+function addMono(){if(chain.dataset.poly){resetChain()}if(monos===0)chain.innerHTML='';if(monos>=8){fb('chainFb','warn','Đủ rồi! Hãy nhấn "Trùng hợp".');return}monos++;const s=document.createElement('span');s.className='mono';s.innerHTML='CH<sub>2</sub>=CH<sub>2</sub>';if(monos>1)chain.insertAdjacentHTML('beforeend','<b style="color:var(--plum)">+</b>');chain.appendChild(s);beep(true)}
+function polymerize(){if(monos<2){fb('chainFb','warn','Cần ít nhất 2 phân tử ethylene để trùng hợp!');beep(false);return}
+  chain.innerHTML='…';for(let i=0;i<monos;i++){const s=document.createElement('span');s.className='mono link';s.innerHTML='–CH<sub>2</sub>–CH<sub>2</sub>–';chain.appendChild(s)}chain.insertAdjacentHTML('beforeend','…');chain.dataset.poly=1;
+  fb('chainFb','ok',`⚡ ${monos} phân tử ethylene đã phá vỡ liên kết kém bền và nối thành mạch dài: <b>nCH₂=CH₂ → (–CH₂–CH₂–)ₙ</b> — Polyethylene (PE)!`);beep(true)}
+function resetChain(){monos=0;delete chain.dataset.poly;chain.innerHTML='<span style="color:var(--muted)">Chưa có phân tử nào…</span>';chainFb.className='fb'}
+
+/* ---------- generic drag & tap ---------- */
+let active=null;
+function makeChip(prefix,it,txt){const c=document.createElement('div');c.className='chip'+(txt?' txt':'');c.draggable=true;c.id=`${prefix}-c-${it.id}`;c.dataset.g=prefix;c.dataset.ans=it.ans;c.innerHTML=it.label;
+  c.addEventListener('dragstart',e=>{active=c;e.dataTransfer.setData('text/plain',c.id)});
+  c.addEventListener('click',e=>{e.stopPropagation();if(active===c){c.classList.remove('sel');active=null}else{document.querySelectorAll('.chip.sel').forEach(x=>x.classList.remove('sel'));active=c;c.classList.add('sel')}});return c}
+function bindZone(zone,prefix,target,onPlace){
+  const place=chip=>{if(!chip||chip.dataset.g!==prefix)return;const t=target();if(zone.classList.contains('slot')&&t.firstElementChild&&t.firstElementChild!==chip){document.getElementById(prefix+'-pool').appendChild(t.firstElementChild)}t.appendChild(chip);chip.classList.remove('sel','ok','bad');active=null;onPlace&&onPlace()};
+  zone.ondragover=e=>{e.preventDefault();zone.classList.add('over')};zone.ondragleave=()=>zone.classList.remove('over');
+  zone.ondrop=e=>{e.preventDefault();zone.classList.remove('over');place(document.getElementById(e.dataTransfer.getData('text/plain'))||active)};
+  zone.onclick=()=>{if(active)place(active)}}
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+
+/* sort exercises */
+const sortData={
+  d1:{txt:false,items:[
+    {id:1,label:'CH<sub>4</sub>',ans:'alkane'},{id:2,label:'C<sub>2</sub>H<sub>4</sub>',ans:'alkene'},{id:3,label:'C<sub>3</sub>H<sub>8</sub>',ans:'alkane'},
+    {id:4,label:'CH<sub>3</sub>–CH=CH<sub>2</sub>',ans:'alkene'},{id:5,label:'C<sub>2</sub>H<sub>5</sub>OH',ans:'other'},{id:6,label:'C<sub>4</sub>H<sub>10</sub>',ans:'alkane'},
+    {id:7,label:'CH<sub>3</sub>–CH=CH–CH<sub>3</sub>',ans:'alkene'},{id:8,label:'C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub>',ans:'other'},{id:9,label:'C<sub>5</sub>H<sub>10</sub> (mạch hở)',ans:'alkene'},
+    {id:10,label:'C<sub>2</sub>H<sub>6</sub>',ans:'alkane'},{id:11,label:'CH<sub>3</sub>COOH',ans:'other'},{id:12,label:'C<sub>3</sub>H<sub>6</sub> (mạch hở)',ans:'alkene'}],
+    zones:['alkane','alkene','other'],okMsg:'🎉 Chính xác 12/12! Bạn phân biệt alkane – alkene rất tốt.',badMsg:'Thẻ đỏ bị xếp sai. Kiểm tra lại: H = 2C → alkene; H = 2C+2 → alkane; có O, Br… → không phải hydrocarbon.'},
+  d3:{txt:true,items:[
+    {id:1,label:'Công thức chung C<sub>n</sub>H<sub>2n+2</sub> (n ≥ 1)',ans:'alkane'},{id:2,label:'Công thức chung C<sub>n</sub>H<sub>2n</sub> (n ≥ 2)',ans:'alkene'},
+    {id:3,label:'Chỉ có liên kết đơn',ans:'alkane'},{id:4,label:'Có một liên kết đôi C=C',ans:'alkene'},
+    {id:5,label:'Không làm mất màu nước bromine',ans:'alkane'},{id:6,label:'Làm mất màu nước bromine',ans:'alkene'},
+    {id:7,label:'Khá bền, không phản ứng với acid, base',ans:'alkane'},{id:8,label:'Tham gia phản ứng cộng, trùng hợp',ans:'alkene'}],
+    zones:['alkane','alkene'],okMsg:'🏆 8/8 chính xác! Bạn đã nắm vững điểm khác nhau giữa alkane và alkene.',badMsg:'Thẻ đỏ đang nằm nhầm cột. Nhớ: liên kết đôi C=C là "trung tâm phản ứng" của alkene!'}
+};
+function initSort(p){const d=sortData[p];const pool=document.getElementById(p+'-pool');pool.innerHTML='';
+  d.zones.forEach(z=>document.querySelector(`#${p}-${z} .zi`).innerHTML='');
+  shuffle(d.items).forEach(it=>pool.appendChild(makeChip(p,it,d.txt)));
+  const cnt=()=>{const el=document.getElementById(p+'c');if(el){const n=pool.children.length;el.textContent=n?`Còn ${n} chất chưa xếp`:'Đã xếp hết!'}};
+  bindZone(pool,p,()=>pool,cnt);d.zones.forEach(z=>{const zone=document.getElementById(`${p}-${z}`);bindZone(zone,p,()=>zone.querySelector('.zi'),cnt)});
+  cnt();scores[p]=0;upd();document.getElementById(p+'-fb').className='fb'}
+function checkSort(p){const d=sortData[p];let ok=0,placed=0;
+  d.zones.forEach(z=>[...document.querySelector(`#${p}-${z} .zi`).children].forEach(c=>{placed++;const r=c.dataset.ans===z;c.classList.remove('ok','bad');c.classList.add(r?'ok':'bad');if(r)ok++}));
+  scores[p]=ok;upd();const n=d.items.length;
+  if(placed<n)fb(p+'-fb','warn',`Bạn mới xếp ${placed}/${n} thẻ (đúng ${ok}). Hãy xếp hết nhé!`);
+  else if(ok===n)fb(p+'-fb','ok',d.okMsg);else fb(p+'-fb','err',`Đúng ${ok}/${n}. `+d.badMsg);beep(ok===n)}
+
+/* equation slots */
+const eqData=[
+  {lbl:'Phản ứng cháy của ethylene',parts:['C<sub>2</sub>H<sub>4</sub> + ',{a:'3O2'},' <span class="arrow">→<sup>t°</sup></span> ',{a:'2CO2'},' + 2H<sub>2</sub>O']},
+  {lbl:'Phản ứng cộng bromine',parts:['C<sub>2</sub>H<sub>4</sub> + ',{a:'Br2'},' → ',{a:'C2H4Br2'}]},
+  {lbl:'Phản ứng trùng hợp',parts:['nCH<sub>2</sub>=CH<sub>2</sub> <span class="arrow">→<sup>t°, p, xt</sup></span> ',{a:'PE'}]},
+  {lbl:'Propylene cộng bromine',parts:['CH<sub>3</sub>–CH=CH<sub>2</sub> + Br<sub>2</sub> → ',{a:'C3Br'}]}
+];
+const eqChips=[{id:'3O2',label:'3O<sub>2</sub>'},{id:'2CO2',label:'2CO<sub>2</sub>'},{id:'Br2',label:'Br<sub>2</sub>'},{id:'C2H4Br2',label:'C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub>'},{id:'PE',label:'(–CH<sub>2</sub>–CH<sub>2</sub>–)<sub>n</sub>'},{id:'C3Br',label:'CH<sub>3</sub>–CHBr–CH<sub>2</sub>Br'},
+  {id:'x1',label:'O<sub>2</sub>'},{id:'x2',label:'CO'},{id:'x3',label:'C<sub>2</sub>H<sub>6</sub>'},{id:'x4',label:'CH<sub>2</sub>Br–CHBr–CH<sub>2</sub>Br'}];
+function initSlots(){const pool=document.getElementById('d2-pool');pool.innerHTML='';const wrap=document.getElementById('eqSlots');wrap.innerHTML='';
+  shuffle(eqChips).forEach(c=>pool.appendChild(makeChip('d2',{id:c.id,label:c.label,ans:c.id})));
+  bindZone(pool,'d2',()=>pool);
+  eqData.forEach((e,i)=>{const row=document.createElement('div');row.className='eqrow';row.innerHTML=`<span class="lbl">${i+1}. ${e.lbl}</span>`;
+    e.parts.forEach(p=>{if(typeof p==='string')row.insertAdjacentHTML('beforeend',`<span>${p}</span>`);else{const s=document.createElement('span');s.className='slot';s.dataset.a=p.a;row.appendChild(s);bindZone(s,'d2',()=>s)}});wrap.appendChild(row)});
+  scores.d2=0;upd();document.getElementById('d2-fb').className='fb'}
+function checkSlots(){let ok=0,filled=0;const slots=document.querySelectorAll('#eqSlots .slot');
+  slots.forEach(s=>{const c=s.firstElementChild;if(!c)return;filled++;const r=c.dataset.ans===s.dataset.a;c.classList.remove('ok','bad');c.classList.add(r?'ok':'bad');if(r)ok++});
+  scores.d2=ok;upd();if(filled<slots.length)fb('d2-fb','warn',`Còn ${slots.length-filled} ô trống (đúng ${ok}).`);
+  else if(ok===slots.length)fb('d2-fb','ok','🎉 Hoàn hảo 6/6! Bạn viết đúng cả 3 loại phản ứng của alkene.');
+  else fb('d2-fb','err',`Đúng ${ok}/${slots.length}. Chú ý hệ số cân bằng và sản phẩm cộng Br vào đúng 2 C của nối đôi!`);beep(ok===slots.length)}
+
+/* ---------- quiz ---------- */
+const tfData=[
+  {q:'Alkene là hydrocarbon mạch hở, trong phân tử có một liên kết đôi C=C.',a:true,e:'Đúng – đây chính là khái niệm alkene trong SGK.'},
+  {q:'Công thức chung của alkene là C<sub>n</sub>H<sub>2n</sub> với n ≥ 1.',a:false,e:'Sai – điều kiện là n ≥ 2, vì cần ít nhất 2 nguyên tử C để tạo liên kết đôi C=C.'},
+  {q:'Ethylene là chất khí màu vàng, tan tốt trong nước.',a:false,e:'Sai – ethylene là khí không màu, hầu như không mùi, hầu như không tan trong nước.'},
+  {q:'Trong liên kết đôi C=C của ethylene có một liên kết kém bền, dễ bị phá vỡ trong phản ứng hoá học.',a:true,e:'Đúng – đây là nguyên nhân alkene có phản ứng cộng và trùng hợp.'},
+  {q:'Có thể dùng nước bromine để phân biệt khí methane và khí ethylene.',a:true,e:'Đúng – ethylene làm mất màu nước bromine, methane thì không (ở điều kiện thường).'},
+  {q:'Nhựa PE dễ phân huỷ sinh học nên có thể thải thoải mái ra môi trường.',a:false,e:'Sai – PE rất khó phân huỷ sinh học, có thể tồn tại hàng trăm năm. Cần giảm, tái sử dụng, tái chế.'}
+];
+const mcqData=[
+  {q:'Câu 1. Dùng chất nào sau đây để phân biệt nhanh hai bình khí mất nhãn: methane (CH₄) và ethylene (C₂H₄)?',o:['Dung dịch NaOH','Nước bromine (Br₂)','Dung dịch HCl','Dung dịch NaCl'],a:1,e:'Ethylene làm mất màu vàng cam của nước bromine, methane thì không.'},
+  {q:'Câu 2. Chất nào sau đây là alkene?',o:['C₂H₆','C₃H₆ (mạch hở)','CH₄','C₄H₁₀'],a:1,e:'C₃H₆ có dạng CₙH₂ₙ (n = 3) → propylene CH₃–CH=CH₂.'},
+  {q:'Câu 3. Công thức phân tử của alkene có 4 nguyên tử carbon là:',o:['C₄H₁₀','C₄H₆','C₄H₈','C₄H₄'],a:2,e:'CₙH₂ₙ với n = 4 → C₄H₈.'},
+  {q:'Câu 4. Sản phẩm của phản ứng giữa ethylene và bromine là:',o:['CH₃–CH₂Br','CH₂Br–CH₂Br (1,2-dibromoethane)','CH₂=CHBr','CHBr₂–CH₃'],a:1,e:'Br₂ cộng vào 2 nguyên tử C của nối đôi: CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br.'},
+  {q:'Câu 5. Đốt cháy hoàn toàn ethylene thu được sản phẩm là:',o:['CO và H₂O','CO₂ và H₂','CO₂ và H₂O','C và H₂O'],a:2,e:'C₂H₄ + 3O₂ → 2CO₂ + 2H₂O, phản ứng toả nhiều nhiệt.'},
+  {q:'Câu 6. Trùng hợp ethylene thu được polymer nào?',o:['Poly(vinyl chloride) – PVC','Polypropylene – PP','Polyethylene – PE','Cao su buna'],a:2,e:'nCH₂=CH₂ → (–CH₂–CH₂–)ₙ: polyethylene (PE).'},
+  {q:'Câu 7. Phương pháp thu khí ethylene phù hợp dựa vào tính chất vật lí là:',o:['Đẩy nước, vì ethylene hầu như không tan trong nước','Đẩy không khí, ngửa bình','Hoà tan vào nước rồi chưng cất','Dẫn qua dung dịch bromine'],a:0,e:'Ethylene hầu như không tan trong nước nên thu bằng phương pháp đẩy nước.'},
+  {q:'Câu 8. Ứng dụng nào sau đây KHÔNG phải của ethylene?',o:['Kích thích quả mau chín','Tổng hợp ethylic alcohol','Sản xuất nhựa PE','Làm khí bơm bóng bay bay cao'],a:3,e:'Ethylene dùng thúc chín quả, tổng hợp ethylic alcohol, acetic acid, PE, PVC, dung môi… không dùng bơm bóng bay.'}
+];
+const tfDone=new Map(),mcqDone=new Map();let qInt=null,qSec=10,qOn=false;
+function initQuiz(){tfDone.clear();mcqDone.clear();scores.tf=scores.mcq=0;upd();stopQTimer();
+  tfList.innerHTML=tfData.map((t,i)=>`<div class="tf" id="tf-${i}"><div class="tft"><b>${i+1}.</b> ${t.q}</div><div style="display:flex;gap:8px"><button class="tfb" onclick="ansTF(${i},true,this)">Đúng</button><button class="tfb" onclick="ansTF(${i},false,this)">Sai</button></div><div class="tfe">💡 ${t.e}</div></div>`).join('');
+  mcqList.innerHTML=mcqData.map((m,i)=>`<div class="mcq" id="mc-${i}"><div class="mq">${m.q}</div><div class="mo">${m.o.map((o,j)=>`<button class="opt" id="m-${i}-${j}" onclick="ansM(${i},${j})"><b>${'ABCD'[j]}.</b> ${o}</button>`).join('')}</div><div class="me" id="me-${i}">💡 ${m.e}</div></div>`).join('');qtag()}
+function ansTF(i,v,btn){if(tfDone.has(i))return;const r=v===tfData[i].a;tfDone.set(i,r);const row=document.getElementById('tf-'+i);row.classList.add('ans',r?'correct':'wrong');btn.classList.add(v?'ct':'cf');if(r)scores.tf++;upd();qtag();beep(r)}
+function ansM(i,j){if(mcqDone.has(i))return;const r=j===mcqData[i].a;mcqDone.set(i,r);document.getElementById(`m-${i}-${j}`).classList.add(r?'ok':'bad');document.getElementById(`m-${i}-${mcqData[i].a}`).classList.add('ok');
+  document.querySelectorAll(`#mc-${i} .opt`).forEach(b=>b.disabled=true);document.getElementById('me-'+i).classList.add('show');if(r)scores.mcq++;upd();qtag();beep(r);if(qOn)nextQ()}
+function qtag(){qTag.textContent=`Đã làm ${tfDone.size+mcqDone.size}/${tfData.length+mcqData.length} câu`}
+function nextIdx(){for(let i=0;i<mcqData.length;i++)if(!mcqDone.has(i))return i;return -1}
+function startQTimer(){qOn=true;nextQ()}
+function nextQ(){clearInterval(qInt);const i=nextIdx();if(i<0){stopQTimer();qTimer.textContent='🏁 Xong!';return}
+  document.getElementById('mc-'+i).scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('mc-'+i).style.borderColor='var(--amber)';
+  qSec=10;qTimer.textContent=`⏱ ${qSec}s`;qTimer.classList.remove('urg');
+  qInt=setInterval(()=>{qSec--;qTimer.textContent=`⏱ ${qSec}s`;if(qSec<=3)qTimer.classList.add('urg');if(qSec<=0){clearInterval(qInt);
+    mcqDone.set(i,false);document.getElementById(`m-${i}-${mcqData[i].a}`).classList.add('ok');document.querySelectorAll(`#mc-${i} .opt`).forEach(b=>b.disabled=true);document.getElementById('me-'+i).classList.add('show');qtag();beep(false);setTimeout(nextQ,1200)}},1000)}
+function stopQTimer(){qOn=false;clearInterval(qInt);qTimer.textContent='⏱ 10s';qTimer.classList.remove('urg')}
+
+/* ---------- reset & init ---------- */
+resetBtn.onclick=()=>{if(!confirm('Làm lại toàn bộ bài tập và đưa điểm về 0?'))return;delete warmQ.dataset.done;renderWarmQ();scores.warm=0;resetFruit();resetLab();resetChain();initSort('d1');initSort('d3');initSlots();initQuiz();document.querySelectorAll('.cmp span').forEach(s=>s.classList.add('hid'));upd()};
+renderWarmQ();calcN();tempState();initSort('d1');initSort('d3');initSlots();initQuiz();upd();
+</script>
+</body>
+</html>
