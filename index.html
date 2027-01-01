@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài giảng tương tác Hoá học – KHTN 9 (Kết nối tri thức)</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --dark: #0f2926;
+      --card: #ffffff;
+      --text: #162a27;
+      --muted: #526a66;
+      --border: #d5e2df;
+      --shadow: 0 10px 26px rgba(15, 41, 38, 0.08);
+      --r: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Be Vietnam Pro", "Segoe UI", system-ui, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, #0f2926 0%, #164e63 55%, #1e1b4b 100%);
+      color: #fff;
+      padding: 36px 20px 42px;
+      text-align: center;
+      border-bottom: 5px solid #f59e0b;
+    }
+    .kicker {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      color: #fde68a;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    header p {
+      color: #d8ece8;
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+    .chapter {
+      margin-bottom: 32px;
+    }
+    .chapter-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed var(--border);
+    }
+    .ch-badge {
+      background: var(--dark);
+      color: #fde68a;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .chapter-head h2 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--dark);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .lesson-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .lesson-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: var(--accent, #0e7c7b);
+    }
+    .lesson-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent, #0e7c7b);
+      box-shadow: 0 16px 32px rgba(15, 41, 38, 0.13);
+    }
+    .l-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .l-num {
+      background: var(--accent, #0e7c7b);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+    .l-ico { font-size: 1.8rem; }
+    .lesson-card h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+    .lesson-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tags span {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent, #0e7c7b);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 9px 14px;
+      border-radius: 10px;
+      margin-top: auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 18px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="kicker">Khoa học tự nhiên 9 • Kết nối tri thức với cuộc sống</div>
+    <h1>Kho Bài Giảng Tương Tác Hoá Học 9</h1>
+    <p>Lý thuyết cô đọng cần nhớ • Thí nghiệm ảo mô phỏng • Bài tập kéo thả, Đúng/Sai và Trắc nghiệm chấm điểm tức thì.</p>
+  </header>
+
+  <main>
+    <section class="chapter">
+      <div class="chapter-head">
+        <span class="ch-badge">Chương VII</span>
+        <h2>Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu</h2>
+      </div>
+      <div class="grid">
+        <a class="lesson-card" href="bai22_hop_chat_huu_co.html" style="--accent:#0e7c7b">
+          <div>
+            <div class="l-top"><span class="l-num">Bài 22</span><span class="l-ico">🧬</span></div>
+            <h3>Giới thiệu về hợp chất hữu cơ</h3>
+            <p>Khái niệm HCHC &amp; ngoại lệ vô cơ, CTPT – CTCT, quy tắc 4 cánh tay, phân loại hydrocarbon và dẫn xuất.</p>
+            <div class="tags"><span>Mô hình C₂H₅OH</span><span>Kéo thả 20 chất</span><span>Phiếu chốt 3 phút</span></div>
+          </div>
+          <div class="open-btn">Mở bài giảng →</div>
+        </a>
+
+        <a class="lesson-card" href="bai23_alkane.html" style="--accent:#c2410c">
+          <div>
+            <div class="l-top"><span class="l-num">Bài 23</span><span class="l-ico">🔥</span></div>
+            <h3>Alkane</h3>
+            <p>Hydrocarbon mạch hở chỉ có liên kết đơn CₙH₂ₙ₊₂, danh pháp C₁–C₄, thí nghiệm đốt butane &amp; ứng dụng nhiên liệu.</p>
+            <div class="tags"><span>Thí nghiệm ảo</span><span>Máy tạo CTPT</span><span>Tính nhiệt lượng gas</span></div>
+          </div>
+          <div class="open-btn">Mở bài giảng →</div>
+        </a>
+
+        <a class="lesson-card" href="bai24_alkene.html" style="--accent:#d6336c">
+          <div>
+            <div class="l-top"><span class="l-num">Bài 24</span><span class="l-ico">🍌</span></div>
+            <h3>Alkene</h3>
+            <p>Liên kết đôi C=C, ethylene C₂H₄, phản ứng cháy, cộng nước bromine, trùng hợp nhựa PE và ứng dụng thúc chín quả.</p>
+            <div class="tags"><span>Bẻ gãy liên kết đôi</span><span>Thí nghiệm nước Br₂</span><span>Trùng hợp PE</span></div>
+          </div>
+          <div class="open-btn">Mở bài giảng →</div>
+        </a>
+
+        <a class="lesson-card" href="bai25_nguon_nhien_lieu.html" style="--accent:#e8590c">
+          <div>
+            <div class="l-top"><span class="l-num">Bài 25</span><span class="l-ico">🛢️</span></div>
+            <h3>Nguồn nhiên liệu</h3>
+            <p>Cấu tạo mỏ dầu 3 lớp, chưng cất phân đoạn dầu mỏ (Bảng 25.1), phân loại nhiên liệu, an toàn cháy nổ &amp; tiết kiệm.</p>
+            <div class="tags"><span>Tháp chưng cất</span><span>Tình huống rò gas</span><span>Kéo thả 4 bài</span></div>
+          </div>
+          <div class="open-btn">Mở bài giảng →</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head">
+        <span class="ch-badge">Chương VIII</span>
+        <h2>Ethylic alcohol và Acetic acid</h2>
+      </div>
+      <div class="grid">
+        <a class="lesson-card" href="bai26_ethylic_alcohol.html" style="--accent:#5b21b6">
+          <div>
+            <div class="l-top"><span class="l-num">Bài 26</span><span class="l-ico">🧪</span></div>
+            <h3>Ethylic alcohol</h3>
+            <p>Nhóm –OH đặc trưng, độ cồn, phản ứng cháy và phản ứng với Na, điều chế từ tinh bột / ethylene, ứng dụng &amp; tác hại rượu bia.</p>
+            <div class="tags"><span>Thanh kéo độ cồn</span><span>Thí nghiệm với Na</span><span>Kéo thả 4 bài</span></div>
+          </div>
+          <div class="open-btn">Mở bài giảng →</div>
+        </a>
+
+        <a class="lesson-card" href="bai27_acetic_acid.html" style="--accent:#15803d">
+          <div>
+            <div class="l-top"><span class="l-num">Bài 27</span><span class="l-ico">🍶</span></div>
+            <h3>Acetic acid</h3>
+            <p>Nhóm –COOH, giấm ăn 2–5%, 5 tính chất của acid, phản ứng ester hoá tạo ethyl acetate, lên men giấm &amp; ứng dụng.</p>
+            <div class="tags"><span>5 ống nghiệm ảo</span><span>Ester hoá 4 bước</span><span>Kéo thả 4 bài</span></div>
+          </div>
+          <div class="open-btn">Mở bài giảng →</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Kho bài giảng tương tác KHTN 9 • Dùng trực tiếp trên trình duyệt hoặc nhúng vào hệ thống LMS.
+  </footer>
+</body>
+</html>
