@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bài 29: Carbohydrate. Glucose và Saccharose — KHTN 9</title>
+<style>
+  :root{
+    --dark:#3b0764; --page:#faf5ff; --card:#fff; --text:#27113b; --muted:#66547a;
+    --pri:#9333ea; --pri-d:#7e22ce; --pink:#db2777; --amber:#f59e0b; --amber-bg:#fffbeb; --amber-b:#fcd34d;
+    --green:#15803d; --red:#dc2626; --red-bg:#fef2f2; --border:#e5d5f7; --shadow:0 10px 28px rgba(59,7,100,.08); --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,Arial,sans-serif;background:var(--page);color:var(--text);line-height:1.55}
+  sub{font-size:.72em;vertical-align:-.22em} sup{font-size:.72em;vertical-align:.35em}
+  button{font-family:inherit}
+  .topbar{position:sticky;top:0;z-index:100;background:rgba(59,7,100,.97);color:#fff;border-bottom:3px solid var(--amber);box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .tb{max-width:1220px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+  .brand{display:flex;gap:10px;align-items:center;font-weight:800}
+  .badge{background:var(--amber);color:#27113b;padding:4px 10px;border-radius:999px;font-size:.74rem;font-weight:900;text-transform:uppercase}
+  .nav{display:flex;flex-wrap:wrap;gap:6px}
+  .nav-btn{background:rgba(255,255,255,.09);color:#f3e8ff;border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:600;cursor:pointer}
+  .nav-btn:hover{background:rgba(255,255,255,.2)}
+  .nav-btn.active{background:#f3e8ff;color:var(--dark);font-weight:800}
+  .acts{display:flex;gap:8px;align-items:center}
+  .score{background:rgba(245,158,11,.22);border:1px solid rgba(253,224,71,.55);color:#fef08a;padding:5px 12px;border-radius:999px;font-weight:800;font-size:.85rem;white-space:nowrap}
+  .ib{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);width:34px;height:34px;border-radius:10px;cursor:pointer}
+  .ptrack{height:4px;background:rgba(255,255,255,.14)}
+  .pfill{height:100%;width:0;background:linear-gradient(90deg,var(--amber),#ec4899);transition:width .35s}
+  .container{max-width:1180px;margin:0 auto;padding:24px 18px 64px}
+  .sec{display:none;animation:fu .28s}.sec.active{display:block}
+  @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .eyebrow{color:var(--pri);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+  h2.st{font-size:clamp(1.45rem,2.6vw,2.05rem);font-weight:900;color:var(--dark);line-height:1.2}
+  h3{color:var(--dark)}
+  .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:800}
+  .tag-a{background:var(--amber);color:#27113b}.tag-p{background:var(--pri);color:#fff}.tag-d{background:var(--dark);color:#f3e8ff}
+  .card{background:var(--card);border:2px solid var(--border);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+  .cd{background:var(--dark);color:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+  .cd h3{color:#f3e8ff}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .split{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+  .mb{margin-bottom:20px}
+  .btn{border:none;border-radius:12px;padding:10px 18px;font-size:.94rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+  .btn:active{transform:scale(.97)}
+  .bp{background:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(147,51,234,.28)}.bp:hover{background:var(--pri-d)}
+  .ba{background:var(--amber);color:#27113b}.ba:hover{background:#d97706;color:#fff}
+  .bo{background:#fff;color:var(--dark);border:2px solid var(--border)}.bo:hover{border-color:var(--pri)}
+  .bsm{padding:6px 12px;font-size:.82rem}
+  .hero{background:linear-gradient(135deg,#3b0764,#831843);color:#fff;border-radius:24px;padding:32px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(59,7,100,.28)}
+  .hero::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,#f59e0b 0 33%,#ec4899 33% 66%,#a855f7 66%)}
+  .hero h1{font-size:clamp(1.85rem,3.6vw,2.75rem);font-weight:900;line-height:1.12;margin:8px 0 12px}
+  .hero .lead{color:#f3e8ff;margin-bottom:18px}
+  .kick{display:inline-block;background:var(--amber);color:#27113b;padding:4px 14px;border-radius:999px;font-weight:900;font-size:.8rem}
+  .fcard{border:2px solid var(--border);border-radius:16px;padding:16px;background:#fff;cursor:pointer;transition:.16s;user-select:none}
+  .fcard:hover{border-color:var(--pri);transform:translateY(-2px)}
+  .fcard.open{background:#faf5ff;border-color:var(--pri)}
+  .fcard .e{font-size:2rem}
+  .fcard .d{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:.88rem;color:var(--muted)}
+  .fcard.open .d{display:block}
+  .bi{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--border)}
+  .bi:last-child{border-bottom:none}
+  .nc{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .nc.p{background:var(--pink)}.nc.a{background:var(--amber);color:#27113b}
+  .eq{font-family:"Cambria Math","Segoe UI",serif;font-weight:800;font-size:1.05rem;background:#faf5ff;border:2px solid #e9d5ff;border-radius:12px;padding:10px 14px;text-align:center;margin:10px 0;color:var(--dark)}
+  .cd .eq{background:rgba(255,255,255,.09);border-color:rgba(243,232,255,.35);color:#fff}
+  .didyou{background:var(--amber-bg);border-left:5px solid var(--amber);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+  .subtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .subtab{background:#fff;color:var(--dark);border:2px solid var(--border);padding:9px 16px;border-radius:12px;font-weight:800;font-size:.9rem;cursor:pointer}
+  .subtab.active{background:var(--pri);color:#fff;border-color:var(--pri);box-shadow:0 6px 14px rgba(147,51,234,.25)}
+  .pane{display:none;animation:fu .22s}.pane.active{display:block}
+  table.cmp{width:100%;border-collapse:separate;border-spacing:0;border:2px solid var(--border);border-radius:14px;overflow:hidden}
+  .cmp th{background:var(--dark);color:#fff;padding:11px;text-align:left}
+  .cmp th:nth-child(3){background:var(--pink)}
+  .cmp td{padding:11px;border-top:1px solid var(--border);background:#fff}
+  .cmp td:first-child{font-weight:800;background:#faf5ff}
+  /* silver mirror lab */
+  .lab2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .tube-wrap{text-align:center}
+  .tube{width:62px;height:155px;margin:10px auto;border:4px solid #94a3b8;border-top:none;border-radius:0 0 31px 31px;position:relative;overflow:hidden;background:#f8fafc;transition:box-shadow 1.2s,border-color 1.2s}
+  .tube.mirror{border-color:#cbd5e1;box-shadow:inset 0 0 22px #94a3b8,0 0 18px rgba(148,163,184,.65);background:linear-gradient(120deg,#e2e8f0,#fff,#94a3b8,#f8fafc)}
+  .liq{position:absolute;bottom:0;left:0;right:0;height:55%;background:#e0f2fe;transition:opacity 1.2s}
+  .tube.mirror .liq{opacity:.35}
+  .step-card{border:2px solid var(--border);border-radius:14px;padding:11px 14px;margin-bottom:9px;background:#fff}
+  .step-card.done{border-color:var(--green);background:#f0fdf4}
+  /* drag */
+  .pool{background:#fdfaff;border:2px dashed var(--pri);border-radius:16px;padding:14px;min-height:78px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-bottom:16px}
+  .zones{display:grid;gap:14px;margin-bottom:16px}
+  .z2{grid-template-columns:1fr 1fr}.z3{grid-template-columns:repeat(3,1fr)}
+  .zone{border-radius:16px;padding:12px;min-height:145px;border:2.5px dashed #d8b4fe;background:#fff;transition:.15s}
+  .zone.over{transform:scale(1.015);box-shadow:0 0 0 4px rgba(147,51,234,.2);background:#faf5ff}
+  .zone h4{font-size:.94rem;font-weight:900;text-align:center;padding:8px;border-radius:10px;margin-bottom:10px;color:#fff}
+  .zi{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:68px}
+  .chip{background:var(--dark);color:#fff;padding:9px 14px;border-radius:12px;font-weight:800;font-size:.91rem;cursor:grab;user-select:none;box-shadow:0 4px 10px rgba(59,7,100,.18);border:2px solid transparent;transition:.14s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip.sel{border-color:#fde047;box-shadow:0 0 0 3px rgba(253,224,71,.5)}
+  .chip.ok{background:var(--green)}.chip.bad{background:var(--red)}
+  .chip.txt{font-weight:600;font-size:.86rem;max-width:290px;text-align:center}
+  .eqrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border:2px solid var(--border);border-radius:14px;margin-bottom:10px;background:#fff;font-weight:800;font-size:1.02rem}
+  .eqrow .lbl{flex-basis:100%;font-size:.8rem;color:var(--pri);text-transform:uppercase}
+  .slot{min-width:110px;min-height:42px;border:2.5px dashed var(--pri);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:#faf5ff;padding:2px}
+  .slot.over{background:#f3e8ff}
+  .fb{padding:12px 16px;border-radius:12px;font-weight:700;margin-top:12px;display:none}
+  .fb.show{display:block;animation:fu .2s}
+  .fb.ok{background:#dcfce7;color:#166534;border:1.5px solid #4ade80}
+  .fb.warn{background:var(--amber-bg);color:#92400e;border:1.5px solid var(--amber-b)}
+  .fb.err{background:var(--red-bg);color:#991b1b;border:1.5px solid #fca5a5}
+  .tf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:2px solid var(--border);border-radius:14px;background:#fff;margin-bottom:10px}
+  .tf.correct{border-color:var(--green);background:#f0fdf4}.tf.wrong{border-color:var(--red);background:var(--red-bg)}
+  .tft{flex:1 1 320px;font-weight:600}
+  .tfe{width:100%;font-size:.88rem;color:var(--muted);padding-top:8px;border-top:1px dashed var(--border);display:none}
+  .tf.ans .tfe{display:block}
+  .tfb{padding:7px 16px;border-radius:10px;border:2px solid var(--border);background:#fdfaff;font-weight:800;cursor:pointer}
+  .tfb.ct{background:var(--green);color:#fff;border-color:var(--green)}.tfb.cf{background:var(--red);color:#fff;border-color:var(--red)}
+  .mcq{border:2px solid var(--border);border-radius:16px;padding:18px;background:#fff;margin-bottom:14px}
+  .mq{font-weight:800;margin-bottom:12px}
+  .mo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--border);background:#fdfaff;font-weight:600;cursor:pointer;font-size:.94rem}
+  .opt:hover:not(:disabled){border-color:var(--pri)}
+  .opt.ok{background:#dcfce7;border-color:var(--green);color:#166534;font-weight:800}.opt.bad{background:var(--red-bg);border-color:var(--red);color:#991b1b}
+  .me{margin-top:10px;padding:10px 12px;border-radius:10px;background:#faf5ff;border-left:4px solid var(--pri);font-size:.89rem;display:none}
+  .me.show{display:block}
+  .timer{display:inline-flex;gap:6px;align-items:center;background:var(--dark);color:#fde047;border-radius:10px;padding:6px 12px;font-weight:800}
+  .timer.urg{background:var(--red);color:#fff}
+  .mm{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+  .mmc{background:var(--pri);color:#fff;border-radius:18px;padding:22px 24px;text-align:center;font-weight:900;font-size:1.15rem;box-shadow:0 0 0 6px #f3e8ff;margin:auto}
+  .mmb{background:#fff;color:var(--text);border-radius:14px;padding:12px 14px;margin-bottom:12px;border-left:6px solid var(--pri)}
+  .mmb.p{border-left-color:var(--pink)}.mmb.a{border-left-color:var(--amber)}
+  .ti{background:rgba(255,255,255,.08);border:1px solid rgba(243,232,255,.25);border-radius:14px;padding:14px;margin-bottom:12px}
+  .ta{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(243,232,255,.16);color:#f3e8ff;font-weight:600;display:none}
+  .ta.show{display:block;animation:fu .2s}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px;padding-top:16px;border-top:2px dashed var(--border)}
+  @media(max-width:900px){.hero,.split,.g2,.g3,.mm,.lab2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.mo,.z3{grid-template-columns:1fr}}
+  @media(max-width:640px){.z2,.g4{grid-template-columns:1fr}.container{padding:16px 12px 48px}.nav-btn{font-size:.76rem;padding:5px 9px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb">
+    <div class="brand"><span class="badge">KHTN 9</span><span>Bài 29: Glucose &amp; Saccharose</span></div>
+    <nav class="nav">
+      <button class="nav-btn active" data-go="s1">1. Khởi động</button>
+      <button class="nav-btn" data-go="s2">2. Lý thuyết</button>
+      <button class="nav-btn" data-go="s3">3. Thí nghiệm ảo</button>
+      <button class="nav-btn" data-go="s4">4. Kéo thả</button>
+      <button class="nav-btn" data-go="s5">5. Đúng/Sai &amp; TN</button>
+      <button class="nav-btn" data-go="s6">6. Tổng kết</button>
+    </nav>
+    <div class="acts">
+      <span class="score" id="scorePill">⭐ 0 điểm</span>
+      <button class="ib" id="soundBtn" title="Âm thanh">🔊</button>
+      <button class="ib" id="fullBtn" title="Toàn màn hình">⛶</button>
+      <button class="ib" id="resetBtn" title="Làm lại toàn bộ">↺</button>
+    </div>
+  </div>
+  <div class="ptrack"><div class="pfill" id="pfill"></div></div>
+</header>
+
+<main class="container">
+<!-- S1 -->
+<section id="s1" class="sec active">
+  <div class="hero">
+    <div>
+      <span class="kick">CHƯƠNG IX · CARBOHYDRATE · BÀI 29</span>
+      <h1>CARBOHYDRATE.<br>GLUCOSE VÀ SACCHAROSE</h1>
+      <p class="lead">Khoa học tự nhiên 9 – Kết nối tri thức với cuộc sống. Từ vị ngọt của nho chín và cây mía đến phản ứng tráng gương, lên men rượu và nguồn năng lượng cho tế bào.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <button class="btn ba" onclick="document.getElementById('warm').scrollIntoView({behavior:'smooth'})">🍇 Khởi động</button>
+        <button class="btn bp" style="border:2px solid #f3e8ff" onclick="go('s2')">📘 Lý thuyết cô đọng</button>
+      </div>
+    </div>
+    <div class="card" style="color:var(--text);text-align:center">
+      <div style="font-weight:900;color:var(--pri-d);margin-bottom:8px">Công thức chung Carbohydrate: C<sub>n</sub>(H<sub>2</sub>O)<sub>m</sub></div>
+      <div class="g2" style="gap:10px">
+        <div style="background:#faf5ff;border:2px solid #d8b4fe;border-radius:14px;padding:12px">
+          <div style="font-size:2rem">🍇</div><b>Glucose</b>
+          <div style="font-weight:900;color:var(--pri)">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></div>
+          <div style="font-size:.8rem;color:var(--muted)">C<sub>6</sub>(H<sub>2</sub>O)<sub>6</sub></div>
+        </div>
+        <div style="background:#fdf2f8;border:2px solid #fbcfe8;border-radius:14px;padding:12px">
+          <div style="font-size:2rem">🎋</div><b>Saccharose</b>
+          <div style="font-weight:900;color:var(--pink)">C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></div>
+          <div style="font-size:.8rem;color:var(--muted)">C<sub>12</sub>(H<sub>2</sub>O)<sub>11</sub></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="warm">
+    <div class="sh" style="margin-bottom:12px"><div><div class="eyebrow">Khởi động • Hình 29.1 SGK</div><h2 class="st">4 carbohydrate phổ biến trong tự nhiên</h2></div><span class="tag tag-a">Nhấn từng thẻ để mở</span></div>
+    <div class="g4">
+      <div class="fcard" onclick="this.classList.toggle('open')"><div class="e">🍇</div><b>Glucose</b><div class="d">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> – có nhiều trong quả nho chín và trong máu người.</div></div>
+      <div class="fcard" onclick="this.classList.toggle('open')"><div class="e">🎋</div><b>Saccharose</b><div class="d">C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> – có nhiều trong cây mía, củ cải đường, thốt nốt.</div></div>
+      <div class="fcard" onclick="this.classList.toggle('open')"><div class="e">🍚</div><b>Tinh bột</b><div class="d">(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> – có nhiều trong gạo, ngô, khoai, sắn…</div></div>
+      <div class="fcard" onclick="this.classList.toggle('open')"><div class="e">☁️</div><b>Cellulose</b><div class="d">(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>m</sub> – có nhiều trong quả bông, thân gỗ…</div></div>
+    </div>
+    <div class="mcq" style="margin-top:16px" id="warmQ"></div>
+  </div>
+  <div class="foot"><span style="color:var(--muted);font-size:.9rem">Chuyển mục bất kỳ lúc nào trên thanh trên cùng.</span><button class="btn bp" onclick="go('s2')">Tiếp: Lý thuyết cô đọng →</button></div>
+</section>
+
+<!-- S2 -->
+<section id="s2" class="sec">
+  <div class="sh"><div><div class="eyebrow">Trọng tâm cần nhớ</div><h2 class="st">Lý thuyết cô đọng Bài 29</h2></div><span class="tag tag-a">✎ GHI VÀO VỞ</span></div>
+  <div class="subtabs">
+    <button class="subtab active" data-p="p1">I. Khái niệm &amp; Tính chất vật lí</button>
+    <button class="subtab" data-p="p2">II. Tính chất hoá học</button>
+    <button class="subtab" data-p="p3">III. Vai trò &amp; Ứng dụng</button>
+  </div>
+
+  <div class="pane active" id="p1">
+    <div class="card mb">
+      <h3>I. Khái niệm carbohydrate</h3>
+      <p style="margin-top:6px"><b>Carbohydrate</b> là loại hợp chất hữu cơ chứa 3 nguyên tố <b>C, H, O</b>, thường có công thức chung <b>C<sub>n</sub>(H<sub>2</sub>O)<sub>m</sub></b>.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">So sánh trạng thái tự nhiên &amp; tính chất vật lí</h3>
+      <div style="overflow-x:auto">
+      <table class="cmp">
+        <tr><th>Tiêu chí</th><th>Glucose (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)</th><th>Saccharose (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>)</th></tr>
+        <tr><td>Trạng thái, màu</td><td>Tinh thể không màu, không mùi, vị ngọt</td><td>Tinh thể không màu, không mùi, vị ngọt</td></tr>
+        <tr><td>Khối lượng riêng</td><td>1,56 g/cm<sup>3</sup></td><td>1,58 g/cm<sup>3</sup></td></tr>
+        <tr><td>Tính tan</td><td><b>Tan tốt</b> trong nước</td><td><b>Tan tốt</b> trong nước</td></tr>
+        <tr><td>Trong tự nhiên</td><td>Trái cây chín (nho chín), trong máu (nguồn năng lượng chính của tế bào)</td><td>Mía, củ cải đường, thốt nốt</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="p2">
+    <div class="g3">
+      <div class="card" style="border-color:var(--pri)">
+        <span class="tag tag-p">a) Tráng bạc (Glucose) ★</span>
+        <p style="margin-top:10px">Glucose tác dụng với <b>AgNO<sub>3</sub> trong dd NH<sub>3</sub></b> (đun nóng) tạo lớp <b>bạc (Ag)</b> sáng bóng.</p>
+        <div class="eq">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + Ag<sub>2</sub>O →<sup>dd NH₃, t°</sup> C<sub>6</sub>H<sub>12</sub>O<sub>7</sub> + 2Ag</div>
+        <div class="didyou">🔑 <b>Saccharose KHÔNG tráng bạc</b> → dùng phân biệt glucose và saccharose!</div>
+      </div>
+      <div class="card">
+        <span class="tag tag-a">b) Lên men rượu (Glucose)</span>
+        <p style="margin-top:10px">Dưới tác dụng của <b>enzyme</b>, glucose lên men tạo <b>ethylic alcohol</b> và khí CO<sub>2</sub>.</p>
+        <div class="eq">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> →<sup>Enzyme</sup> 2C<sub>2</sub>H<sub>5</sub>OH + 2CO<sub>2</sub></div>
+        <p style="font-size:.86rem;color:var(--muted)">Dùng để sản xuất bia, rượu và đồ uống có cồn.</p>
+      </div>
+      <div class="card" style="border-color:var(--pink)">
+        <span class="tag" style="background:var(--pink);color:#fff">c) Thuỷ phân (Saccharose) ★</span>
+        <p style="margin-top:10px">Trong môi trường <b>acid/t°</b> hoặc <b>enzyme</b>, saccharose bị thuỷ phân tạo <b>glucose</b> và <b>fructose</b>.</p>
+        <div class="eq">C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + H<sub>2</sub>O →<sup>Enzyme/acid, t°</sup> C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (glucose) + C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (fructose)</div>
+        <p style="font-size:.86rem;color:var(--muted)">Fructose cùng CTPT với glucose nhưng khác CTCT.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="p3">
+    <div class="g2">
+      <div class="card">
+        <h3 style="color:var(--pri-d);margin-bottom:8px">🍇 Ứng dụng của Glucose (Hình 29.3a)</h3>
+        <div class="bi"><div class="nc">1</div><div>Nguồn năng lượng trực tiếp cho tế bào → pha <b>dịch truyền glucose</b> trong y tế.</div></div>
+        <div class="bi"><div class="nc">2</div><div>Tráng bạc lên kính sản xuất <b>gương soi</b> (nhờ phản ứng tráng bạc).</div></div>
+        <div class="bi"><div class="nc">3</div><div>Nguyên liệu sản xuất <b>rượu vang / đồ uống có cồn</b> (nhờ phản ứng lên men).</div></div>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--pink);margin-bottom:8px">🎋 Ứng dụng của Saccharose (Hình 29.3b)</h3>
+        <div class="bi"><div class="nc p">1</div><div>Chất tạo vị ngọt cho <b>bánh kẹo, nước trái cây</b>, công nghiệp thực phẩm.</div></div>
+        <div class="bi"><div class="nc a">⚠</div><div><b>Lưu ý sức khoẻ:</b> Tiêu thụ quá nhiều glucose, saccharose trong thời gian dài dễ dẫn đến <b>béo phì, tiểu đường, tim mạch…</b></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s1')">← Khởi động</button><button class="btn bp" onclick="go('s3')">Tiếp: Thí nghiệm ảo →</button></div>
+</section>
+
+<!-- S3 -->
+<section id="s3" class="sec">
+  <div class="sh"><div><div class="eyebrow">Thí nghiệm SGK · Mô phỏng</div><h2 class="st">Thí nghiệm ảo: Phản ứng tráng bạc</h2></div><span class="tag tag-d">Phân biệt Glucose vs Saccharose</span></div>
+  <div class="card">
+    <div class="lab2">
+      <div style="display:flex;justify-content:space-around;gap:14px">
+        <div class="tube-wrap">
+          <b>Ống 1: Glucose + AgNO₃/NH₃</b>
+          <div class="tube" id="tGlu"><div class="liq"></div></div>
+          <div style="font-size:.84rem;font-weight:700;color:var(--pri-d)" id="txtGlu">Chưa đun nóng</div>
+        </div>
+        <div class="tube-wrap">
+          <b>Ống 2: Saccharose + AgNO₃/NH₃</b>
+          <div class="tube" id="tSac"><div class="liq"></div></div>
+          <div style="font-size:.84rem;font-weight:700;color:var(--muted)" id="txtSac">Chưa đun nóng</div>
+        </div>
+      </div>
+      <div>
+        <div class="step-card" id="m1"><b>B1.</b> Cho 1 mL dd AgNO₃ 1% + nhỏ từ từ dd NH₃ 5% đến khi kết tủa tan hết. <button class="btn bp bsm" onclick="mir(1)">Thực hiện</button></div>
+        <div class="step-card" id="m2"><b>B2.</b> Thêm 1 mL dd glucose vào ống 1, dd saccharose vào ống 2, lắc đều. <button class="btn bp bsm" onclick="mir(2)">Thực hiện</button></div>
+        <div class="step-card" id="m3"><b>B3.</b> Đặt 2 ống nghiệm vào cốc nước nóng (70–80 °C) khoảng 5 phút. <button class="btn ba bsm" onclick="mir(3)">🔥 Đun cách thuỷ</button></div>
+        <button class="btn bo bsm" onclick="resetMir()">↺ Làm lại</button>
+        <div class="fb" id="mirFb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s2')">← Lý thuyết</button><button class="btn bp" onclick="go('s4')">Tiếp: Luyện tập kéo thả →</button></div>
+</section>
+
+<!-- S4 -->
+<section id="s4" class="sec">
+  <div class="sh"><div><div class="eyebrow">Kéo thả (hoặc chạm thẻ → chạm ô)</div><h2 class="st">Luyện tập kéo thả</h2></div><span class="tag tag-a">Hỗ trợ chuột &amp; cảm ứng</span></div>
+
+  <div class="card mb">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px"><h3>Bài 1: Đặc điểm của Glucose hay Saccharose?</h3><span class="tag tag-d" id="d1c"></span></div>
+    <div class="pool" id="d1-pool"></div>
+    <div class="zones z2">
+      <div class="zone" id="d1-glu"><h4 style="background:var(--pri)">🍇 Glucose (C₆H₁₂O₆)</h4><div class="zi"></div></div>
+      <div class="zone" id="d1-sac"><h4 style="background:var(--pink)">🎋 Saccharose (C₁₂H₂₂O₁₁)</h4><div class="zi"></div></div>
+    </div>
+    <button class="btn bp" onclick="checkSort('d1')">✔ Chấm bài 1</button> <button class="btn bo" onclick="initSort('d1')">↺ Làm lại</button>
+    <div class="fb" id="d1-fb"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:8px">Bài 2: Hoàn thành 3 phương trình hoá học trọng tâm</h3>
+    <div class="pool" id="e-pool"></div>
+    <div id="eqSlots"></div>
+    <button class="btn bp" onclick="checkSlots('e')">✔ Chấm bài 2</button> <button class="btn bo" onclick="initSlots('e')">↺ Làm lại</button>
+    <div class="fb" id="e-fb"></div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s3')">← Thí nghiệm ảo</button><button class="btn bp" onclick="go('s5')">Tiếp: Đúng/Sai &amp; TN →</button></div>
+</section>
+
+<!-- S5 -->
+<section id="s5" class="sec">
+  <div class="sh"><div><div class="eyebrow">Kiểm tra hiểu bài</div><h2 class="st">Đúng/Sai &amp; Trắc nghiệm</h2></div><span class="tag tag-a" id="qTag"></span></div>
+  <div class="card mb"><h3 style="margin-bottom:8px">Phần A: Đúng hay Sai? (6 câu)</h3><div id="tfList"></div></div>
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px">
+      <h3>Phần B: Trắc nghiệm (8 câu)</h3>
+      <span><span class="timer" id="qTimer">⏱ 15s</span> <button class="btn ba bsm" onclick="startQTimer()">Thử thách 15 giây/câu</button></span>
+    </div>
+    <div id="mcqList"></div>
+    <button class="btn bo" onclick="initQuiz()">↺ Làm lại Phần A &amp; B</button>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s4')">← Kéo thả</button><button class="btn bp" onclick="go('s6')">Tiếp: Tổng kết →</button></div>
+</section>
+
+<!-- S6 -->
+<section id="s6" class="sec">
+  <div class="cd mb">
+    <div class="sh"><div><div class="eyebrow" style="color:#fde68a">Tổng kết bài học</div><h2 class="st" style="color:#fff">Sơ đồ tư duy: Glucose &amp; Saccharose</h2></div><span class="tag tag-a">EM ĐÃ HỌC</span></div>
+    <div class="mm">
+      <div>
+        <div class="mmb"><b>Carbohydrate:</b> Hợp chất của C, H, O; công thức chung C<sub>n</sub>(H<sub>2</sub>O)<sub>m</sub>.</div>
+        <div class="mmb"><b>Glucose (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>):</b> Tráng bạc (AgNO<sub>3</sub>/NH<sub>3</sub>), lên men rượu. Dùng truyền dịch, tráng gương, làm rượu.</div>
+      </div>
+      <div class="mmc">GLUCOSE &amp;<br>SACCHAROSE</div>
+      <div>
+        <div class="mmb p"><b>Saccharose (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>):</b> Không tráng bạc; thuỷ phân tạo glucose + fructose. Dùng tạo vị ngọt thực phẩm.</div>
+        <div class="mmb a"><b>Sức khoẻ:</b> Sử dụng hợp lí để tránh béo phì, tiểu đường, tim mạch.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cd">
+    <span class="tag tag-a" style="margin-bottom:10px">PHIẾU CHỐT</span>
+    <div class="ti"><b>Câu hỏi:</b> Làm thế nào để phân biệt 2 lọ dung dịch mất nhãn chứa glucose và saccharose?<br><button class="btn ba bsm" style="margin-top:8px" onclick="toggle('k1')">Hiện đáp án</button><div class="ta" id="k1">Cho dung dịch AgNO<sub>3</sub> trong NH<sub>3</sub> vào hai ống nghiệm chứa 2 dung dịch rồi đun nóng nhẹ (70–80 °C): ống xuất hiện lớp bạc sáng bám trên thành ống là <b>glucose</b>; ống không có hiện tượng là <b>saccharose</b>.</div></div>
+    <div style="margin-top:14px;background:#f3e8ff;color:var(--dark);padding:14px 18px;border-radius:14px;font-weight:800;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
+      <span>🍇 Em có thể: Nhận biết thực phẩm giàu glucose, saccharose và sử dụng hợp lí.</span><span id="finalScore"></span>
+    </div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s5')">← Đúng/Sai &amp; TN</button><button class="btn bp" onclick="go('s1')">🏠 Về đầu bài</button></div>
+</section>
+</main>
+
+<script>
+let soundOn=true;const AC=window.AudioContext||window.webkitAudioContext;const ac=AC?new AC():null;
+function beep(ok=true){if(!soundOn||!ac)return;try{if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=ok?680:200;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.21)}catch(e){}}
+soundBtn.onclick=()=>{soundOn=!soundOn;soundBtn.textContent=soundOn?'🔊':'🔇'};
+fullBtn.onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
+
+const scores={warm:0,d1:0,e:0,tf:0,mcq:0};
+const MAX={warm:1,d1:8,e:6,tf:6,mcq:8};const MAXT=Object.values(MAX).reduce((a,b)=>a+b,0);
+function upd(){const t=Object.values(scores).reduce((a,b)=>a+b,0);scorePill.textContent=`⭐ ${t}/${MAXT} điểm`;pfill.style.width=Math.round(t/MAXT*100)+'%';finalScore.textContent=`Tổng điểm: ${t}/${MAXT} (${Math.round(t/MAXT*100)}%)`}
+function go(id){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.go===id));scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll('.subtab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.p))});
+function toggle(id){document.getElementById(id).classList.toggle('show')}
+function fb(id,cls,msg){const e=document.getElementById(id);e.className='fb show '+cls;e.innerHTML=msg}
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+
+function renderWarmQ(){const o=['C, H','C, H, O','C, H, O, N','C, O, Na'];
+  warmQ.innerHTML='<div class="mq">❓ Các carbohydrate (glucose, saccharose, tinh bột, cellulose) được tạo thành từ những nguyên tố nào?</div><div class="mo">'+o.map((x,i)=>`<button class="opt" id="w-${i}" onclick="ansWarm(${i})"><b>${'ABCD'[i]}.</b> ${x}</button>`).join('')+'</div><div class="me" id="w-exp">💡 Carbohydrate chứa 3 nguyên tố C, H, O, thường có công thức chung Cₙ(H₂O)ₘ.</div>'}
+function ansWarm(i){if(warmQ.dataset.done)return;warmQ.dataset.done=1;const ok=i===1;document.getElementById('w-'+i).classList.add(ok?'ok':'bad');document.getElementById('w-1').classList.add('ok');warmQ.querySelectorAll('.opt').forEach(b=>b.disabled=true);document.getElementById('w-exp').classList.add('show');scores.warm=ok?1:0;upd();beep(ok)}
+
+let mStep=0;
+function mir(k){if(k!==mStep+1){fb('mirFb','warn','Thực hiện lần lượt B1 → B2 → B3 nhé!');beep(false);return}mStep=k;document.getElementById('m'+k).classList.add('done');
+  if(k===3){tGlu.classList.add('mirror');txtGlu.textContent='✨ Xuất hiện lớp bạc sáng bóng!';txtSac.textContent='❌ Không có hiện tượng';
+    fb('mirFb','ok','✨ Thành ống nghiệm 1 có lớp bạc kim loại sáng như gương!<br>C₆H₁₂O₆ + Ag₂O →<sup>dd NH₃, t°</sup> C₆H₁₂O₇ + 2Ag. Saccharose không phản ứng.')}else mirFb.className='fb';beep(true)}
+function resetMir(){mStep=0;[1,2,3].forEach(k=>document.getElementById('m'+k).classList.remove('done'));tGlu.classList.remove('mirror');txtGlu.textContent=txtSac.textContent='Chưa đun nóng';mirFb.className='fb'}
+
+let active=null;
+function makeChip(p,it,txt){const c=document.createElement('div');c.className='chip'+(txt?' txt':'');c.draggable=true;c.id=`${p}-c-${it.id}`;c.dataset.g=p;c.dataset.ans=it.ans;c.innerHTML=it.label;
+  c.addEventListener('dragstart',e=>{active=c;e.dataTransfer.setData('text/plain',c.id)});
+  c.addEventListener('click',e=>{e.stopPropagation();if(active===c){c.classList.remove('sel');active=null}else{document.querySelectorAll('.chip.sel').forEach(x=>x.classList.remove('sel'));active=c;c.classList.add('sel')}});return c}
+function bindZone(zone,p,target,on){
+  const place=ch=>{if(!ch||ch.dataset.g!==p)return;const t=target();if(zone.classList.contains('slot')&&t.firstElementChild&&t.firstElementChild!==ch)document.getElementById(p+'-pool').appendChild(t.firstElementChild);t.appendChild(ch);ch.classList.remove('sel','ok','bad');active=null;on&&on()};
+  zone.ondragover=e=>{e.preventDefault();zone.classList.add('over')};zone.ondragleave=()=>zone.classList.remove('over');
+  zone.ondrop=e=>{e.preventDefault();zone.classList.remove('over');place(document.getElementById(e.dataTransfer.getData('text/plain'))||active)};
+  zone.onclick=()=>{if(active)place(active)}}
+
+const sortData={
+  d1:{txt:true,zones:['glu','sac'],items:[
+    {id:1,label:'Có nhiều trong quả nho chín và trong máu',ans:'glu'},
+    {id:2,label:'Tham gia phản ứng tráng bạc',ans:'glu'},
+    {id:3,label:'Lên men tạo ethylic alcohol',ans:'glu'},
+    {id:4,label:'Dùng pha dịch truyền y tế, tráng gương',ans:'glu'},
+    {id:5,label:'Có nhiều trong mía, củ cải đường, thốt nốt',ans:'sac'},
+    {id:6,label:'Không tham gia phản ứng tráng bạc',ans:'sac'},
+    {id:7,label:'Thuỷ phân tạo glucose và fructose',ans:'sac'},
+    {id:8,label:'Công thức C₁₂H₂₂O₁₁',ans:'sac'}],
+    ok:'🎉 8/8 chính xác!',bad:'Xem lại bảng so sánh ở mục Lý thuyết nhé.'}
+};
+function initSort(p){const d=sortData[p];const pool=document.getElementById(p+'-pool');pool.innerHTML='';d.zones.forEach(z=>document.querySelector(`#${p}-${z} .zi`).innerHTML='');
+  shuffle(d.items).forEach(it=>pool.appendChild(makeChip(p,it,d.txt)));
+  const cnt=()=>{const n=pool.children.length;d1c.textContent=n?`Còn ${n} thẻ chưa xếp`:'Đã xếp hết!'};
+  bindZone(pool,p,()=>pool,cnt);d.zones.forEach(z=>{const zone=document.getElementById(`${p}-${z}`);bindZone(zone,p,()=>zone.querySelector('.zi'),cnt)});cnt();scores[p]=0;upd();document.getElementById(p+'-fb').className='fb'}
+function checkSort(p){const d=sortData[p];let ok=0,pl=0;d.zones.forEach(z=>[...document.querySelector(`#${p}-${z} .zi`).children].forEach(c=>{pl++;const r=c.dataset.ans===z;c.classList.remove('ok','bad');c.classList.add(r?'ok':'bad');if(r)ok++}));
+  scores[p]=ok;upd();const n=d.items.length;if(pl<n)fb(p+'-fb','warn',`Mới xếp ${pl}/${n} thẻ (đúng ${ok}).`);else if(ok===n)fb(p+'-fb','ok',d.ok);else fb(p+'-fb','err',`Đúng ${ok}/${n}. `+d.bad);beep(ok===n)}
+
+const slotData={
+  e:{eqs:[
+    {lbl:'Tráng bạc của glucose',parts:['C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + ',{a:'ag2o'},' →<sup>dd NH₃, t°</sup> C<sub>6</sub>H<sub>12</sub>O<sub>7</sub> + ',{a:'2ag'}]},
+    {lbl:'Lên men rượu của glucose',parts:['C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> →<sup>Enzyme</sup> ',{a:'2alc'},' + ',{a:'2co2'}]},
+    {lbl:'Thuỷ phân saccharose',parts:['C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + ',{a:'h2o'},' →<sup>Enzyme/acid, t°</sup> ',{a:'gf'}]}],
+    chips:[{id:'ag2o',label:'Ag<sub>2</sub>O'},{id:'2ag',label:'2Ag'},{id:'2alc',label:'2C<sub>2</sub>H<sub>5</sub>OH'},{id:'2co2',label:'2CO<sub>2</sub>'},{id:'h2o',label:'H<sub>2</sub>O'},{id:'gf',label:'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (glu) + C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (fru)'},{id:'x1',label:'Ag'},{id:'x2',label:'O<sub>2</sub>'}],
+    ok:'🏆 6/6 chính xác!',bad:'Kiểm tra lại hệ số 2 trước Ag, C₂H₅OH và CO₂ nhé!'}
+};
+function initSlots(p){const d=slotData[p];const pool=document.getElementById(p+'-pool');pool.innerHTML='';eqSlots.innerHTML='';
+  d.eqs.forEach((e,i)=>{const row=document.createElement('div');row.className='eqrow';row.innerHTML=`<span class="lbl">${i+1}. ${e.lbl}</span>`;e.parts.forEach(pt=>{if(typeof pt==='string')row.insertAdjacentHTML('beforeend',`<span>${pt}</span>`);else{const s=document.createElement('span');s.className='slot';s.dataset.a=pt.a;row.appendChild(s)}});eqSlots.appendChild(row)});
+  shuffle(d.chips).forEach(c=>pool.appendChild(makeChip(p,{id:c.id,label:c.label,ans:c.id})));
+  bindZone(pool,p,()=>pool);document.querySelectorAll('#eqSlots .slot').forEach(s=>bindZone(s,p,()=>s));scores[p]=0;upd();document.getElementById(p+'-fb').className='fb'}
+function checkSlots(p){const d=slotData[p];let ok=0,f=0;const sl=document.querySelectorAll('#eqSlots .slot');sl.forEach(s=>{const c=s.firstElementChild;if(!c)return;f++;const r=c.dataset.ans===s.dataset.a;c.classList.remove('ok','bad');c.classList.add(r?'ok':'bad');if(r)ok++});
+  scores[p]=ok;upd();if(f<sl.length)fb(p+'-fb','warn',`Còn ${sl.length-f} ô trống (đúng ${ok}).`);else if(ok===sl.length)fb(p+'-fb','ok',d.ok);else fb(p+'-fb','err',`Đúng ${ok}/${sl.length}. `+d.bad);beep(ok===sl.length)}
+
+const tfData=[
+  {q:'Carbohydrate chứa 3 nguyên tố C, H, O và thường có công thức chung Cₙ(H₂O)ₘ.',a:true,e:'Đúng – theo SGK.'},
+  {q:'Glucose và saccharose đều không tan trong nước.',a:false,e:'Sai – cả hai đều tan tốt trong nước.'},
+  {q:'Cả glucose và saccharose đều tham gia phản ứng tráng bạc.',a:false,e:'Sai – chỉ glucose có phản ứng tráng bạc, saccharose không có.'},
+  {q:'Thuỷ phân saccharose trong môi trường acid hoặc enzyme thu được glucose và fructose.',a:true,e:'Đúng – C₁₂H₂₂O₁₁ + H₂O → C₆H₁₂O₆ (glucose) + C₆H₁₂O₆ (fructose).'},
+  {q:'Glucose và fructose có cùng công thức phân tử C₆H₁₂O₆ nhưng khác công thức cấu tạo.',a:true,e:'Đúng – chúng là hai loại đường khác nhau.'},
+  {q:'Ăn quá nhiều đường trong thời gian dài làm tăng nguy cơ béo phì, tiểu đường, tim mạch.',a:true,e:'Đúng – cần sử dụng đường hợp lí.'}
+];
+const mcqData=[
+  {q:'Câu 1. Công thức phân tử của glucose là:',o:['C₁₂H₂₂O₁₁','C₆H₁₂O₆','C₂H₆O','(C₆H₁₀O₅)ₙ'],a:1,e:'Glucose: C₆H₁₂O₆.'},
+  {q:'Câu 2. Loại đường có nhiều trong cây mía, củ cải đường, thốt nốt là:',o:['Glucose','Fructose','Saccharose','Cellulose'],a:2,e:'Saccharose (C₁₂H₂₂O₁₁) có nhiều trong mía, củ cải đường, thốt nốt.'},
+  {q:'Câu 3. Thuốc thử dùng để phân biệt dung dịch glucose và dung dịch saccharose là:',o:['Quỳ tím','Dung dịch NaCl','Dung dịch AgNO₃ trong NH₃ (t°)','Nước vôi trong'],a:2,e:'Glucose tráng bạc tạo lớp Ag sáng; saccharose không phản ứng.'},
+  {q:'Câu 4. Lên men 1 mol glucose (nhờ enzyme) thu được:',o:['2 mol C₂H₅OH và 2 mol CO₂','1 mol C₂H₅OH và 1 mol CO₂','2 mol CH₃COOH','6 mol CO₂'],a:0,e:'C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂.'},
+  {q:'Câu 5. Chất dùng để tráng gương soi là:',o:['Saccharose','Glucose','Tinh bột','Cellulose'],a:1,e:'Do glucose có phản ứng tráng bạc tạo Ag kim loại.'},
+  {q:'Câu 6. Trong máu người, loại đường đóng vai trò nguồn năng lượng chính cho tế bào là:',o:['Saccharose','Tinh bột','Glucose','Cellulose'],a:2,e:'Glucose có trong máu, cung cấp năng lượng trực tiếp cho tế bào.'},
+  {q:'Câu 7. Thuỷ phân saccharose thu được hai sản phẩm là:',o:['Glucose và tinh bột','Glucose và fructose','Ethylic alcohol và CO₂','Acetic acid và nước'],a:1,e:'C₁₂H₂₂O₁₁ + H₂O → glucose + fructose.'},
+  {q:'Câu 8. Công thức viết dạng Cₙ(H₂O)ₘ của saccharose là:',o:['C₆(H₂O)₆','C₁₂(H₂O)₁₁','C₁₂(H₂O)₁₂','C₆(H₂O)₅'],a:1,e:'C₁₂H₂₂O₁₁ = C₁₂(H₂O)₁₁.'}
+];
+const tfDone=new Map(),mcqDone=new Map();let qInt=null,qSec=15,qOn=false;
+function initQuiz(){tfDone.clear();mcqDone.clear();scores.tf=scores.mcq=0;upd();stopQTimer();
+  tfList.innerHTML=tfData.map((t,i)=>`<div class="tf" id="tf-${i}"><div class="tft"><b>${i+1}.</b> ${t.q}</div><div style="display:flex;gap:8px"><button class="tfb" onclick="ansTF(${i},true,this)">Đúng</button><button class="tfb" onclick="ansTF(${i},false,this)">Sai</button></div><div class="tfe">💡 ${t.e}</div></div>`).join('');
+  mcqList.innerHTML=mcqData.map((m,i)=>`<div class="mcq" id="mc-${i}"><div class="mq">${m.q}</div><div class="mo">${m.o.map((o,j)=>`<button class="opt" id="m-${i}-${j}" onclick="ansM(${i},${j})"><b>${'ABCD'[j]}.</b> ${o}</button>`).join('')}</div><div class="me" id="me-${i}">💡 ${m.e}</div></div>`).join('');qtag()}
+function ansTF(i,v,btn){if(tfDone.has(i))return;const r=v===tfData[i].a;tfDone.set(i,r);document.getElementById('tf-'+i).classList.add('ans',r?'correct':'wrong');btn.classList.add(v?'ct':'cf');if(r)scores.tf++;upd();qtag();beep(r)}
+function reveal(i){document.getElementById(`m-${i}-${mcqData[i].a}`).classList.add('ok');document.querySelectorAll(`#mc-${i} .opt`).forEach(b=>b.disabled=true);document.getElementById('me-'+i).classList.add('show');document.getElementById('mc-'+i).style.borderColor=''}
+function ansM(i,j){if(mcqDone.has(i))return;const r=j===mcqData[i].a;mcqDone.set(i,r);document.getElementById(`m-${i}-${j}`).classList.add(r?'ok':'bad');reveal(i);if(r)scores.mcq++;upd();qtag();beep(r);if(qOn)nextQ()}
+function qtag(){qTag.textContent=`Đã làm ${tfDone.size+mcqDone.size}/${tfData.length+mcqData.length} câu`}
+function startQTimer(){qOn=true;nextQ()}
+function nextQ(){clearInterval(qInt);let i=-1;for(let k=0;k<mcqData.length;k++)if(!mcqDone.has(k)){i=k;break}
+  if(i<0){stopQTimer();qTimer.textContent='🏁 Xong!';return}
+  const card=document.getElementById('mc-'+i);card.scrollIntoView({behavior:'smooth',block:'center'});card.style.borderColor='var(--amber)';
+  qSec=15;qTimer.textContent=`⏱ ${qSec}s`;qTimer.classList.remove('urg');
+  qInt=setInterval(()=>{qSec--;qTimer.textContent=`⏱ ${qSec}s`;if(qSec<=3)qTimer.classList.add('urg');if(qSec<=0){clearInterval(qInt);mcqDone.set(i,false);reveal(i);qtag();beep(false);setTimeout(nextQ,1200)}},1000)}
+function stopQTimer(){qOn=false;clearInterval(qInt);qTimer.textContent='⏱ 15s';qTimer.classList.remove('urg')}
+
+resetBtn.onclick=()=>{if(!confirm('Làm lại toàn bộ bài tập và đưa điểm về 0?'))return;delete warmQ.dataset.done;renderWarmQ();scores.warm=0;resetMir();initSort('d1');initSlots('e');initQuiz();upd()};
+renderWarmQ();initSort('d1');initSlots('e');initQuiz();upd();
+</script>
+</body>
+</html>
