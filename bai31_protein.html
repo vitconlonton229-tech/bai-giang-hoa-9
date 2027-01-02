@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bài 31: Protein — Bài giảng tương tác KHTN 9</title>
+<style>
+  :root{
+    --dark:#450a0a; --page:#fef7f7; --card:#fff; --text:#2b1111; --muted:#6e5050;
+    --pri:#b91c1c; --pri-d:#991b1b; --amber:#f59e0b; --amber-bg:#fffbeb; --amber-b:#fcd34d;
+    --green:#15803d; --red:#dc2626; --red-bg:#fef2f2; --border:#f0d4d4; --shadow:0 10px 28px rgba(69,10,10,.08); --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,Arial,sans-serif;background:var(--page);color:var(--text);line-height:1.55}
+  sub{font-size:.72em;vertical-align:-.22em} sup{font-size:.72em;vertical-align:.35em}
+  button{font-family:inherit}
+  .topbar{position:sticky;top:0;z-index:100;background:rgba(69,10,10,.97);color:#fff;border-bottom:3px solid var(--amber);box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .tb{max-width:1220px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+  .brand{display:flex;gap:10px;align-items:center;font-weight:800}
+  .badge{background:var(--amber);color:#2b1111;padding:4px 10px;border-radius:999px;font-size:.74rem;font-weight:900;text-transform:uppercase}
+  .nav{display:flex;flex-wrap:wrap;gap:6px}
+  .nav-btn{background:rgba(255,255,255,.09);color:#fee2e2;border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:600;cursor:pointer}
+  .nav-btn:hover{background:rgba(255,255,255,.2)}
+  .nav-btn.active{background:#fecaca;color:var(--dark);font-weight:800}
+  .acts{display:flex;gap:8px;align-items:center}
+  .score{background:rgba(245,158,11,.22);border:1px solid rgba(253,224,71,.55);color:#fef08a;padding:5px 12px;border-radius:999px;font-weight:800;font-size:.85rem;white-space:nowrap}
+  .ib{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);width:34px;height:34px;border-radius:10px;cursor:pointer}
+  .ptrack{height:4px;background:rgba(255,255,255,.14)}
+  .pfill{height:100%;width:0;background:linear-gradient(90deg,var(--amber),#f87171);transition:width .35s}
+  .container{max-width:1180px;margin:0 auto;padding:24px 18px 64px}
+  .sec{display:none;animation:fu .28s}.sec.active{display:block}
+  @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .eyebrow{color:var(--pri);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+  h2.st{font-size:clamp(1.45rem,2.6vw,2.05rem);font-weight:900;color:var(--dark);line-height:1.2}
+  h3{color:var(--dark)}
+  .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:800}
+  .tag-a{background:var(--amber);color:#2b1111}.tag-p{background:var(--pri);color:#fff}.tag-d{background:var(--dark);color:#fecaca}
+  .card{background:var(--card);border:2px solid var(--border);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+  .cd{background:var(--dark);color:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+  .cd h3{color:#fecaca}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .mb{margin-bottom:20px}
+  .btn{border:none;border-radius:12px;padding:10px 18px;font-size:.94rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+  .btn:active{transform:scale(.97)}
+  .bp{background:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(185,28,28,.28)}.bp:hover{background:var(--pri-d)}
+  .ba{background:var(--amber);color:#2b1111}.ba:hover{background:#d97706;color:#fff}
+  .bo{background:#fff;color:var(--dark);border:2px solid var(--border)}.bo:hover{border-color:var(--pri)}
+  .bsm{padding:6px 12px;font-size:.82rem}
+  .hero{background:linear-gradient(135deg,#450a0a,#991b1b);color:#fff;border-radius:24px;padding:32px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(69,10,10,.3)}
+  .hero::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,#f59e0b 0 33%,#ef4444 33% 66%,#f43f5e 66%)}
+  .hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.1;margin:8px 0 12px}
+  .hero .lead{color:#fee2e2;margin-bottom:18px}
+  .kick{display:inline-block;background:var(--amber);color:#2b1111;padding:4px 14px;border-radius:999px;font-weight:900;font-size:.8rem}
+  .fcard{border:2px solid var(--border);border-radius:16px;padding:14px 10px;background:#fff;cursor:pointer;transition:.16s;user-select:none;text-align:center}
+  .fcard:hover{border-color:var(--pri);transform:translateY(-2px)}
+  .fcard.open{background:#fef2f2;border-color:var(--pri)}
+  .fcard .e{font-size:2rem}
+  .fcard .d{display:none;margin-top:6px;font-size:.82rem;color:var(--muted)}
+  .fcard.open .d{display:block}
+  .bi{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--border)}
+  .bi:last-child{border-bottom:none}
+  .nc{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .nc.a{background:var(--amber);color:#2b1111}
+  .eq{font-family:"Cambria Math","Segoe UI",serif;font-weight:800;font-size:1.05rem;background:#fef2f2;border:2px solid #fecaca;border-radius:12px;padding:10px 14px;text-align:center;margin:10px 0;color:var(--dark)}
+  .didyou{background:var(--amber-bg);border-left:5px solid var(--amber);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+  .subtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .subtab{background:#fff;color:var(--dark);border:2px solid var(--border);padding:9px 16px;border-radius:12px;font-weight:800;font-size:.9rem;cursor:pointer}
+  .subtab.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+  .pane{display:none;animation:fu .22s}.pane.active{display:block}
+  /* 3 tubes lab */
+  .tube{width:54px;height:140px;margin:8px auto;border:3px solid #94a3b8;border-top:none;border-radius:0 0 27px 27px;position:relative;overflow:hidden;background:#f8fafc}
+  .liq{position:absolute;bottom:0;left:0;right:0;height:60%;background:#fef9c3;transition:background 1.2s}
+  .tw{text-align:center;border:2px solid var(--border);border-radius:16px;padding:14px;background:#fff}
+  .tw.done{border-color:var(--green);background:#f0fdf4}
+  .pool{background:#fffafa;border:2px dashed var(--pri);border-radius:16px;padding:14px;min-height:78px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-bottom:16px}
+  .zones{display:grid;gap:14px;margin-bottom:16px}
+  .z2{grid-template-columns:1fr 1fr}
+  .zone{border-radius:16px;padding:12px;min-height:145px;border:2.5px dashed #fca5a5;background:#fff;transition:.15s}
+  .zone.over{transform:scale(1.015);box-shadow:0 0 0 4px rgba(185,28,28,.2);background:#fef2f2}
+  .zone h4{font-size:.94rem;font-weight:900;text-align:center;padding:8px;border-radius:10px;margin-bottom:10px;color:#fff}
+  .zi{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:68px}
+  .chip{background:var(--dark);color:#fff;padding:9px 14px;border-radius:12px;font-weight:800;font-size:.91rem;cursor:grab;user-select:none;box-shadow:0 4px 10px rgba(69,10,10,.18);border:2px solid transparent;transition:.14s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip.sel{border-color:#fde047;box-shadow:0 0 0 3px rgba(253,224,71,.5)}
+  .chip.ok{background:var(--green)}.chip.bad{background:var(--red)}
+  .chip.txt{font-weight:600;font-size:.86rem;max-width:290px;text-align:center}
+  .mrow{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;padding:8px 12px;border:2px solid var(--border);border-radius:14px;margin-bottom:8px;background:#fff}
+  .mrow .k{font-weight:900;color:var(--pri-d)}
+  .slot{min-width:110px;min-height:42px;border:2.5px dashed var(--pri);border-radius:10px;display:inline-flex;align-items:center;justify-content:flex-start;background:#fef2f2;padding:2px}
+  .slot.over{background:#fee2e2}
+  .fb{padding:12px 16px;border-radius:12px;font-weight:700;margin-top:12px;display:none}
+  .fb.show{display:block;animation:fu .2s}
+  .fb.ok{background:#dcfce7;color:#166534;border:1.5px solid #4ade80}
+  .fb.warn{background:var(--amber-bg);color:#92400e;border:1.5px solid var(--amber-b)}
+  .fb.err{background:var(--red-bg);color:#991b1b;border:1.5px solid #fca5a5}
+  .tf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:2px solid var(--border);border-radius:14px;background:#fff;margin-bottom:10px}
+  .tf.correct{border-color:var(--green);background:#f0fdf4}.tf.wrong{border-color:var(--red);background:var(--red-bg)}
+  .tft{flex:1 1 320px;font-weight:600}
+  .tfe{width:100%;font-size:.88rem;color:var(--muted);padding-top:8px;border-top:1px dashed var(--border);display:none}
+  .tf.ans .tfe{display:block}
+  .tfb{padding:7px 16px;border-radius:10px;border:2px solid var(--border);background:#fffafa;font-weight:800;cursor:pointer}
+  .tfb.ct{background:var(--green);color:#fff;border-color:var(--green)}.tfb.cf{background:var(--red);color:#fff;border-color:var(--red)}
+  .mcq{border:2px solid var(--border);border-radius:16px;padding:18px;background:#fff;margin-bottom:14px}
+  .mq{font-weight:800;margin-bottom:12px}
+  .mo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--border);background:#fffafa;font-weight:600;cursor:pointer;font-size:.94rem}
+  .opt:hover:not(:disabled){border-color:var(--pri)}
+  .opt.ok{background:#dcfce7;border-color:var(--green);color:#166534;font-weight:800}.opt.bad{background:var(--red-bg);border-color:var(--red);color:#991b1b}
+  .me{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fef2f2;border-left:4px solid var(--pri);font-size:.89rem;display:none}
+  .me.show{display:block}
+  .timer{display:inline-flex;gap:6px;align-items:center;background:var(--dark);color:#fde047;border-radius:10px;padding:6px 12px;font-weight:800}
+  .timer.urg{background:var(--red);color:#fff}
+  .mm{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+  .mmc{background:var(--pri);color:#fff;border-radius:18px;padding:24px 28px;text-align:center;font-weight:900;font-size:1.3rem;box-shadow:0 0 0 6px #fecaca;margin:auto}
+  .mmb{background:#fff;color:var(--text);border-radius:14px;padding:12px 14px;margin-bottom:12px;border-left:6px solid var(--pri)}
+  .mmb.a{border-left-color:var(--amber)}
+  .ti{background:rgba(255,255,255,.08);border:1px solid rgba(254,202,202,.25);border-radius:14px;padding:14px;margin-bottom:12px}
+  .ta{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(254,202,202,.16);color:#fee2e2;font-weight:600;display:none}
+  .ta.show{display:block;animation:fu .2s}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px;padding-top:16px;border-top:2px dashed var(--border)}
+  @media(max-width:900px){.hero,.g2,.g3,.mm{grid-template-columns:1fr}.g5{grid-template-columns:repeat(3,1fr)}.mo{grid-template-columns:1fr}}
+  @media(max-width:640px){.z2,.g5{grid-template-columns:1fr 1fr}.mrow{grid-template-columns:1fr}.container{padding:16px 12px 48px}.nav-btn{font-size:.76rem;padding:5px 9px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb">
+    <div class="brand"><span class="badge">KHTN 9</span><span>Bài 31: Protein</span></div>
+    <nav class="nav">
+      <button class="nav-btn active" data-go="s1">1. Khởi động</button>
+      <button class="nav-btn" data-go="s2">2. Lý thuyết</button>
+      <button class="nav-btn" data-go="s3">3. Thí nghiệm ảo</button>
+      <button class="nav-btn" data-go="s4">4. Kéo thả</button>
+      <button class="nav-btn" data-go="s5">5. Đúng/Sai &amp; TN</button>
+      <button class="nav-btn" data-go="s6">6. Tổng kết</button>
+    </nav>
+    <div class="acts">
+      <span class="score" id="scorePill">⭐ 0 điểm</span>
+      <button class="ib" id="soundBtn" title="Âm thanh">🔊</button>
+      <button class="ib" id="fullBtn" title="Toàn màn hình">⛶</button>
+      <button class="ib" id="resetBtn" title="Làm lại toàn bộ">↺</button>
+    </div>
+  </div>
+  <div class="ptrack"><div class="pfill" id="pfill"></div></div>
+</header>
+
+<main class="container">
+<!-- S1 -->
+<section id="s1" class="sec active">
+  <div class="hero">
+    <div>
+      <span class="kick">CHƯƠNG IX · ĐẠI PHÂN TỬ SINH HỌC · BÀI 31</span>
+      <h1>BÀI 31: PROTEIN</h1>
+      <p class="lead">Cấu tạo nên cơ bắp, da, tóc, enzyme, hormone, kháng thể và tơ tằm — khám phá liên kết peptide, phản ứng đông tụ, thuỷ phân và cách phân biệt tơ tự nhiên!</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <button class="btn ba" onclick="document.getElementById('warm').scrollIntoView({behavior:'smooth'})">🥚 Khởi động</button>
+        <button class="btn bp" style="border:2px solid #fecaca" onclick="go('s2')">📘 Lý thuyết cô đọng</button>
+      </div>
+    </div>
+    <div class="card" style="color:var(--text);text-align:center">
+      <div style="font-weight:900;color:var(--pri-d);margin-bottom:8px">Hình 31.1: Chuỗi Amino acid &amp; Liên kết peptide</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0">
+        <span style="background:#fee2e2;border:2px solid #f87171;padding:8px 12px;border-radius:10px;font-weight:900">…–Alanine–</span>
+        <span style="background:#fef08a;border:2px solid #f59e0b;padding:6px 10px;border-radius:999px;font-weight:900;font-size:.82rem">–CO–NH–<br><small>peptide</small></span>
+        <span style="background:#fee2e2;border:2px solid #f87171;padding:8px 12px;border-radius:10px;font-weight:900">–Glycine–…</span>
+      </div>
+      <div style="font-size:.85rem;color:var(--muted)">Khối lượng phân tử rất lớn: từ vài chục nghìn đến hàng triệu amu!</div>
+    </div>
+  </div>
+
+  <div class="card" id="warm">
+    <div class="sh" style="margin-bottom:12px"><div><div class="eyebrow">Khởi động • Hình 31.2 SGK</div><h2 class="st">Một số sản phẩm giàu protein</h2></div><span class="tag tag-a">Nhấn từng thẻ để mở</span></div>
+    <div class="g5">
+      <div class="fcard" onclick="this.classList.toggle('open')"><div class="e">🥛</div><b>Sữa</b><div class="d">Nguồn protein dễ hấp thu.</div></div>
+      <div class="fcard" onclick="this.classList.toggle('open')"><div class="e">🥚</div><b>Trứng</b><div class="d">Lòng trắng trứng giàu protein (albumin).</div></div>
+      <div class="fcard" onclick="this.classList.toggle('open')"><div class="e">🥩</div><b>Thịt</b><div class="d">Giàu protein xây dựng cơ bắp.</div></div>
+      <div class="fcard" onclick="this.classList.toggle('open')"><div class="e">🐟</div><b>Cá</b><div class="d">Giàu protein &amp; omega-3.</div></div>
+      <div class="fcard" onclick="this.classList.toggle('open')"><div class="e">🧶</div><b>Kén tằm</b><div class="d">Nguyên liệu sản xuất tơ tằm tự nhiên.</div></div>
+    </div>
+    <div class="mcq" style="margin-top:16px" id="warmQ"></div>
+  </div>
+  <div class="foot"><span style="color:var(--muted);font-size:.9rem">Chuyển mục bất kỳ lúc nào trên thanh trên cùng.</span><button class="btn bp" onclick="go('s2')">Tiếp: Lý thuyết cô đọng →</button></div>
+</section>
+
+<!-- S2 -->
+<section id="s2" class="sec">
+  <div class="sh"><div><div class="eyebrow">Trọng tâm cần nhớ</div><h2 class="st">Lý thuyết cô đọng Bài 31</h2></div><span class="tag tag-a">✎ GHI VÀO VỞ</span></div>
+  <div class="subtabs">
+    <button class="subtab active" data-p="p1">I. Khái niệm &amp; Cấu tạo</button>
+    <button class="subtab" data-p="p2">II. Tính chất hoá học</button>
+    <button class="subtab" data-p="p3">III. Vai trò &amp; Phân biệt tơ</button>
+  </div>
+
+  <div class="pane active" id="p1">
+    <div class="card">
+      <h3 style="margin-bottom:8px">I. Khái niệm &amp; cấu tạo protein</h3>
+      <div class="bi"><div class="nc">1</div><div><b>Protein</b> là những hợp chất hữu cơ phức tạp có <b>khối lượng phân tử rất lớn</b> (từ vài chục nghìn đến hàng triệu amu).</div></div>
+      <div class="bi"><div class="nc a">2</div><div>Cấu tạo gồm nhiều đơn vị <b>amino acid</b> (như alanine, glycine…) liên kết với nhau bởi <b>liên kết peptide</b> (–CO–NH–).</div></div>
+    </div>
+  </div>
+
+  <div class="pane" id="p2">
+    <div class="g3">
+      <div class="card" style="border-color:var(--pri)">
+        <span class="tag tag-p">1. Sự đông tụ</span>
+        <p style="margin-top:10px">Protein bị thay đổi tính chất, <b>bị đông tụ</b> dưới tác dụng của <b>acid</b> (HCl…), <b>base</b> hoặc <b>nhiệt độ</b> (như luộc trứng, làm đậu phụ).</p>
+      </div>
+      <div class="card" style="border-color:var(--amber)">
+        <span class="tag tag-a">2. Phân huỷ bởi nhiệt ★</span>
+        <p style="margin-top:10px">Khi đun nóng mạnh ở nhiệt độ cao và không có nước, protein bị phân huỷ hoặc cháy tạo chất bay hơi có <b>mùi khét đặc trưng</b> (giống mùi tóc cháy).</p>
+      </div>
+      <div class="card" style="border-color:var(--green)">
+        <span class="tag" style="background:var(--green);color:#fff">3. Phản ứng thuỷ phân</span>
+        <p style="margin-top:10px">Bị thuỷ phân tại liên kết peptide tạo ra các <b>amino acid</b>:</p>
+        <div class="eq">Protein + H<sub>2</sub>O →<sup>Acid/base/enzyme</sup> Amino acid</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="p3">
+    <div class="g2">
+      <div class="card">
+        <h3 style="margin-bottom:8px">Vai trò sinh học của Protein</h3>
+        <div class="bi"><div class="nc">1</div><div><b>Cấu trúc:</b> tạo nên cơ bắp, da, tóc…</div></div>
+        <div class="bi"><div class="nc">2</div><div><b>Xúc tác:</b> các enzyme xúc tác phản ứng sinh hoá.</div></div>
+        <div class="bi"><div class="nc">3</div><div><b>Nội tiết tố:</b> các loại hormone.</div></div>
+        <div class="bi"><div class="nc">4</div><div><b>Vận chuyển &amp; bảo vệ:</b> hemoglobin vận chuyển O<sub>2</sub>; kháng thể.</div></div>
+      </div>
+      <div class="cd">
+        <span class="tag tag-a" style="margin-bottom:10px">MẸO PHÂN BIỆT TƠ TỰ NHIÊN &amp; TƠ NYLON</span>
+        <p style="color:#fee2e2;line-height:1.7"><b>Đốt cháy mẫu tơ:</b><br>• <b>Tơ tự nhiên</b> (tơ tằm, len lông cừu – bản chất protein): cháy có <b>mùi khét đặc trưng</b> (giống mùi tóc cháy).<br>• <b>Tơ tổng hợp</b> (tơ nylon): cháy vón cục nhựa cứng, <b>không</b> có mùi khét như tóc cháy.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s1')">← Khởi động</button><button class="btn bp" onclick="go('s3')">Tiếp: Thí nghiệm ảo →</button></div>
+</section>
+
+<!-- S3 -->
+<section id="s3" class="sec">
+  <div class="sh"><div><div class="eyebrow">Thí nghiệm SGK · Mô phỏng</div><h2 class="st">Thí nghiệm ảo: 3 ống nghiệm lòng trắng trứng</h2></div><span class="tag tag-d">Quan sát sự đông tụ &amp; mùi khét</span></div>
+  <div class="card">
+    <div class="g3">
+      <div class="tw" id="tw1"><b>Ống 1: + vài giọt HCl 1M</b><div class="tube"><div class="liq" id="l1"></div></div><button class="btn bp bsm" onclick="egg(1)">Nhỏ HCl 1M</button><div id="o1" style="margin-top:8px;font-size:.84rem;font-weight:700;min-height:42px"></div></div>
+      <div class="tw" id="tw2"><b>Ống 2: Hơ nóng nhẹ (1 phút)</b><div class="tube"><div class="liq" id="l2"></div></div><button class="btn ba bsm" onclick="egg(2)">🔥 Hơ nóng nhẹ</button><div id="o2" style="margin-top:8px;font-size:.84rem;font-weight:700;min-height:42px"></div></div>
+      <div class="tw" id="tw3"><b>Ống 3: Đun nóng mạnh</b><div class="tube"><div class="liq" id="l3"></div></div><button class="btn bp bsm" onclick="egg(3)">🔥🔥 Đun nóng mạnh</button><div id="o3" style="margin-top:8px;font-size:.84rem;font-weight:700;min-height:42px"></div></div>
+    </div>
+    <div style="margin-top:12px"><button class="btn bo bsm" onclick="resetEgg()">↺ Làm lại</button></div>
+    <div class="fb" id="eggFb"></div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s2')">← Lý thuyết</button><button class="btn bp" onclick="go('s4')">Tiếp: Kéo thả →</button></div>
+</section>
+
+<!-- S4 -->
+<section id="s4" class="sec">
+  <div class="sh"><div><div class="eyebrow">Kéo thả (hoặc chạm thẻ → chạm ô)</div><h2 class="st">Luyện tập kéo thả</h2></div><span class="tag tag-a">Hỗ trợ chuột &amp; cảm ứng</span></div>
+  <div class="card mb">
+    <h3 style="margin-bottom:8px">Bài 1: Ghép vai trò của protein với ví dụ đúng</h3>
+    <div class="pool" id="m-pool"></div>
+    <div id="mrows"></div>
+    <button class="btn bp" onclick="checkSlots('m')">✔ Chấm bài 1</button> <button class="btn bo" onclick="initSlots('m')">↺ Làm lại</button>
+    <div class="fb" id="m-fb"></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px"><h3>Bài 2: Đốt cháy có mùi khét như tóc cháy (Protein) hay không?</h3><span class="tag tag-d" id="d1c"></span></div>
+    <div class="pool" id="d1-pool"></div>
+    <div class="zones z2">
+      <div class="zone" id="d1-pro"><h4 style="background:var(--pri)">🔥 Bản chất Protein (có mùi khét tóc cháy)</h4><div class="zi"></div></div>
+      <div class="zone" id="d1-non"><h4 style="background:#64748b">❌ Không phải Protein</h4><div class="zi"></div></div>
+    </div>
+    <button class="btn bp" onclick="checkSort('d1')">✔ Chấm bài 2</button> <button class="btn bo" onclick="initSort('d1')">↺ Làm lại</button>
+    <div class="fb" id="d1-fb"></div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s3')">← Thí nghiệm ảo</button><button class="btn bp" onclick="go('s5')">Tiếp: Đúng/Sai &amp; TN →</button></div>
+</section>
+
+<!-- S5 -->
+<section id="s5" class="sec">
+  <div class="sh"><div><div class="eyebrow">Kiểm tra hiểu bài</div><h2 class="st">Đúng/Sai &amp; Trắc nghiệm</h2></div><span class="tag tag-a" id="qTag"></span></div>
+  <div class="card mb"><h3 style="margin-bottom:8px">Phần A: Đúng hay Sai? (6 câu)</h3><div id="tfList"></div></div>
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px">
+      <h3>Phần B: Trắc nghiệm (8 câu)</h3>
+      <span><span class="timer" id="qTimer">⏱ 15s</span> <button class="btn ba bsm" onclick="startQTimer()">Thử thách 15 giây/câu</button></span>
+    </div>
+    <div id="mcqList"></div>
+    <button class="btn bo" onclick="initQuiz()">↺ Làm lại Phần A &amp; B</button>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s4')">← Kéo thả</button><button class="btn bp" onclick="go('s6')">Tiếp: Tổng kết →</button></div>
+</section>
+
+<!-- S6 -->
+<section id="s6" class="sec">
+  <div class="cd mb">
+    <div class="sh"><div><div class="eyebrow" style="color:#fde68a">Tổng kết bài học</div><h2 class="st" style="color:#fff">Sơ đồ tư duy: Protein</h2></div><span class="tag tag-a">EM ĐÃ HỌC</span></div>
+    <div class="mm">
+      <div>
+        <div class="mmb"><b>Cấu tạo:</b> Khối lượng phân tử rất lớn (vài chục nghìn – hàng triệu amu), gồm nhiều <b>amino acid</b> nối bằng <b>liên kết peptide</b>.</div>
+        <div class="mmb a"><b>Tính chất hoá học:</b> Đông tụ (acid, base, nhiệt độ); cháy có mùi khét; thuỷ phân tạo amino acid.</div>
+      </div>
+      <div class="mmc">PROTEIN</div>
+      <div>
+        <div class="mmb"><b>Vai trò:</b> Cấu trúc, xúc tác (enzyme), nội tiết tố (hormone), vận chuyển (hemoglobin), kháng thể.</div>
+        <div class="mmb a"><b>Phân biệt tơ:</b> Đốt tơ tằm/len có mùi khét giống tóc cháy; tơ nylon không có.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ti"><b>Câu hỏi vận dụng:</b> Khi nấu canh cua, vì sao thấy "gạch/riêu cua" đóng thành từng mảng nổi lên khi nước sôi?<br><button class="btn ba bsm" style="margin-top:8px" onclick="toggle('k1')">Hiện đáp án</button><div class="ta" id="k1">Vì protein tan trong nước cua bị <b>đông tụ</b> dưới tác dụng của <b>nhiệt độ cao</b> tạo thành các mảng riêu cua.</div></div>
+    <div style="margin-top:14px;background:#fecaca;color:var(--dark);padding:14px 18px;border-radius:14px;font-weight:800;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
+      <span>🥚 Em có thể: Lựa chọn thực phẩm giàu protein hợp lí và vận dụng tính chất protein trong nấu ăn.</span><span id="finalScore"></span>
+    </div>
+  </div>
+  <div class="foot"><button class="btn bo" onclick="go('s5')">← Đúng/Sai &amp; TN</button><button class="btn bp" onclick="go('s1')">🏠 Về đầu bài</button></div>
+</section>
+</main>
+
+<script>
+let soundOn=true;const AC=window.AudioContext||window.webkitAudioContext;const ac=AC?new AC():null;
+function beep(ok=true){if(!soundOn||!ac)return;try{if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=ok?680:200;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.21)}catch(e){}}
+soundBtn.onclick=()=>{soundOn=!soundOn;soundBtn.textContent=soundOn?'🔊':'🔇'};
+fullBtn.onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
+
+const scores={warm:0,m:0,d1:0,tf:0,mcq:0};
+const MAX={warm:1,m:4,d1:6,tf:6,mcq:8};const MAXT=Object.values(MAX).reduce((a,b)=>a+b,0);
+function upd(){const t=Object.values(scores).reduce((a,b)=>a+b,0);scorePill.textContent=`⭐ ${t}/${MAXT} điểm`;pfill.style.width=Math.round(t/MAXT*100)+'%';finalScore.textContent=`Tổng điểm: ${t}/${MAXT} (${Math.round(t/MAXT*100)}%)`}
+function go(id){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.go===id));scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll('.subtab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.p))});
+function toggle(id){document.getElementById(id).classList.toggle('show')}
+function fb(id,cls,msg){const e=document.getElementById(id);e.className='fb show '+cls;e.innerHTML=msg}
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+
+function renderWarmQ(){const o=['Các phân tử glucose','Các đơn vị amino acid liên kết bằng liên kết peptide','Các phân tử ethylene','Các phân tử glycerol và acid béo'];
+  warmQ.innerHTML='<div class="mq">❓ Protein được tạo thành từ các đơn vị nhỏ nào?</div><div class="mo">'+o.map((x,i)=>`<button class="opt" id="w-${i}" onclick="ansWarm(${i})"><b>${'ABCD'[i]}.</b> ${x}</button>`).join('')+'</div><div class="me" id="w-exp">💡 Protein gồm nhiều đơn vị amino acid liên kết với nhau bởi liên kết peptide.</div>'}
+function ansWarm(i){if(warmQ.dataset.done)return;warmQ.dataset.done=1;const ok=i===1;document.getElementById('w-'+i).classList.add(ok?'ok':'bad');document.getElementById('w-1').classList.add('ok');warmQ.querySelectorAll('.opt').forEach(b=>b.disabled=true);document.getElementById('w-exp').classList.add('show');scores.warm=ok?1:0;upd();beep(ok)}
+
+const eDone=new Set();
+function egg(k){eDone.add(k);document.getElementById('tw'+k).classList.add('done');
+  if(k===1){l1.style.background='#ffffff';o1.textContent='✅ Lòng trắng trứng đông tụ thành màu trắng đục (do acid HCl).'}
+  if(k===2){l2.style.background='#ffffff';o2.textContent='✅ Lòng trắng trứng đông tụ thành màu trắng đục (do nhiệt độ).'}
+  if(k===3){l3.style.background='#3f2b1d';o3.textContent='🔥 Bị cháy đen, có mùi khét đặc trưng (giống mùi tóc cháy)!'}
+  beep(true);if(eDone.size===3)fb('eggFb','ok','🎉 Kết luận: Protein bị đông tụ bởi acid, base, nhiệt độ và bị phân huỷ có mùi khét khi đun nóng mạnh!')}
+function resetEgg(){eDone.clear();[1,2,3].forEach(k=>{document.getElementById('tw'+k).classList.remove('done');document.getElementById('l'+k).style.background='#fef9c3';document.getElementById('o'+k).textContent=''});eggFb.className='fb'}
+
+let active=null;
+function makeChip(p,it,txt){const c=document.createElement('div');c.className='chip'+(txt?' txt':'');c.draggable=true;c.id=`${p}-c-${it.id}`;c.dataset.g=p;c.dataset.ans=it.ans;c.innerHTML=it.label;
+  c.addEventListener('dragstart',e=>{active=c;e.dataTransfer.setData('text/plain',c.id)});
+  c.addEventListener('click',e=>{e.stopPropagation();if(active===c){c.classList.remove('sel');active=null}else{document.querySelectorAll('.chip.sel').forEach(x=>x.classList.remove('sel'));active=c;c.classList.add('sel')}});return c}
+function bindZone(zone,p,target,on){
+  const place=ch=>{if(!ch||ch.dataset.g!==p)return;const t=target();if(zone.classList.contains('slot')&&t.firstElementChild&&t.firstElementChild!==ch)document.getElementById(p+'-pool').appendChild(t.firstElementChild);t.appendChild(ch);ch.classList.remove('sel','ok','bad');active=null;on&&on()};
+  zone.ondragover=e=>{e.preventDefault();zone.classList.add('over')};zone.ondragleave=()=>zone.classList.remove('over');
+  zone.ondrop=e=>{e.preventDefault();zone.classList.remove('over');place(document.getElementById(e.dataTransfer.getData('text/plain'))||active)};
+  zone.onclick=()=>{if(active)place(active)}}
+
+const slotData={
+  m:{rows:[['Vai trò cấu trúc','a'],['Vai trò xúc tác','b'],['Vai trò nội tiết tố','c'],['Vai trò vận chuyển','d']],
+    chips:[{id:'a',label:'Cơ bắp, da, tóc'},{id:'b',label:'Các enzyme trong phản ứng sinh hoá'},{id:'c',label:'Các loại hormone'},{id:'d',label:'Hemoglobin vận chuyển oxygen'}],
+    ok:'🎉 4/4 vai trò chính xác!',bad:'Xem lại mục Lý thuyết → III nhé!'}
+};
+function initSlots(p){const d=slotData[p];const pool=document.getElementById(p+'-pool');pool.innerHTML='';
+  mrows.innerHTML=d.rows.map(r=>`<div class="mrow"><span class="k">${r[0]}</span><div class="slot" data-a="${r[1]}" style="width:100%"></div></div>`).join('');
+  shuffle(d.chips).forEach(c=>pool.appendChild(makeChip(p,{id:c.id,label:c.label,ans:c.id},true)));
+  bindZone(pool,p,()=>pool);document.querySelectorAll('#mrows .slot').forEach(s=>bindZone(s,p,()=>s));scores[p]=0;upd();document.getElementById(p+'-fb').className='fb'}
+function checkSlots(p){const d=slotData[p];let ok=0,f=0;const sl=document.querySelectorAll('#mrows .slot');sl.forEach(s=>{const c=s.firstElementChild;if(!c)return;f++;const r=c.dataset.ans===s.dataset.a;c.classList.remove('ok','bad');c.classList.add(r?'ok':'bad');if(r)ok++});
+  scores[p]=ok;upd();if(f<sl.length)fb(p+'-fb','warn',`Còn ${sl.length-f} ô trống (đúng ${ok}).`);else if(ok===sl.length)fb(p+'-fb','ok',d.ok);else fb(p+'-fb','err',`Đúng ${ok}/${sl.length}. `+d.bad);beep(ok===sl.length)}
+
+const sortData={
+  d1:{zones:['pro','non'],items:[
+    {id:1,label:'Tơ tằm',ans:'pro'},{id:2,label:'Len lông cừu',ans:'pro'},{id:3,label:'Lòng trắng trứng',ans:'pro'},
+    {id:4,label:'Tơ nylon',ans:'non'},{id:5,label:'Sợi bông (cellulose)',ans:'non'},{id:6,label:'Túi nhựa PE',ans:'non'}],
+    ok:'🏆 6/6 chính xác!',bad:'Tơ tằm, len lông cừu, lòng trắng trứng có bản chất protein → đốt có mùi khét như tóc cháy.'}
+};
+function initSort(p){const d=sortData[p];const pool=document.getElementById(p+'-pool');pool.innerHTML='';d.zones.forEach(z=>document.querySelector(`#${p}-${z} .zi`).innerHTML='');
+  shuffle(d.items).forEach(it=>pool.appendChild(makeChip(p,it)));
+  const cnt=()=>{const n=pool.children.length;d1c.textContent=n?`Còn ${n} thẻ chưa xếp`:'Đã xếp hết!'};
+  bindZone(pool,p,()=>pool,cnt);d.zones.forEach(z=>{const zone=document.getElementById(`${p}-${z}`);bindZone(zone,p,()=>zone.querySelector('.zi'),cnt)});cnt();scores[p]=0;upd();document.getElementById(p+'-fb').className='fb'}
+function checkSort(p){const d=sortData[p];let ok=0,pl=0;d.zones.forEach(z=>[...document.querySelector(`#${p}-${z} .zi`).children].forEach(c=>{pl++;const r=c.dataset.ans===z;c.classList.remove('ok','bad');c.classList.add(r?'ok':'bad');if(r)ok++}));
+  scores[p]=ok;upd();const n=d.items.length;if(pl<n)fb(p+'-fb','warn',`Mới xếp ${pl}/${n} thẻ (đúng ${ok}).`);else if(ok===n)fb(p+'-fb','ok',d.ok);else fb(p+'-fb','err',`Đúng ${ok}/${n}. `+d.bad);beep(ok===n)}
+
+const tfData=[
+  {q:'Protein có khối lượng phân tử rất lớn, từ vài chục nghìn đến hàng triệu amu.',a:true,e:'Đúng – theo SGK.'},
+  {q:'Các đơn vị amino acid trong protein liên kết với nhau bằng liên kết peptide.',a:true,e:'Đúng – nhóm –CO–NH– là liên kết peptide.'},
+  {q:'Protein không bị đông tụ khi gặp acid hoặc nhiệt độ cao.',a:false,e:'Sai – protein dễ bị đông tụ bởi acid, base và nhiệt độ.'},
+  {q:'Thuỷ phân hoàn toàn protein thu được glucose.',a:false,e:'Sai – thuỷ phân hoàn toàn protein thu được các amino acid.'},
+  {q:'Có thể dùng cách đốt cháy để phân biệt tơ tằm với tơ nylon.',a:true,e:'Đúng – tơ tằm cháy có mùi khét như tóc cháy.'},
+  {q:'Enzyme là các protein đóng vai trò chất xúc tác trong phản ứng sinh hoá.',a:true,e:'Đúng – theo SGK.'}
+];
+const mcqData=[
+  {q:'Câu 1. Protein được tạo nên từ nhiều đơn vị nhỏ gọi là:',o:['Glucose','Glycerol','Amino acid','Acid béo'],a:2,e:'Các amino acid liên kết nhau bằng liên kết peptide.'},
+  {q:'Câu 2. Liên kết nối giữa các đơn vị amino acid trong phân tử protein là:',o:['Liên kết đôi C=C','Liên kết peptide','Liên kết ester','Liên kết ion'],a:1,e:'Liên kết peptide (–CO–NH–).'},
+  {q:'Câu 3. Khi nhỏ dung dịch HCl 1M vào lòng trắng trứng xảy ra hiện tượng:',o:['Sủi bọt khí','Đông tụ màu trắng đục','Hoá xanh tím','Xuất hiện lớp bạc'],a:1,e:'Protein bị đông tụ dưới tác dụng của acid.'},
+  {q:'Câu 4. Sản phẩm của quá trình thuỷ phân hoàn toàn protein là:',o:['Amino acid','Glucose','Glycerol','Ethylic alcohol'],a:0,e:'Protein + H₂O → Amino acid.'},
+  {q:'Câu 5. Chất nào sau đây dùng để phân biệt tơ tằm với tơ nylon đơn giản nhất?',o:['Ngâm nước lạnh','Đốt cháy và ngửi mùi','Thử với iodine','Thử với quỳ tím'],a:1,e:'Tơ tằm cháy có mùi khét đặc trưng giống mùi tóc cháy.'},
+  {q:'Câu 6. Trong cơ thể người, hemoglobin là protein có vai trò:',o:['Vận chuyển oxygen đến các tế bào','Dự trữ tinh bột','Tạo thành tế bào thực vật','Làm dung môi hoà tan chất béo'],a:0,e:'Hemoglobin vận chuyển O₂ đến các tế bào.'},
+  {q:'Câu 7. Nhóm thực phẩm nào sau đây giàu protein nhất?',o:['Dầu ăn, bơ','Thịt, cá, trứng, sữa','Đường mía, mật ong','Khoai lang, sắn'],a:1,e:'Thịt, cá, trứng, sữa giàu protein (Hình 31.2).'},
+  {q:'Câu 8. Phản ứng thuỷ phân protein xảy ra tại vị trí nào của mạch?',o:['Liên kết C–H','Liên kết peptide','Liên kết C=C','Nhóm –OH'],a:1,e:'Theo SGK, phản ứng thuỷ phân xảy ra tại liên kết peptide.'}
+];
+const tfDone=new Map(),mcqDone=new Map();let qInt=null,qSec=15,qOn=false;
+function initQuiz(){tfDone.clear();mcqDone.clear();scores.tf=scores.mcq=0;upd();stopQTimer();
+  tfList.innerHTML=tfData.map((t,i)=>`<div class="tf" id="tf-${i}"><div class="tft"><b>${i+1}.</b> ${t.q}</div><div style="display:flex;gap:8px"><button class="tfb" onclick="ansTF(${i},true,this)">Đúng</button><button class="tfb" onclick="ansTF(${i},false,this)">Sai</button></div><div class="tfe">💡 ${t.e}</div></div>`).join('');
+  mcqList.innerHTML=mcqData.map((m,i)=>`<div class="mcq" id="mc-${i}"><div class="mq">${m.q}</div><div class="mo">${m.o.map((o,j)=>`<button class="opt" id="m-${i}-${j}" onclick="ansM(${i},${j})"><b>${'ABCD'[j]}.</b> ${o}</button>`).join('')}</div><div class="me" id="me-${i}">💡 ${m.e}</div></div>`).join('');qtag()}
+function ansTF(i,v,btn){if(tfDone.has(i))return;const r=v===tfData[i].a;tfDone.set(i,r);document.getElementById('tf-'+i).classList.add('ans',r?'correct':'wrong');btn.classList.add(v?'ct':'cf');if(r)scores.tf++;upd();qtag();beep(r)}
+function reveal(i){document.getElementById(`m-${i}-${mcqData[i].a}`).classList.add('ok');document.querySelectorAll(`#mc-${i} .opt`).forEach(b=>b.disabled=true);document.getElementById('me-'+i).classList.add('show');document.getElementById('mc-'+i).style.borderColor=''}
+function ansM(i,j){if(mcqDone.has(i))return;const r=j===mcqData[i].a;mcqDone.set(i,r);document.getElementById(`m-${i}-${j}`).classList.add(r?'ok':'bad');reveal(i);if(r)scores.mcq++;upd();qtag();beep(r);if(qOn)nextQ()}
+function qtag(){qTag.textContent=`Đã làm ${tfDone.size+mcqDone.size}/${tfData.length+mcqData.length} câu`}
+function startQTimer(){qOn=true;nextQ()}
+function nextQ(){clearInterval(qInt);let i=-1;for(let k=0;k<mcqData.length;k++)if(!mcqDone.has(k)){i=k;break}
+  if(i<0){stopQTimer();qTimer.textContent='🏁 Xong!';return}
+  const card=document.getElementById('mc-'+i);card.scrollIntoView({behavior:'smooth',block:'center'});card.style.borderColor='var(--amber)';
+  qSec=15;qTimer.textContent=`⏱ ${qSec}s`;qTimer.classList.remove('urg');
+  qInt=setInterval(()=>{qSec--;qTimer.textContent=`⏱ ${qSec}s`;if(qSec<=3)qTimer.classList.add('urg');if(qSec<=0){clearInterval(qInt);mcqDone.set(i,false);reveal(i);qtag();beep(false);setTimeout(nextQ,1200)}},1000)}
+function stopQTimer(){qOn=false;clearInterval(qInt);qTimer.textContent='⏱ 15s';qTimer.classList.remove('urg')}
+
+resetBtn.onclick=()=>{if(!confirm('Làm lại toàn bộ bài tập và đưa điểm về 0?'))return;delete warmQ.dataset.done;renderWarmQ();scores.warm=0;resetEgg();initSlots('m');initSort('d1');initQuiz();upd()};
+renderWarmQ();initSlots('m');initSort('d1');initQuiz();upd();
+</script>
+</body>
+</html>
